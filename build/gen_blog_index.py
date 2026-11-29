@@ -64,6 +64,7 @@ SEPARATION = [
 ]
 
 PARENTING = [
+    ("parenting-arrangements-for-teenagers-australia", "Parenting Arrangements for Teenagers", "How much say teens have, schedules for 13 to 17 year olds, refusal and child-inclusive mediation."),
     ("child-support-arrears-australia", "Child Support Arrears: Enforcement Guide", "Unpaid child support? Enforcement powers, departure prohibition orders, agency collect and mediation."),
     ("family-report-explained", "Family Reports Explained", "What a family report is, the assessment process, how to prepare, and how mediation can help you avoid one."),
     ("sole-parental-responsibility-australia", "Sole Parental Responsibility in Australia", "What sole decision-making covers after the 2024 reforms, when courts order it and how to agree it."),
@@ -118,6 +119,7 @@ PARENTING = [
 ]
 
 PROPERTY = [
+    ("joint-mortgage-after-separation-australia", "Joint Mortgage After Separation", "Who pays, staying liable, hardship help, refinancing and options for the home after separation."),
     ("property-settlement-timeline",   "Property Settlement Timeline in Australia",          "Mediation: 3–6 months. Court: 2–5 years. Every path explained with costs."),
     ("property-settlement-after-separation", "Property Settlement After Separation",          "The four-step process, asset pool, time limits and how to settle without court."),
     ("what-am-i-entitled-to-in-a-separation-in-australia", "What Am I Entitled To?",         "How property, super and support are divided — and how to reach a fair split."),
@@ -363,8 +365,10 @@ for _,_,_,posts in TOPICS:
 
 # ── FEATURED / RECENT ─────────────────────────────────────────────────────────
 # Update FEATURED_SLUG to the newest article each batch.
-FEATURED_SLUG = "superannuation-death-benefit-disputes"
+FEATURED_SLUG = "joint-mortgage-after-separation-australia"
 RECENT_SLUGS = [
+    "parenting-arrangements-for-teenagers-australia",
+    "superannuation-death-benefit-disputes",
     "notional-estate-nsw",
     "child-support-arrears-australia",
     "family-report-explained",
