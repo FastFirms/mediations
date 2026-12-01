@@ -64,6 +64,7 @@ SEPARATION = [
 ]
 
 PARENTING = [
+    ("emergency-parenting-orders-australia", "Emergency Parenting Orders in Australia", "When a child is at risk or withheld — urgent court applications, evidence needed and what happens next."),
     ("parenting-arrangements-for-teenagers-australia", "Parenting Arrangements for Teenagers", "How much say teens have, schedules for 13 to 17 year olds, refusal and child-inclusive mediation."),
     ("child-support-arrears-australia", "Child Support Arrears: Enforcement Guide", "Unpaid child support? Enforcement powers, departure prohibition orders, agency collect and mediation."),
     ("family-report-explained", "Family Reports Explained", "What a family report is, the assessment process, how to prepare, and how mediation can help you avoid one."),
@@ -194,6 +195,7 @@ PROPERTY = [
 ]
 
 PROCESS = [
+    ("responding-to-family-court-application", "Responding to a Family Court Application", "Served with family law papers? Deadlines, filing a response and why mediation is still an option."),
     ("what-is-mediation-in-family-law","What Is Mediation in Family Law?",                  "How the process works, the mediator's role, why it succeeds, cost and time."),
     ("how-long-does-mediation-take",   "How Long Does Mediation Take?",                     "Most disputes resolve in one or two sessions — compared with years in court."),
     ("is-family-law-mediation-compulsory","Is Mediation Compulsory?",                       "When a Section 60I certificate is required, the exemptions, and if your ex refuses."),
