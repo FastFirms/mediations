@@ -77,6 +77,7 @@ SERVICE_GROUPS = [
 # Primary capital-city + major regional locations
 LOCATIONS = [
     ("sydney-mediation", "Sydney"),
+    ("parramatta-mediation", "Parramatta"),
     ("melbourne-mediation", "Melbourne"),
     ("brisbane-mediation", "Brisbane"),
     ("perth-mediation", "Perth"),
@@ -90,13 +91,10 @@ LOCATIONS = [
     ("darwin-mediation", "Darwin"),
     ("cairns-mediation", "Cairns"),
     ("townsville-mediation", "Townsville"),
-    ("toowoomba-mediation", "Toowoomba"),
     ("sunshine-coast-mediation", "Sunshine Coast"),
+    ("regional-queensland-mediation", "Regional QLD"),
+    ("regional-nsw-mediation", "Regional NSW"),
     ("bendigo-mediation", "Bendigo"),
-    ("coffs-harbour-mediation", "Coffs Harbour"),
-    ("launceston-mediation", "Launceston"),
-    ("mackay-mediation", "Mackay"),
-    ("rockhampton-mediation", "Rockhampton"),
 ]
 
 OFFICES = [

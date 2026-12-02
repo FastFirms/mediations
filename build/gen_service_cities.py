@@ -624,6 +624,13 @@ def build_page(svc_slug, svc_name, data_fn, hub_slug, city_key, cd):
 # ─────────────────────────────────────────────────────────────────────────────
 PHASE1 = ["sydney", "melbourne", "brisbane", "perth"]
 PHASE2 = ["adelaide", "canberra", "gold-coast"]
+# Consolidated into city hubs (308 in vercel.json, Dec 2026). Never rebuild these.
+RETIRED = {"divorce-mediation-sydney", "divorce-mediation-melbourne", "divorce-mediation-brisbane",
+           "divorce-mediation-perth", "divorce-mediation-adelaide", "divorce-mediation-canberra",
+           "divorce-mediation-gold-coast", "parenting-mediation-adelaide", "parenting-mediation-canberra",
+           "parenting-mediation-gold-coast", "property-settlement-mediation-adelaide",
+           "property-settlement-mediation-canberra", "property-settlement-mediation-gold-coast",
+           "workplace-mediation-adelaide", "workplace-mediation-gold-coast"}
 
 
 if __name__ == "__main__":
@@ -634,6 +641,8 @@ if __name__ == "__main__":
         for city_key in city_keys:
             cd = CITIES[city_key]
             for svc_slug, svc_name, data_fn, hub_slug in SERVICES_CFG:
+                if f"{svc_slug}-{city_key}" in RETIRED:
+                    continue
                 slug, words = build_page(svc_slug, svc_name, data_fn, hub_slug, city_key, cd)
                 print(f"  {slug}: ~{words:,} words")
                 results.append(slug)

@@ -2,78 +2,366 @@
   "outputDirectory": ".",
   "buildCommand": "",
   "redirects": [
-    { "source": "/divorce-mediation-sydney/", "destination": "/sydney-mediation/", "permanent": true },
-    { "source": "/divorce-mediation-sydney", "destination": "/sydney-mediation/", "permanent": true },
-    { "source": "/best-divorce-lawyers-sydney/", "destination": "/sydney-mediation/", "permanent": true },
-    { "source": "/best-divorce-lawyers-sydney", "destination": "/sydney-mediation/", "permanent": true },
-    { "source": "/questions/can-a-support-person-attend-workplace-mediation/", "destination": "/workplace-mediation-guide/", "permanent": true },
-    { "source": "/questions/can-a-support-person-attend-workplace-mediation", "destination": "/workplace-mediation-guide/", "permanent": true },
-    { "source": "/questions/can-an-employee-refuse-workplace-mediation/", "destination": "/workplace-mediation-guide/", "permanent": true },
-    { "source": "/questions/can-an-employee-refuse-workplace-mediation", "destination": "/workplace-mediation-guide/", "permanent": true },
-    { "source": "/questions/can-business-partners-use-mediation/", "destination": "/commercial-mediation/", "permanent": true },
-    { "source": "/questions/can-business-partners-use-mediation", "destination": "/commercial-mediation/", "permanent": true },
-    { "source": "/questions/can-grandparents-use-family-mediation/", "destination": "/grandparents-rights/", "permanent": true },
-    { "source": "/questions/can-grandparents-use-family-mediation", "destination": "/grandparents-rights/", "permanent": true },
-    { "source": "/questions/can-i-bring-a-lawyer-to-family-mediation/", "destination": "/divorce-mediator-vs-divorce-lawyer/", "permanent": true },
-    { "source": "/questions/can-i-bring-a-lawyer-to-family-mediation", "destination": "/divorce-mediator-vs-divorce-lawyer/", "permanent": true },
-    { "source": "/questions/can-i-get-a-s60i-certificate-without-attending-mediation/", "destination": "/section-60i-certificate-guide/", "permanent": true },
-    { "source": "/questions/can-i-get-a-s60i-certificate-without-attending-mediation", "destination": "/section-60i-certificate-guide/", "permanent": true },
-    { "source": "/questions/can-lawyers-attend-commercial-mediation/", "destination": "/commercial-dispute-guide/", "permanent": true },
-    { "source": "/questions/can-lawyers-attend-commercial-mediation", "destination": "/commercial-dispute-guide/", "permanent": true },
-    { "source": "/questions/can-mediation-cover-parenting-and-property/", "destination": "/family-law-mediation/", "permanent": true },
-    { "source": "/questions/can-mediation-cover-parenting-and-property", "destination": "/family-law-mediation/", "permanent": true },
-    { "source": "/questions/can-mediation-happen-online/", "destination": "/online-mediation-australia/", "permanent": true },
-    { "source": "/questions/can-mediation-happen-online", "destination": "/online-mediation-australia/", "permanent": true },
-    { "source": "/questions/can-mediation-resolve-a-contract-dispute/", "destination": "/commercial-dispute-guide/", "permanent": true },
-    { "source": "/questions/can-mediation-resolve-a-contract-dispute", "destination": "/commercial-dispute-guide/", "permanent": true },
-    { "source": "/questions/can-mediation-resolve-an-inheritance-dispute/", "destination": "/estate-inheritance-dispute-mediation/", "permanent": true },
-    { "source": "/questions/can-mediation-resolve-an-inheritance-dispute", "destination": "/estate-inheritance-dispute-mediation/", "permanent": true },
-    { "source": "/questions/can-property-settlement-be-resolved-through-mediation/", "destination": "/property-settlement-mediation-guide/", "permanent": true },
-    { "source": "/questions/can-property-settlement-be-resolved-through-mediation", "destination": "/property-settlement-mediation-guide/", "permanent": true },
-    { "source": "/questions/can-we-make-a-parenting-plan-at-mediation/", "destination": "/parenting-plans-guide/", "permanent": true },
-    { "source": "/questions/can-we-make-a-parenting-plan-at-mediation", "destination": "/parenting-plans-guide/", "permanent": true },
-    { "source": "/questions/can-workplace-mediation-deal-with-bullying-allegations/", "destination": "/workplace-mediation-guide/", "permanent": true },
-    { "source": "/questions/can-workplace-mediation-deal-with-bullying-allegations", "destination": "/workplace-mediation-guide/", "permanent": true },
-    { "source": "/questions/can-you-mediate-a-contested-will/", "destination": "/estate-inheritance-dispute-mediation/", "permanent": true },
-    { "source": "/questions/can-you-mediate-a-contested-will", "destination": "/estate-inheritance-dispute-mediation/", "permanent": true },
-    { "source": "/questions/do-i-need-a-lawyer-for-mediation/", "destination": "/divorce-mediator-vs-divorce-lawyer/", "permanent": true },
-    { "source": "/questions/do-i-need-a-lawyer-for-mediation", "destination": "/divorce-mediator-vs-divorce-lawyer/", "permanent": true },
-    { "source": "/questions/do-i-need-mediation-before-family-court/", "destination": "/is-family-law-mediation-compulsory/", "permanent": true },
-    { "source": "/questions/do-i-need-mediation-before-family-court", "destination": "/is-family-law-mediation-compulsory/", "permanent": true },
-    { "source": "/questions/how-does-commercial-mediation-work/", "destination": "/commercial-mediation/", "permanent": true },
-    { "source": "/questions/how-does-commercial-mediation-work", "destination": "/commercial-mediation/", "permanent": true },
-    { "source": "/questions/how-does-workplace-mediation-work/", "destination": "/workplace-mediation-guide/", "permanent": true },
-    { "source": "/questions/how-does-workplace-mediation-work", "destination": "/workplace-mediation-guide/", "permanent": true },
-    { "source": "/questions/how-long-does-family-mediation-take/", "destination": "/how-long-does-mediation-take/", "permanent": true },
-    { "source": "/questions/how-long-does-family-mediation-take", "destination": "/how-long-does-mediation-take/", "permanent": true },
-    { "source": "/questions/how-long-does-mediation-take/", "destination": "/how-long-does-mediation-take/", "permanent": true },
-    { "source": "/questions/how-long-does-mediation-take", "destination": "/how-long-does-mediation-take/", "permanent": true },
-    { "source": "/questions/how-much-does-commercial-mediation-cost/", "destination": "/how-much-does-mediation-cost/", "permanent": true },
-    { "source": "/questions/how-much-does-commercial-mediation-cost", "destination": "/how-much-does-mediation-cost/", "permanent": true },
-    { "source": "/questions/how-much-does-estate-mediation-cost/", "destination": "/how-much-does-mediation-cost/", "permanent": true },
-    { "source": "/questions/how-much-does-estate-mediation-cost", "destination": "/how-much-does-mediation-cost/", "permanent": true },
-    { "source": "/questions/how-much-does-family-mediation-cost/", "destination": "/how-much-does-mediation-cost/", "permanent": true },
-    { "source": "/questions/how-much-does-family-mediation-cost", "destination": "/how-much-does-mediation-cost/", "permanent": true },
-    { "source": "/questions/how-much-does-mediation-cost/", "destination": "/how-much-does-mediation-cost/", "permanent": true },
-    { "source": "/questions/how-much-does-mediation-cost", "destination": "/how-much-does-mediation-cost/", "permanent": true },
-    { "source": "/questions/is-family-mediation-confidential/", "destination": "/what-is-mediation-in-family-law/", "permanent": true },
-    { "source": "/questions/is-family-mediation-confidential", "destination": "/what-is-mediation-in-family-law/", "permanent": true },
-    { "source": "/questions/is-mediation-legally-binding/", "destination": "/consent-orders-explained/", "permanent": true },
-    { "source": "/questions/is-mediation-legally-binding", "destination": "/consent-orders-explained/", "permanent": true },
-    { "source": "/questions/is-workplace-mediation-confidential/", "destination": "/workplace-mediation-guide/", "permanent": true },
-    { "source": "/questions/is-workplace-mediation-confidential", "destination": "/workplace-mediation-guide/", "permanent": true },
-    { "source": "/questions/what-happens-during-mediation/", "destination": "/what-is-mediation-in-family-law/", "permanent": true },
-    { "source": "/questions/what-happens-during-mediation", "destination": "/what-is-mediation-in-family-law/", "permanent": true },
-    { "source": "/questions/what-if-my-ex-refuses-mediation/", "destination": "/is-family-law-mediation-compulsory/", "permanent": true },
-    { "source": "/questions/what-if-my-ex-refuses-mediation", "destination": "/is-family-law-mediation-compulsory/", "permanent": true },
-    { "source": "/questions/what-is-a-section-60i-certificate/", "destination": "/section-60i-certificate-guide/", "permanent": true },
-    { "source": "/questions/what-is-a-section-60i-certificate", "destination": "/section-60i-certificate-guide/", "permanent": true },
-    { "source": "/questions/what-is-estate-mediation/", "destination": "/estate-inheritance-dispute-mediation/", "permanent": true },
-    { "source": "/questions/what-is-estate-mediation", "destination": "/estate-inheritance-dispute-mediation/", "permanent": true },
-    { "source": "/questions/what-is-family-dispute-resolution/", "destination": "/what-is-mediation-in-family-law/", "permanent": true },
-    { "source": "/questions/what-is-family-dispute-resolution", "destination": "/what-is-mediation-in-family-law/", "permanent": true },
-    { "source": "/questions/what-is-shuttle-mediation/", "destination": "/shuttle-mediation-guide/", "permanent": true },
-    { "source": "/questions/what-is-shuttle-mediation", "destination": "/shuttle-mediation-guide/", "permanent": true },
+    {
+      "source": "/divorce-mediation-sydney/",
+      "destination": "/sydney-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-sydney",
+      "destination": "/sydney-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/best-divorce-lawyers-sydney/",
+      "destination": "/sydney-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/best-divorce-lawyers-sydney",
+      "destination": "/sydney-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-a-support-person-attend-workplace-mediation/",
+      "destination": "/workplace-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-a-support-person-attend-workplace-mediation",
+      "destination": "/workplace-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-an-employee-refuse-workplace-mediation/",
+      "destination": "/workplace-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-an-employee-refuse-workplace-mediation",
+      "destination": "/workplace-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-business-partners-use-mediation/",
+      "destination": "/commercial-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-business-partners-use-mediation",
+      "destination": "/commercial-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-grandparents-use-family-mediation/",
+      "destination": "/grandparents-rights/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-grandparents-use-family-mediation",
+      "destination": "/grandparents-rights/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-i-bring-a-lawyer-to-family-mediation/",
+      "destination": "/divorce-mediator-vs-divorce-lawyer/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-i-bring-a-lawyer-to-family-mediation",
+      "destination": "/divorce-mediator-vs-divorce-lawyer/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-i-get-a-s60i-certificate-without-attending-mediation/",
+      "destination": "/section-60i-certificate-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-i-get-a-s60i-certificate-without-attending-mediation",
+      "destination": "/section-60i-certificate-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-lawyers-attend-commercial-mediation/",
+      "destination": "/commercial-dispute-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-lawyers-attend-commercial-mediation",
+      "destination": "/commercial-dispute-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-mediation-cover-parenting-and-property/",
+      "destination": "/family-law-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-mediation-cover-parenting-and-property",
+      "destination": "/family-law-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-mediation-happen-online/",
+      "destination": "/online-mediation-australia/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-mediation-happen-online",
+      "destination": "/online-mediation-australia/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-mediation-resolve-a-contract-dispute/",
+      "destination": "/commercial-dispute-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-mediation-resolve-a-contract-dispute",
+      "destination": "/commercial-dispute-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-mediation-resolve-an-inheritance-dispute/",
+      "destination": "/estate-inheritance-dispute-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-mediation-resolve-an-inheritance-dispute",
+      "destination": "/estate-inheritance-dispute-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-property-settlement-be-resolved-through-mediation/",
+      "destination": "/property-settlement-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-property-settlement-be-resolved-through-mediation",
+      "destination": "/property-settlement-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-we-make-a-parenting-plan-at-mediation/",
+      "destination": "/parenting-plans-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-we-make-a-parenting-plan-at-mediation",
+      "destination": "/parenting-plans-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-workplace-mediation-deal-with-bullying-allegations/",
+      "destination": "/workplace-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-workplace-mediation-deal-with-bullying-allegations",
+      "destination": "/workplace-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-you-mediate-a-contested-will/",
+      "destination": "/estate-inheritance-dispute-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/can-you-mediate-a-contested-will",
+      "destination": "/estate-inheritance-dispute-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/do-i-need-a-lawyer-for-mediation/",
+      "destination": "/divorce-mediator-vs-divorce-lawyer/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/do-i-need-a-lawyer-for-mediation",
+      "destination": "/divorce-mediator-vs-divorce-lawyer/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/do-i-need-mediation-before-family-court/",
+      "destination": "/is-family-law-mediation-compulsory/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/do-i-need-mediation-before-family-court",
+      "destination": "/is-family-law-mediation-compulsory/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-does-commercial-mediation-work/",
+      "destination": "/commercial-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-does-commercial-mediation-work",
+      "destination": "/commercial-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-does-workplace-mediation-work/",
+      "destination": "/workplace-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-does-workplace-mediation-work",
+      "destination": "/workplace-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-long-does-family-mediation-take/",
+      "destination": "/how-long-does-mediation-take/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-long-does-family-mediation-take",
+      "destination": "/how-long-does-mediation-take/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-long-does-mediation-take/",
+      "destination": "/how-long-does-mediation-take/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-long-does-mediation-take",
+      "destination": "/how-long-does-mediation-take/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-much-does-commercial-mediation-cost/",
+      "destination": "/how-much-does-mediation-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-much-does-commercial-mediation-cost",
+      "destination": "/how-much-does-mediation-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-much-does-estate-mediation-cost/",
+      "destination": "/how-much-does-mediation-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-much-does-estate-mediation-cost",
+      "destination": "/how-much-does-mediation-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-much-does-family-mediation-cost/",
+      "destination": "/how-much-does-mediation-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-much-does-family-mediation-cost",
+      "destination": "/how-much-does-mediation-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-much-does-mediation-cost/",
+      "destination": "/how-much-does-mediation-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/how-much-does-mediation-cost",
+      "destination": "/how-much-does-mediation-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/is-family-mediation-confidential/",
+      "destination": "/what-is-mediation-in-family-law/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/is-family-mediation-confidential",
+      "destination": "/what-is-mediation-in-family-law/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/is-mediation-legally-binding/",
+      "destination": "/consent-orders-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/is-mediation-legally-binding",
+      "destination": "/consent-orders-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/is-workplace-mediation-confidential/",
+      "destination": "/workplace-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/is-workplace-mediation-confidential",
+      "destination": "/workplace-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-happens-during-mediation/",
+      "destination": "/what-is-mediation-in-family-law/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-happens-during-mediation",
+      "destination": "/what-is-mediation-in-family-law/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-if-my-ex-refuses-mediation/",
+      "destination": "/is-family-law-mediation-compulsory/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-if-my-ex-refuses-mediation",
+      "destination": "/is-family-law-mediation-compulsory/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-is-a-section-60i-certificate/",
+      "destination": "/section-60i-certificate-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-is-a-section-60i-certificate",
+      "destination": "/section-60i-certificate-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-is-estate-mediation/",
+      "destination": "/estate-inheritance-dispute-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-is-estate-mediation",
+      "destination": "/estate-inheritance-dispute-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-is-family-dispute-resolution/",
+      "destination": "/what-is-mediation-in-family-law/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-is-family-dispute-resolution",
+      "destination": "/what-is-mediation-in-family-law/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-is-shuttle-mediation/",
+      "destination": "/shuttle-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/questions/what-is-shuttle-mediation",
+      "destination": "/shuttle-mediation-guide/",
+      "permanent": true
+    },
     {
       "source": "/mediation-information/",
       "destination": "/how-mediation-works/",
@@ -1029,94 +1317,636 @@
       "destination": "/separation-guide/",
       "permanent": true
     },
-    { "source": "/law-firms/", "destination": "/family-lawyers/", "permanent": true },
-    { "source": "/law-firms", "destination": "/family-lawyers/", "permanent": true },
-    { "source": "/sydney-family-mediation/", "destination": "/sydney-mediation/", "permanent": true },
-    { "source": "/sydney-family-mediation", "destination": "/sydney-mediation/", "permanent": true },
-    { "source": "/melbourne-family-law-mediation/", "destination": "/melbourne-mediation/", "permanent": true },
-    { "source": "/melbourne-family-law-mediation", "destination": "/melbourne-mediation/", "permanent": true },
-    { "source": "/hobart-family-law-mediation/", "destination": "/hobart-mediation/", "permanent": true },
-    { "source": "/hobart-family-law-mediation", "destination": "/hobart-mediation/", "permanent": true },
-    { "source": "/darwin-family-law-mediation/", "destination": "/darwin-mediation/", "permanent": true },
-    { "source": "/darwin-family-law-mediation", "destination": "/darwin-mediation/", "permanent": true },
-    { "source": "/family-law-townsville-mediation/", "destination": "/townsville-mediation/", "permanent": true },
-    { "source": "/family-law-townsville-mediation", "destination": "/townsville-mediation/", "permanent": true },
-    { "source": "/wollongong-family-law-mediation/", "destination": "/wollongong-mediation/", "permanent": true },
-    { "source": "/wollongong-family-law-mediation", "destination": "/wollongong-mediation/", "permanent": true },
-    { "source": "/brisbane-family-mediation/", "destination": "/brisbane-mediation/", "permanent": true },
-    { "source": "/brisbane-family-mediation", "destination": "/brisbane-mediation/", "permanent": true },
-    { "source": "/family-law-brisbane-mediation/", "destination": "/brisbane-mediation/", "permanent": true },
-    { "source": "/family-law-brisbane-mediation", "destination": "/brisbane-mediation/", "permanent": true },
-    { "source": "/gold-coast-family-law-mediation/", "destination": "/gold-coast-mediation/", "permanent": true },
-    { "source": "/gold-coast-family-law-mediation", "destination": "/gold-coast-mediation/", "permanent": true },
-    { "source": "/family-law-gold-coast-mediation/", "destination": "/gold-coast-mediation/", "permanent": true },
-    { "source": "/family-law-gold-coast-mediation", "destination": "/gold-coast-mediation/", "permanent": true },
-    { "source": "/family-law-perth-mediation/", "destination": "/perth-mediation/", "permanent": true },
-    { "source": "/family-law-perth-mediation", "destination": "/perth-mediation/", "permanent": true },
-    { "source": "/perth-family-law-medition/", "destination": "/perth-mediation/", "permanent": true },
-    { "source": "/perth-family-law-medition", "destination": "/perth-mediation/", "permanent": true },
-    { "source": "/perth-family-lawyers-2/", "destination": "/perth-mediation/", "permanent": true },
-    { "source": "/perth-family-lawyers-2", "destination": "/perth-mediation/", "permanent": true },
-    { "source": "/perth-family-law-mediation/", "destination": "/perth-mediation/", "permanent": true },
-    { "source": "/perth-family-law-mediation", "destination": "/perth-mediation/", "permanent": true },
-    { "source": "/adelaide-family-mediation/", "destination": "/adelaide-mediation/", "permanent": true },
-    { "source": "/adelaide-family-mediation", "destination": "/adelaide-mediation/", "permanent": true },
-    { "source": "/canberra-mediation-services/", "destination": "/canberra-mediation/", "permanent": true },
-    { "source": "/canberra-mediation-services", "destination": "/canberra-mediation/", "permanent": true },
-    { "source": "/canberra-family-law-mediation/", "destination": "/canberra-mediation/", "permanent": true },
-    { "source": "/canberra-family-law-mediation", "destination": "/canberra-mediation/", "permanent": true },
-    { "source": "/average-split-in-a-divorce-settlement-australia/", "destination": "/what-is-the-average-split-in-a-divorce-settlement-australia/", "permanent": true },
-    { "source": "/average-split-in-a-divorce-settlement-australia", "destination": "/what-is-the-average-split-in-a-divorce-settlement-australia/", "permanent": true },
-    { "source": "/the-2022-guide-for-preparing-for-mediation/", "destination": "/preparing-for-mediation/", "permanent": true },
-    { "source": "/the-2022-guide-for-preparing-for-mediation", "destination": "/preparing-for-mediation/", "permanent": true },
-    { "source": "/2025-guide-for-preparing-for-mediation/", "destination": "/preparing-for-mediation/", "permanent": true },
-    { "source": "/2025-guide-for-preparing-for-mediation", "destination": "/preparing-for-mediation/", "permanent": true },
-    { "source": "/family-law-separation-agreements-the-2022-guide/", "destination": "/separation-guide/", "permanent": true },
-    { "source": "/family-law-separation-agreements-the-2022-guide", "destination": "/separation-guide/", "permanent": true },
-    { "source": "/family-court-process-2022-update/", "destination": "/family-court-process/", "permanent": true },
-    { "source": "/family-court-process-2022-update", "destination": "/family-court-process/", "permanent": true },
-    { "source": "/superannuation-and-family-law-important-2022-update/", "destination": "/superannuation-and-divorce/", "permanent": true },
-    { "source": "/superannuation-and-family-law-important-2022-update", "destination": "/superannuation-and-divorce/", "permanent": true },
-    { "source": "/surrogacy-laws-in-australia-the-2022-legal-guide/", "destination": "/surrogacy-laws/", "permanent": true },
-    { "source": "/surrogacy-laws-in-australia-the-2022-legal-guide", "destination": "/surrogacy-laws/", "permanent": true },
-    { "source": "/financial-binding-agreement/", "destination": "/financial-agreements-mediation/", "permanent": true },
-    { "source": "/financial-binding-agreement", "destination": "/financial-agreements-mediation/", "permanent": true },
-    { "source": "/binding-financial-agreements/", "destination": "/binding-financial-agreements-guide/", "permanent": true },
-    { "source": "/binding-financial-agreements", "destination": "/binding-financial-agreements-guide/", "permanent": true },
-    { "source": "/what-is-a-prenup-agreement-in-2024-your-comprehensive-guide-to-financial-security/", "destination": "/binding-financial-agreements-guide/", "permanent": true },
-    { "source": "/what-is-a-prenup-agreement-in-2024-your-comprehensive-guide-to-financial-security", "destination": "/binding-financial-agreements-guide/", "permanent": true },
-    { "source": "/how-is-mediation-different-from-collaborative-law/", "destination": "/collaborative-family-lawyers/", "permanent": true },
-    { "source": "/how-is-mediation-different-from-collaborative-law", "destination": "/collaborative-family-lawyers/", "permanent": true },
-    { "source": "/what-happens-to-a-business-after-or-during-divorce/", "destination": "/business-in-divorce/", "permanent": true },
-    { "source": "/what-happens-to-a-business-after-or-during-divorce", "destination": "/business-in-divorce/", "permanent": true },
-    { "source": "/understanding-intervention-orders-everything-you-need-to-know/", "destination": "/domestic-violence-and-family-law/", "permanent": true },
-    { "source": "/understanding-intervention-orders-everything-you-need-to-know", "destination": "/domestic-violence-and-family-law/", "permanent": true },
-    { "source": "/family-law-arbitrators/", "destination": "/family-law-arbitration/", "permanent": true },
-    { "source": "/family-law-arbitrators", "destination": "/family-law-arbitration/", "permanent": true },
-    { "source": "/contact/", "destination": "/contact-us/", "permanent": true },
-    { "source": "/contact", "destination": "/contact-us/", "permanent": true },
-    { "source": "/author/:path*", "destination": "/about-mediations-australia/", "permanent": true },
-    { "source": "/ff_lawyer/farley-tolpen/", "destination": "/our-team/farley-tolpen/", "permanent": true },
-    { "source": "/ff_lawyer/farley-tolpen", "destination": "/our-team/farley-tolpen/", "permanent": true },
-    { "source": "/ff_lawyer/:path*", "destination": "/our-team/", "permanent": true },
-    { "source": "/scholarships/", "destination": "/guides/", "permanent": true },
-    { "source": "/scholarships", "destination": "/guides/", "permanent": true },
-    { "source": "/category/:path*", "destination": "/guides/", "permanent": true },
-    { "source": "/how-to-get-divorce-papers-the-2022-guide/embed/", "destination": "/how-to-get-a-divorce-in-australia-a-step-by-step-guide/", "permanent": true },
-    { "source": "/mediation-resources/mediation-in-property-settlement-cases/", "destination": "/property-settlement-mediation-guide/", "permanent": true },
-    { "source": "/mediation-resources/mediation-in-property-settlement-cases", "destination": "/property-settlement-mediation-guide/", "permanent": true },
-    { "source": "/mediation-resources/5-reasons-why-you-should-consider-mediation-for-child-custody-disputes/", "destination": "/child-custody-mediation/", "permanent": true },
-    { "source": "/mediation-resources/5-reasons-why-you-should-consider-mediation-for-child-custody-disputes", "destination": "/child-custody-mediation/", "permanent": true },
-    { "source": "/mediation-resources/the-role-of-the-lawyer-in-mediation/", "destination": "/mediate-or-litigate/", "permanent": true },
-    { "source": "/mediation-resources/the-role-of-the-lawyer-in-mediation", "destination": "/mediate-or-litigate/", "permanent": true },
-    { "source": "/mediation-resources/how-much-does-mediation-cost/", "destination": "/how-much-does-mediation-cost/", "permanent": true },
-    { "source": "/mediation-resources/how-much-does-mediation-cost", "destination": "/how-much-does-mediation-cost/", "permanent": true },
-    { "source": "/mediation-resources/difference-between-mediation-conciliation/", "destination": "/conciliation-vs-mediation/", "permanent": true },
-    { "source": "/mediation-resources/difference-between-mediation-conciliation", "destination": "/conciliation-vs-mediation/", "permanent": true },
-    { "source": "/mediation-resources/family-law-mediation-what-happens-if-i-dont-want-to-do-it/", "destination": "/is-family-law-mediation-compulsory/", "permanent": true },
-    { "source": "/mediation-resources/family-law-mediation-what-happens-if-i-dont-want-to-do-it", "destination": "/is-family-law-mediation-compulsory/", "permanent": true },
-    { "source": "/mediation-resources/how-mediation-can-help-in-financial-agreements/", "destination": "/binding-financial-agreements-guide/", "permanent": true },
-    { "source": "/mediation-resources/how-mediation-can-help-in-financial-agreements", "destination": "/binding-financial-agreements-guide/", "permanent": true }
+    {
+      "source": "/law-firms/",
+      "destination": "/family-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/law-firms",
+      "destination": "/family-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/sydney-family-mediation/",
+      "destination": "/sydney-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/sydney-family-mediation",
+      "destination": "/sydney-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/melbourne-family-law-mediation/",
+      "destination": "/melbourne-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/melbourne-family-law-mediation",
+      "destination": "/melbourne-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/hobart-family-law-mediation/",
+      "destination": "/hobart-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/hobart-family-law-mediation",
+      "destination": "/hobart-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/darwin-family-law-mediation/",
+      "destination": "/darwin-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/darwin-family-law-mediation",
+      "destination": "/darwin-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-townsville-mediation/",
+      "destination": "/townsville-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-townsville-mediation",
+      "destination": "/townsville-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/wollongong-family-law-mediation/",
+      "destination": "/wollongong-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/wollongong-family-law-mediation",
+      "destination": "/wollongong-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/brisbane-family-mediation/",
+      "destination": "/brisbane-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/brisbane-family-mediation",
+      "destination": "/brisbane-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-brisbane-mediation/",
+      "destination": "/brisbane-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-brisbane-mediation",
+      "destination": "/brisbane-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/gold-coast-family-law-mediation/",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/gold-coast-family-law-mediation",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-gold-coast-mediation/",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-gold-coast-mediation",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-perth-mediation/",
+      "destination": "/perth-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-perth-mediation",
+      "destination": "/perth-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/perth-family-law-medition/",
+      "destination": "/perth-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/perth-family-law-medition",
+      "destination": "/perth-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/perth-family-lawyers-2/",
+      "destination": "/perth-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/perth-family-lawyers-2",
+      "destination": "/perth-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/perth-family-law-mediation/",
+      "destination": "/perth-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/perth-family-law-mediation",
+      "destination": "/perth-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/adelaide-family-mediation/",
+      "destination": "/adelaide-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/adelaide-family-mediation",
+      "destination": "/adelaide-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/canberra-mediation-services/",
+      "destination": "/canberra-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/canberra-mediation-services",
+      "destination": "/canberra-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/canberra-family-law-mediation/",
+      "destination": "/canberra-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/canberra-family-law-mediation",
+      "destination": "/canberra-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/average-split-in-a-divorce-settlement-australia/",
+      "destination": "/what-is-the-average-split-in-a-divorce-settlement-australia/",
+      "permanent": true
+    },
+    {
+      "source": "/average-split-in-a-divorce-settlement-australia",
+      "destination": "/what-is-the-average-split-in-a-divorce-settlement-australia/",
+      "permanent": true
+    },
+    {
+      "source": "/the-2022-guide-for-preparing-for-mediation/",
+      "destination": "/preparing-for-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/the-2022-guide-for-preparing-for-mediation",
+      "destination": "/preparing-for-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/2025-guide-for-preparing-for-mediation/",
+      "destination": "/preparing-for-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/2025-guide-for-preparing-for-mediation",
+      "destination": "/preparing-for-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-separation-agreements-the-2022-guide/",
+      "destination": "/separation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-separation-agreements-the-2022-guide",
+      "destination": "/separation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/family-court-process-2022-update/",
+      "destination": "/family-court-process/",
+      "permanent": true
+    },
+    {
+      "source": "/family-court-process-2022-update",
+      "destination": "/family-court-process/",
+      "permanent": true
+    },
+    {
+      "source": "/superannuation-and-family-law-important-2022-update/",
+      "destination": "/superannuation-and-divorce/",
+      "permanent": true
+    },
+    {
+      "source": "/superannuation-and-family-law-important-2022-update",
+      "destination": "/superannuation-and-divorce/",
+      "permanent": true
+    },
+    {
+      "source": "/surrogacy-laws-in-australia-the-2022-legal-guide/",
+      "destination": "/surrogacy-laws/",
+      "permanent": true
+    },
+    {
+      "source": "/surrogacy-laws-in-australia-the-2022-legal-guide",
+      "destination": "/surrogacy-laws/",
+      "permanent": true
+    },
+    {
+      "source": "/financial-binding-agreement/",
+      "destination": "/financial-agreements-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/financial-binding-agreement",
+      "destination": "/financial-agreements-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/binding-financial-agreements/",
+      "destination": "/binding-financial-agreements-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/binding-financial-agreements",
+      "destination": "/binding-financial-agreements-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-a-prenup-agreement-in-2024-your-comprehensive-guide-to-financial-security/",
+      "destination": "/binding-financial-agreements-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-a-prenup-agreement-in-2024-your-comprehensive-guide-to-financial-security",
+      "destination": "/binding-financial-agreements-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/how-is-mediation-different-from-collaborative-law/",
+      "destination": "/collaborative-family-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/how-is-mediation-different-from-collaborative-law",
+      "destination": "/collaborative-family-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/what-happens-to-a-business-after-or-during-divorce/",
+      "destination": "/business-in-divorce/",
+      "permanent": true
+    },
+    {
+      "source": "/what-happens-to-a-business-after-or-during-divorce",
+      "destination": "/business-in-divorce/",
+      "permanent": true
+    },
+    {
+      "source": "/understanding-intervention-orders-everything-you-need-to-know/",
+      "destination": "/domestic-violence-and-family-law/",
+      "permanent": true
+    },
+    {
+      "source": "/understanding-intervention-orders-everything-you-need-to-know",
+      "destination": "/domestic-violence-and-family-law/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-arbitrators/",
+      "destination": "/family-law-arbitration/",
+      "permanent": true
+    },
+    {
+      "source": "/family-law-arbitrators",
+      "destination": "/family-law-arbitration/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:path*",
+      "destination": "/about-mediations-australia/",
+      "permanent": true
+    },
+    {
+      "source": "/ff_lawyer/farley-tolpen/",
+      "destination": "/our-team/farley-tolpen/",
+      "permanent": true
+    },
+    {
+      "source": "/ff_lawyer/farley-tolpen",
+      "destination": "/our-team/farley-tolpen/",
+      "permanent": true
+    },
+    {
+      "source": "/ff_lawyer/:path*",
+      "destination": "/our-team/",
+      "permanent": true
+    },
+    {
+      "source": "/scholarships/",
+      "destination": "/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/scholarships",
+      "destination": "/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-get-divorce-papers-the-2022-guide/embed/",
+      "destination": "/how-to-get-a-divorce-in-australia-a-step-by-step-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/mediation-in-property-settlement-cases/",
+      "destination": "/property-settlement-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/mediation-in-property-settlement-cases",
+      "destination": "/property-settlement-mediation-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/5-reasons-why-you-should-consider-mediation-for-child-custody-disputes/",
+      "destination": "/child-custody-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/5-reasons-why-you-should-consider-mediation-for-child-custody-disputes",
+      "destination": "/child-custody-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/the-role-of-the-lawyer-in-mediation/",
+      "destination": "/mediate-or-litigate/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/the-role-of-the-lawyer-in-mediation",
+      "destination": "/mediate-or-litigate/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/how-much-does-mediation-cost/",
+      "destination": "/how-much-does-mediation-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/how-much-does-mediation-cost",
+      "destination": "/how-much-does-mediation-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/difference-between-mediation-conciliation/",
+      "destination": "/conciliation-vs-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/difference-between-mediation-conciliation",
+      "destination": "/conciliation-vs-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/family-law-mediation-what-happens-if-i-dont-want-to-do-it/",
+      "destination": "/is-family-law-mediation-compulsory/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/family-law-mediation-what-happens-if-i-dont-want-to-do-it",
+      "destination": "/is-family-law-mediation-compulsory/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/how-mediation-can-help-in-financial-agreements/",
+      "destination": "/binding-financial-agreements-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/mediation-resources/how-mediation-can-help-in-financial-agreements",
+      "destination": "/binding-financial-agreements-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-melbourne/",
+      "destination": "/melbourne-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-melbourne",
+      "destination": "/melbourne-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-brisbane/",
+      "destination": "/brisbane-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-brisbane",
+      "destination": "/brisbane-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-perth/",
+      "destination": "/perth-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-perth",
+      "destination": "/perth-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-adelaide/",
+      "destination": "/adelaide-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-adelaide",
+      "destination": "/adelaide-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-canberra/",
+      "destination": "/canberra-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-canberra",
+      "destination": "/canberra-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-gold-coast/",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/divorce-mediation-gold-coast",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/parenting-mediation-adelaide/",
+      "destination": "/adelaide-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/parenting-mediation-adelaide",
+      "destination": "/adelaide-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/parenting-mediation-canberra/",
+      "destination": "/canberra-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/parenting-mediation-canberra",
+      "destination": "/canberra-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/parenting-mediation-gold-coast/",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/parenting-mediation-gold-coast",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/property-settlement-mediation-adelaide/",
+      "destination": "/adelaide-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/property-settlement-mediation-adelaide",
+      "destination": "/adelaide-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/property-settlement-mediation-canberra/",
+      "destination": "/canberra-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/property-settlement-mediation-canberra",
+      "destination": "/canberra-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/property-settlement-mediation-gold-coast/",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/property-settlement-mediation-gold-coast",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/workplace-mediation-adelaide/",
+      "destination": "/adelaide-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/workplace-mediation-adelaide",
+      "destination": "/adelaide-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/workplace-mediation-gold-coast/",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/workplace-mediation-gold-coast",
+      "destination": "/gold-coast-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/launceston-mediation/",
+      "destination": "/hobart-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/launceston-mediation",
+      "destination": "/hobart-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/mackay-mediation/",
+      "destination": "/regional-queensland-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/mackay-mediation",
+      "destination": "/regional-queensland-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/rockhampton-mediation/",
+      "destination": "/regional-queensland-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/rockhampton-mediation",
+      "destination": "/regional-queensland-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/toowoomba-mediation/",
+      "destination": "/regional-queensland-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/toowoomba-mediation",
+      "destination": "/regional-queensland-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/coffs-harbour-mediation/",
+      "destination": "/regional-nsw-mediation/",
+      "permanent": true
+    },
+    {
+      "source": "/coffs-harbour-mediation",
+      "destination": "/regional-nsw-mediation/",
+      "permanent": true
+    }
   ],
   "headers": [
     {

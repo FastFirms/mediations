@@ -3,7 +3,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from templates import DOMAIN, SERVICES
-from location_data import LOCATION_DATA
+from gen_locations import load_pages as _load_location_pages
 
 OUT = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATE = "2026-05-28"
@@ -35,18 +35,18 @@ core = ["family-law-mediation","how-mediation-works","about-mediations-australia
         # service-city pages
         "property-settlement-mediation-sydney",
         "parenting-mediation-sydney","workplace-mediation-sydney",
-        "property-settlement-mediation-melbourne","divorce-mediation-melbourne",
+        "property-settlement-mediation-melbourne",
         "parenting-mediation-melbourne","workplace-mediation-melbourne",
-        "property-settlement-mediation-brisbane","divorce-mediation-brisbane",
+        "property-settlement-mediation-brisbane",
         "parenting-mediation-brisbane","workplace-mediation-brisbane",
-        "property-settlement-mediation-perth","divorce-mediation-perth",
+        "property-settlement-mediation-perth",
         "parenting-mediation-perth","workplace-mediation-perth",
-        "property-settlement-mediation-adelaide","divorce-mediation-adelaide",
-        "parenting-mediation-adelaide","workplace-mediation-adelaide",
-        "property-settlement-mediation-canberra","divorce-mediation-canberra",
-        "parenting-mediation-canberra","workplace-mediation-canberra",
-        "property-settlement-mediation-gold-coast","divorce-mediation-gold-coast",
-        "parenting-mediation-gold-coast","workplace-mediation-gold-coast",
+        
+        
+        
+        "workplace-mediation-canberra",
+        
+        
         "how-we-help","privacy-policy",
         "unfair-dismissal-termination-mediation","workplace-bullying-harassment-mediation",
         "general-protections-discrimination-mediation","partnership-executive-exit-mediation",
@@ -182,8 +182,8 @@ for c in core:
     urls.append((c, "0.9", "monthly"))
 for s, _, _ in SERVICES:
     urls.append((s, "0.9", "monthly"))
-for row in LOCATION_DATA:
-    urls.append((row[0], "0.8", "monthly"))
+for _p in _load_location_pages():
+    urls.append((_p["slug"], "0.8", "monthly"))
 
 # Slugs that 308-redirect in vercel.json — never list a redirecting URL.
 REDIRECTED = {"fathers-rights",
