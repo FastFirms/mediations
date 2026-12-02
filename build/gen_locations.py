@@ -114,7 +114,7 @@ LOC_CSS = """<style>
 .loc-links a{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;color:var(--sage-deep);height:100%}
 .loc-links a:hover{border-color:var(--sage-deep)}
 .loc-links small{display:block;font-weight:400;color:var(--ink-soft);margin-bottom:4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
-@media(max-width:900px){.svc-layout{grid-template-columns:1fr!important}.svc-layout aside{position:static!important}}
+@media(max-width:900px){.loc-hero{background-image:none!important;background-color:var(--sand,#f5f9ff)}.svc-layout{grid-template-columns:1fr!important}.svc-layout aside{position:static!important}}
 </style>"""
 
 
@@ -166,7 +166,7 @@ def render(p):
 
     doc += f"""<main id="main">
 {crumb_html(trail)}
-<section class="phero" style="{hero_style}">
+<section class="phero loc-hero" style="{hero_style}">
   <div class="phero-blob" style="opacity:.2"></div>
   <div class="wrap">
     <span class="eyebrow"><span class="pulse"></span>{p.get('eyebrow', esc(city) + ' · ' + p['state'])}</span>
