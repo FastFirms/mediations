@@ -407,15 +407,16 @@ DAN_TOOMBS = {
     "name": "Dan Toombs",
     "jobTitle": "Founder & Accredited Mediator",
     "description": (
-        "Dan Toombs is an AMDRAS-accredited mediator, award-winning lawyer, "
-        "former tribunal member (QCAT), former CEO and Board Director, "
-        "and Winston Churchill Fellow. He founded Mediations Australia to give "
-        "individuals and businesses a practical, durable alternative to litigation."
+        "Dan Toombs is an Australian lawyer, accredited mediator, published author and "
+        "legal industry entrepreneur with more than 20 years of experience across law, "
+        "law reform, dispute resolution, legal technology and access to justice. "
+        "He is the founder of Mediations Australia."
     ),
     "url": f"{DOMAIN}/our-team/dan-toombs/",
     "image": f"{DOMAIN}/assets/images/Dan-Bio.png",
     "sameAs": [
         "https://www.linkedin.com/in/dantoombs/",
+        "https://lawbydan.com/about/",
         "https://amdras.au/",
         "https://www.churchilltrust.com.au/",
     ],
