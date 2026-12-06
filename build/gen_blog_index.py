@@ -120,6 +120,8 @@ PARENTING = [
 ]
 
 PROPERTY = [
+    ("grey-divorce-australia", "Grey Divorce in Australia", "Separating over 50 — super, the Age Pension, the family home, maintenance and wills."),
+    ("short-marriage-property-settlement-australia", "Property Settlement After a Short Marriage", "No automatic 50/50 — contributions, the de facto 2-year rule, time limits and mediation."),
     ("joint-mortgage-after-separation-australia", "Joint Mortgage After Separation", "Who pays, staying liable, hardship help, refinancing and options for the home after separation."),
     ("property-settlement-timeline",   "Property Settlement Timeline in Australia",          "Mediation: 3–6 months. Court: 2–5 years. Every path explained with costs."),
     ("property-settlement-after-separation", "Property Settlement After Separation",          "The four-step process, asset pool, time limits and how to settle without court."),
