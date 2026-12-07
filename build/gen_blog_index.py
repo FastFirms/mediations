@@ -369,8 +369,12 @@ for _,_,_,posts in TOPICS:
 
 # ── FEATURED / RECENT ─────────────────────────────────────────────────────────
 # Update FEATURED_SLUG to the newest article each batch.
-FEATURED_SLUG = "joint-mortgage-after-separation-australia"
+FEATURED_SLUG = "grey-divorce-australia"
 RECENT_SLUGS = [
+    "short-marriage-property-settlement-australia",
+    "responding-to-family-court-application",
+    "emergency-parenting-orders-australia",
+    "joint-mortgage-after-separation-australia",
     "parenting-arrangements-for-teenagers-australia",
     "superannuation-death-benefit-disputes",
     "notional-estate-nsw",
