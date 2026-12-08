@@ -31,7 +31,8 @@ BLOG=['notional-estate-nsw','superannuation-death-benefit-disputes','flexible-wo
       'child-support-arrears-australia','family-report-explained',
       'parenting-arrangements-for-teenagers-australia','joint-mortgage-after-separation-australia',
       'responding-to-family-court-application','emergency-parenting-orders-australia',
-      'grey-divorce-australia','short-marriage-property-settlement-australia']
+      'grey-divorce-australia','short-marriage-property-settlement-australia',
+      'intervention-orders-family-law-australia','enforcing-consent-orders-australia']
 
 def content_only(s):
     s=re.sub(r'<header.*?</header>','',s,flags=re.S)

@@ -258,6 +258,7 @@ PROCESS = [
     ("what-is-the-magellan-list", "What is the Magellan List?", "What is the Magellan List? It's a very commonly asked question. In this article, we give you all the information you need to know about the Magella..."),
     ("when-is-mediation-not-a-good-idea", "When is Mediation Not a Good Idea?", "When is Mediation Not a Good Idea. In this article we explain all the circumstances when mediation might not be best for you."),
     ("who-gets-the-dog-how-mediation-resolves-pet-disputes-after-separation", "Who Gets the Dog? How Mediation Resolves Pet Disputes…", "Discover how mediation"),
+    ("enforcing-consent-orders-australia", "Enforcing Consent Orders in Australia", "What to do when consent orders are breached — contravention, penalties and mediation options."),
     ("why-arbitration-might-be-the-best-way-to-resolve-your-complex-family-law-dispute", "Why Arbitration Might Be the Best Way to Resolve Your…", "Why Arbitration Might Be the Best Way to Resolve Your…"),
     ("why-going-to-court-for-your-family-law-dispute-is-a-mistake", "Why Going to Court for Your Family Law Dispute is a Mistake", "Why Going to Court for Your Family Law Dispute is a Mistake"),
     ("why-mediation-works-the-science-behind-it", "Why Mediation Works: The Science Behind It", "Why mediation works is a commonly asked question. In tyhis article we give you the empirical evidence behind why mediation..."),
@@ -289,6 +290,7 @@ HIGH_CONFLICT = [
     ("what-is-a-dvo-how-to-apply-for-a-domestic-violence-order", "What is a DVO? How to Apply for a Domestic Violence Order", "Domestic abuse has long-term consequences for the victim, their children, and their families. Learn everything you need to know about obtaining a d..."),
     ("what-is-a-restraining-order", "What is a Restraining Order? Everything You Need to Know", "One way for attempting to control the actions of a person who you fear will commit violence against you or your family is a restraining order."),
     ("what-is-an-avo", "What is an AVO?", "What is an AVO? Learn about Apprehended Violence Orders and how they can protect you from domestic and personal violence. Discover the types of AVO..."),
+    ("intervention-orders-family-law-australia", "Intervention Orders and Family Law", "How AVOs, IVOs and DVOs work alongside parenting orders, state-by-state guide and shuttle mediation."),
 ]
 
 WORKPLACE = [
@@ -369,8 +371,10 @@ for _,_,_,posts in TOPICS:
 
 # ── FEATURED / RECENT ─────────────────────────────────────────────────────────
 # Update FEATURED_SLUG to the newest article each batch.
-FEATURED_SLUG = "grey-divorce-australia"
+FEATURED_SLUG = "intervention-orders-family-law-australia"
 RECENT_SLUGS = [
+    "enforcing-consent-orders-australia",
+    "grey-divorce-australia",
     "short-marriage-property-settlement-australia",
     "responding-to-family-court-application",
     "emergency-parenting-orders-australia",
@@ -384,8 +388,6 @@ RECENT_SLUGS = [
     "parenting-arrangements-for-babies-australia",
     "centrelink-after-separation",
     "flexible-work-request-refused",
-    "separating-after-the-holidays",
-    "interim-parenting-orders-australia",
 ]
 
 
