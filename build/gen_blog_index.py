@@ -261,6 +261,8 @@ PROCESS = [
     ("enforcing-consent-orders-australia", "Enforcing Consent Orders in Australia", "What to do when consent orders are breached — contravention, penalties and mediation options."),
     ("family-violence-property-settlement-australia", "Family Violence and Property Settlement", "How family violence and economic abuse affect property settlement after the 2025 Family Law Act changes."),
     ("changing-childs-surname-after-separation-australia", "Changing a Child's Surname After Separation", "Consent rules, state registries, how courts decide and how mediation resolves surname disputes."),
+    ("separation-under-one-roof-australia", "Separation Under One Roof in Australia", "Can you be separated while living together? How to prove it for divorce, property and parenting."),
+    ("how-to-prepare-for-family-mediation-australia", "How to Prepare for Family Mediation", "Practical steps to prepare for family mediation — documents, priorities, what to expect and how to get the best outcome."),
     ("why-arbitration-might-be-the-best-way-to-resolve-your-complex-family-law-dispute", "Why Arbitration Might Be the Best Way to Resolve Your…", "Why Arbitration Might Be the Best Way to Resolve Your…"),
     ("why-going-to-court-for-your-family-law-dispute-is-a-mistake", "Why Going to Court for Your Family Law Dispute is a Mistake", "Why Going to Court for Your Family Law Dispute is a Mistake"),
     ("why-mediation-works-the-science-behind-it", "Why Mediation Works: The Science Behind It", "Why mediation works is a commonly asked question. In tyhis article we give you the empirical evidence behind why mediation..."),
@@ -373,12 +375,12 @@ for _,_,_,posts in TOPICS:
 
 # ── FEATURED / RECENT ─────────────────────────────────────────────────────────
 # Update FEATURED_SLUG to the newest article each batch.
-FEATURED_SLUG = "family-violence-property-settlement-australia"
+FEATURED_SLUG = "separation-under-one-roof-australia"
 RECENT_SLUGS = [
+    "how-to-prepare-for-family-mediation-australia",
     "changing-childs-surname-after-separation-australia",
+    "family-violence-property-settlement-australia",
     "intervention-orders-family-law-australia",
-    "enforcing-consent-orders-australia",
-    "grey-divorce-australia",
     "short-marriage-property-settlement-australia",
     "responding-to-family-court-application",
     "emergency-parenting-orders-australia",
