@@ -8,6 +8,19 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from gen_blog import post, key_takeaway, inline_cta
 from authority_sources import cite
+from templates import BOOK_URL, PHONE, PHONE_HREF
+
+def promo_panel(heading, text, points):
+    """Strong branded CTA panel with book and call buttons."""
+    lis = "".join(f'<li style="color:#fff;margin:0 0 8px">{x}</li>' for x in points)
+    return f"""<div class="ma-promo" style="background:var(--sage-deep);border-radius:20px;padding:32px 28px;margin:40px 0">
+<p style="color:#fff!important;font-family:var(--serif);font-size:1.5rem;font-weight:600;line-height:1.3;margin:0 0 12px">{heading}</p>
+<p style="color:#fff!important;margin:0 0 16px">{text}</p>
+<ul style="margin:0 0 22px">{lis}</ul>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="{BOOK_URL}" class="btn btn-primary" style="color:#fff;text-decoration:none">Book a Free Consultation <span class="arr">→</span></a>
+<a href="{PHONE_HREF}" class="btn" style="background:#fff;color:var(--ink);text-decoration:none">Call {PHONE}</a>
+</div></div>"""
 
 body1 = (
   key_takeaway("Since 7 July 2026, the Fair Work Commission can bring the parties to a "
@@ -29,7 +42,12 @@ body1 = (
 </table></figure>
 <p>The legislative changes are in Schedule 1, Parts 5 to 8 of the {cite('bcw_act_2026')}. For the wider system, see our guide to <a href="/the-role-of-fair-work-australia-and-workplace-mediation/">the Fair Work system and workplace mediation</a>.</p>
 """
-  + inline_cta("Not sure which of these changes touches your situation? Talk it through with a workplace mediator.")
+  + promo_panel("In a dismissal dispute? Talk to Mediations Australia first.",
+      "We help employers and employees across Australia resolve workplace disputes privately, before or alongside a Fair Work claim.",
+      ["Nationally accredited, independent mediators",
+       "Clear pricing: from $2,200 + GST in total for two parties",
+       "In person or online, Australia-wide",
+       "Free, confidential first consultation with no obligation"])
   + f"""
 <h2 id="general-protections">General protections claims move sooner</h2>
 <p>A general protections dismissal claim says a person was dismissed for a reason the law prohibits. Examples include making a complaint about their employment, taking a protected type of leave, or having an attribute such as a disability or family responsibilities.</p>
@@ -38,7 +56,7 @@ body1 = (
 <p><strong>What this means for employers:</strong> attending a conference does not concede that you dismissed anyone. The change concerns the conciliation stage. If the claim does not settle, whether there was a dismissal can still be contested later.</p>
 <p><strong>What this means for employees:</strong> you may reach a conference sooner, but an early conference is not a sign that your case is strong. You still need to explain what happened, when, and why you say the reason was unlawful.</p>
 """
-  + inline_cta("Facing an early conference? Preparation makes the difference. Speak with a mediator before the day arrives.")
+  + inline_cta("Conference coming up? Mediations Australia can bring both sides together beforehand, with more time to reach a workable agreement.", "Talk to a workplace mediator")
   + f"""
 <h2 id="on-the-papers">Unfair dismissal decided on the papers</h2>
 <p>An unfair dismissal claim can now be decided without a conference or hearing, but only if two conditions are both met. The matter must appear capable of being properly decided without the parties attending, and both parties must consent.</p>
@@ -52,7 +70,7 @@ body1 = (
 </ul>
 <p>A paper decision is quicker and less stressful than a hearing. It is still a decision made by someone else, with a result neither side controls.</p>
 """
-  + inline_cta("Rather shape the outcome than wait for a decision? Mediation keeps the result in your hands.")
+  + inline_cta("Prefer to shape the outcome yourself? With Mediations Australia, nothing is agreed unless both sides agree to it.", "Book a free consultation")
   + f"""
 <h2 id="repeat-claims">Limits on repeated weak claims</h2>
 <p>Where the Commission dismisses an application because it is frivolous, vexatious or has no reasonable prospects of success, it can now go a step further. A Full Bench may order that the person cannot make further applications of a specified kind without permission.</p>
@@ -72,7 +90,7 @@ body1 = (
 </table></figure>
 <p class="source-note">Income limit, compensation cap and fee: {cite('fwc_fee_2026')}. The dollar limits apply to dismissals on or after 1 July 2026 and are indexed each year. You can ask the Commission to waive the fee for serious hardship.</p>
 """
-  + inline_cta("Unsure which claim fits, or whether to claim at all? Get clear on your options early.")
+  + inline_cta("Before a dispute becomes a drawn-out claim, find out whether mediation could resolve it. Our first consultation is free.", "Check if mediation fits")
   + f"""
 <h2 id="ai-rules">Using AI in a Fair Work matter</h2>
 <p>From 20 October 2026, anyone who uses a generative AI tool to prepare a document for a Commission case has to say so and explain how it was used. They must also check that the content is accurate and relevant. The Commission's {cite('fwc_genai')} applies to employers and representatives as well as employees.</p>
@@ -84,14 +102,14 @@ body1 = (
   <li><strong>Do not paste in confidential information</strong>, including medical records or settlement offers.</li>
 </ul>
 """
-  + inline_cta("A realistic view of your matter is worth more than a long document. Talk to a person who does this every week.")
+  + inline_cta("An AI tool cannot sit both sides down and help them agree. An accredited Mediations Australia mediator can.", "Speak to a real mediator")
   + f"""
 <h2 id="why-more-claims">Why the system is changing</h2>
 <p>The Commission is dealing with more disputes than ever. It received 53,666 applications of all kinds in 2025&ndash;26, up 22 per cent in a year. Unfair dismissal applications reached 18,653, and general protections dismissal applications reached 9,024, more than double the number five years earlier.</p>
 <p class="source-note">Source: {cite('fair_work')}, Annual Report 2025&ndash;26.</p>
 <p>Most of the 2026 changes push in one direction: get people talking sooner and spend less time on preliminary arguments. For both sides, that makes early preparation more valuable. Our article on <a href="/workplace-disputes-are-surging-why-early-mediation-is-the-smarter-path-forward/">why workplace disputes are surging</a> looks at the causes in more detail.</p>
 """
-  + inline_cta("Would you rather resolve this without joining the queue? Ask us about private workplace mediation.")
+  + inline_cta("Prefer a private conversation to a long formal process? Ask Mediations Australia about workplace mediation.", "Ask about your dispute")
   + f"""
 <h2 id="what-to-do-now">What to do in the first 21 days</h2>
 <p>The changes do not extend the deadline. The 21 days are calendar days, so weekends and public holidays count, including the Christmas and New Year break. More time is only given in exceptional circumstances. Our guide to <a href="/unfair-dismissal-21-day-rule/">the 21-day rule</a> explains how the clock works.</p>
@@ -110,22 +128,37 @@ body1 = (
   <li>Send someone to the conference who has authority to settle.</li>
 </ol>
 """
-  + inline_cta("The clock is short for both sides. Book a free, confidential consultation this week.")
+  + inline_cta("The 21 days keep running while you decide. Contact Mediations Australia early so you know your options before the deadline.", "Book a free consultation")
   + f"""
-<h2 id="mediation">Where private mediation fits</h2>
-<p>Commission conciliation is a good service and it resolves many disputes. It is also brief, scheduled by someone else, and only available once a claim has been lodged. Private <a href="/workplace-mediation/">workplace mediation</a> can happen earlier and allow more time.</p>
-<p>It can help in three situations:</p>
-<ul>
-  <li><strong>Before employment ends.</strong> A performance, conduct or restructure dispute may still be repairable, or both sides may prefer to agree on a dignified exit.</li>
-  <li><strong>After a dismissal.</strong> The parties can settle on terms the Commission may not order, such as an agreed statement of service, a mutual announcement or confidentiality.</li>
-  <li><strong>After a conference that did not settle.</strong> A longer session can pick up where a short one ran out of time.</li>
-</ul>
+<h2 id="mediation">How Mediations Australia can help</h2>
+<p>Commission conciliation is a good service and it resolves many disputes. It is also brief, scheduled by someone else, and only available once a claim has been lodged. Mediations Australia offers a private alternative that can start earlier and allow more time. We are independent of both sides and are not part of the Fair Work system.</p>
+<figure class="tbl"><table><caption>How our workplace mediation works at each stage</caption>
+  <thead><tr><th>Where you are now</th><th>What we can help you do</th></tr></thead>
+  <tbody>
+    <tr><td>Employment is strained but has not ended</td><td>Repair the working relationship, or agree on a dignified exit</td></tr>
+    <tr><td>A dismissal has happened</td><td>Settle on terms the Commission may not order, such as an agreed statement of service or announcement</td></tr>
+    <tr><td>A claim has been lodged</td><td>Mediate alongside the claim, in a session planned around your dispute</td></tr>
+    <tr><td>A conference did not settle it</td><td>Pick up where a short session ran out of time</td></tr>
+  </tbody>
+</table></figure>
+<h3>What working with us looks like</h3>
+<ol>
+  <li><strong>Free consultation.</strong> Tell us what has happened. We will say so if mediation is not the right step.</li>
+  <li><strong>Separate intake.</strong> The mediator speaks with each side privately about their goals and any concerns.</li>
+  <li><strong>Mediation session.</strong> A half or full day, in person or online, together or in separate rooms.</li>
+  <li><strong>Agreed actions.</strong> If you reach agreement, the commitments are written down in plain language. Each side can get legal advice before finalising settlement terms.</li>
+</ol>
+<h3>What it costs</h3>
+<p>Our workplace mediation is <strong>$2,200 + GST for a half day</strong> or <strong>$3,800 + GST for a full day</strong>. That is the total for two parties, not a price per person, and it includes intake with each side. Travel is quoted separately. See our <a href="/workplace-mediation-cost/">workplace mediation pricing</a> or read more about our <a href="/workplace-mediation/">workplace mediation service</a>.</p>
 <p><strong>One caution:</strong> private mediation does not stop the 21-day clock. If the deadline is close, lodge first and mediate alongside the claim.</p>
 <p>Mediation is not right for every dispute. If there has been violence, sexual harassment or serious bullying, or someone does not feel safe negotiating, a formal process or independent advice may need to come first. Court and tribunal decisions have their place. They are rarely the best place to start.</p>
 <p>Losing a job, or being accused of treating someone unfairly, can weigh heavily. If you are struggling, Lifeline is available on 13 11 14 and Beyond Blue on 1300 22 4636. In an emergency, call 000.</p>
 <p><em>This guide reflects the law as at 24 December 2026. It is general information, not legal advice.</em></p>
 """
-  + inline_cta("Whether you are the employer or the employee, an early conversation costs you nothing. Book a free consultation.")
+  + promo_panel("Resolve it early, privately and on terms you both accept.",
+      "Whether you are the employer or the employee, Mediations Australia can help you work out the next step.",
+      ["<strong style=\"color:#fff\">Employers:</strong> limit the time, cost and disruption of a contested claim",
+       "<strong style=\"color:#fff\">Employees:</strong> be heard, and negotiate more than a payment"])
 )
 
 qa1 = [
@@ -139,6 +172,8 @@ qa1 = [
    "Yes. From 20 October 2026 you must disclose that generative AI was used to prepare a document for a Commission case, explain how it was used, and check that the content is accurate and relevant."),
   ("How long does an employer have to respond to a general protections claim?",
    "The period has been 7 days. The Commission published draft rules in November 2026 that would extend it to 21 days. As at 24 December 2026, employers should follow the date in the Commission's paperwork and check whether the final rules have been made."),
+  ("How much does workplace mediation with Mediations Australia cost?",
+   "Workplace mediation costs $2,200 + GST for a half day or $3,800 + GST for a full day. That is the total for two parties and includes an intake session with each. Travel is quoted separately, and the first consultation is free."),
   ("Does starting private mediation pause the 21-day time limit?",
    "No. Private mediation does not stop the clock. If the deadline is close, lodge the application first. You can still mediate while the claim is on foot."),
 ]
@@ -157,7 +192,7 @@ post(
    ("ai-rules", "Using AI in a matter"),
    ("why-more-claims", "Why the system is changing"),
    ("what-to-do-now", "The first 21 days"),
-   ("mediation", "Where mediation fits")],
+   ("mediation", "How we can help")],
   body1, qa1,
   [("unfair-dismissal-21-day-rule", "Unfair Dismissal and the 21-Day Rule"),
    ("unfair-dismissal-termination-mediation", "Unfair Dismissal Mediation"),
@@ -165,5 +200,7 @@ post(
    ("redundancy-was-it-genuine", "Was Your Redundancy Genuine?"),
    ("workplace-mediation-guide", "Workplace Mediation in Australia"),
    ("workplace-mediation-cost", "What Workplace Mediation Costs")],
-  read_min=9,
+  read_min=10,
+  closing=("Dismissal dispute? <em>Let's resolve it.</em>",
+           "Book a free, confidential consultation with Mediations Australia, or call (02) 7227 7373. No obligation, just a clear view of your options."),
 )
