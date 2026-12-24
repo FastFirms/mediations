@@ -180,7 +180,7 @@ def _get_hero_image(slug):
         return "divorce-settlement-mediation.webp"
     if "estate" in s or "probate" in s or "inherit" in s:
         return "estate-dispute-mediation.webp"
-    if "workplace" in s or "employ" in s or "work-from-home" in s:
+    if "workplace" in s or "employ" in s or "work-from-home" in s or "fair-work" in s:
         return "workplace-mediation-session.webp"
     if "commercial" in s or "business" in s or "contract" in s:
         return "commercial-mediation-dispute-resolution.webp"

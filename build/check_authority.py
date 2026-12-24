@@ -36,7 +36,8 @@ BLOG=['notional-estate-nsw','superannuation-death-benefit-disputes','flexible-wo
       'family-violence-property-settlement-australia','changing-childs-surname-after-separation-australia',
       'separation-under-one-roof-australia','how-to-prepare-for-family-mediation-australia',
       'child-support-care-percentage-australia','family-law-time-limits-australia',
-      'long-distance-parenting-plan-australia','property-valuation-family-law-australia']
+      'long-distance-parenting-plan-australia','property-valuation-family-law-australia',
+      'fair-work-dismissal-changes-2026']
 
 def content_only(s):
     s=re.sub(r'<header.*?</header>','',s,flags=re.S)

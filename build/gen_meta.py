@@ -195,7 +195,9 @@ core = ["family-law-mediation","how-mediation-works","about-mediations-australia
         "family-law-time-limits-australia",
         # Batch 49
         "long-distance-parenting-plan-australia",
-        "property-valuation-family-law-australia"]
+        "property-valuation-family-law-australia",
+        # Batch 50
+        "fair-work-dismissal-changes-2026"]
 for c in core:
     urls.append((c, "0.9", "monthly"))
 for s, _, _ in SERVICES:

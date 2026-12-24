@@ -302,6 +302,7 @@ HIGH_CONFLICT = [
 ]
 
 WORKPLACE = [
+    ("fair-work-dismissal-changes-2026", "Fair Work Dismissal Changes 2026", "What changed for unfair dismissal and general protections claims, what stayed the same, and how to resolve a dispute early."),
     ("flexible-work-request-refused", "Flexible Work Request Refused?", "What the Fair Work Act requires, how disputes reach the Commission, and how mediation resolves them."),
     ("ngo-not-for-profit-mediation",   "Workplace Mediation for Not-for-Profits (NGOs)",     "Independent mediation for NGOs, charities and not-for-profits — executive conflict, board disputes, post-investigation breakdown."),
     ("workplace-mediation-guide",      "Workplace Mediation in Australia",                  "How it resolves workplace conflict, the Fair Work process, and the benefits."),
@@ -379,8 +380,11 @@ for _,_,_,posts in TOPICS:
 
 # ── FEATURED / RECENT ─────────────────────────────────────────────────────────
 # Update FEATURED_SLUG to the newest article each batch.
-FEATURED_SLUG = "child-support-care-percentage-australia"
+FEATURED_SLUG = "fair-work-dismissal-changes-2026"
 RECENT_SLUGS = [
+    "long-distance-parenting-plan-australia",
+    "property-valuation-family-law-australia",
+    "child-support-care-percentage-australia",
     "family-law-time-limits-australia",
     "separation-under-one-roof-australia",
     "how-to-prepare-for-family-mediation-australia",
