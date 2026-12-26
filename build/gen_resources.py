@@ -32,6 +32,27 @@ def build(slug,title,desc,eyebrow,h1,lede,ans,blocks,qa,crumb,cta_h,cta_p,is_art
     open(os.path.join(p,"index.html"),"w").write(d)
     import re; return slug,len(re.sub(r'<[^>]+>',' ',d).split())
 
+# ---- PAID PLAN CHECK (Stripe Payment Link) ----
+# Paste the live https://buy.stripe.com/... link here to turn on card payment.
+# While it is empty the button asks people to request a check instead, so nothing is broken.
+# In Stripe, set "After the payment" to redirect to
+# https://www.mediationsaustralia.com.au/parenting-plan-check/thank-you/
+PLAN_CHECK_LINK = ""
+PLAN_CHECK_PRICE = "$295 including GST"   # must match the price on the Stripe link
+
+def plan_check_html(html):
+    if PLAN_CHECK_LINK:
+        assert PLAN_CHECK_LINK.startswith("https://buy.stripe.com/"), "PLAN_CHECK_LINK must be a Stripe Payment Link"
+        assert "/test_" not in PLAN_CHECK_LINK or os.environ.get("ALLOW_TEST_LINK"), "That is a Stripe TEST link"
+        btn = (f'<a class="ppb-pay" data-offer="plan_check" href="{PLAN_CHECK_LINK}" target="_blank" rel="noopener">'
+               'Pay and book your check &rarr;</a>')
+        note = "Download your PDF first. Payment is handled securely by Stripe in a new tab, then we&rsquo;ll show you how to send us the plan."
+    else:
+        btn = '<a class="ppb-pay" data-offer="plan_check_request" href="#ppbFollow">Request a plan check &rarr;</a>'
+        note = "Leave your details below and we&rsquo;ll email you to arrange it."
+    return (html.replace("@@PLAN_CHECK_PRICE@@", PLAN_CHECK_PRICE)
+                .replace("@@PLAN_CHECK_BUTTON@@", btn).replace("@@PLAN_CHECK_NOTE@@", note))
+
 # ---- PARENTING PLAN BUILDER TOOL (embedded on parenting-plan-template page) ----
 PARENTING_BUILDER = """
 <section class="sec ppb-outer" style="border-top:2px solid var(--line);padding:80px 0 96px;background:var(--sand)">
@@ -146,6 +167,27 @@ PARENTING_BUILDER = """
 /* ── Disclaimer ─────────────────────────────────────────────── */
 .ppb-disclaimer{font-size:.82rem;color:var(--ink-soft);background:var(--sand);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:20px;font-family:var(--sans);line-height:1.65}
 .ppb-disclaimer strong{color:var(--ink)}
+/* ── Next-step offers ───────────────────────────────────────── */
+.ppb-offers{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
+.ppb-offers h4{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.3;color:var(--ink);margin:0 0 8px}
+.ppb-offers .ppb-offers-lede{font-size:.95rem;color:var(--ink-soft);line-height:1.65;margin:0 0 22px}
+.ppb-offer{border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:14px;background:#fff}
+.ppb-offer-main{border:2px solid var(--sage);background:rgba(41,75,142,.04)}
+.ppb-offer-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.ppb-offer-top strong{font-family:var(--sans);font-size:1.02rem;color:var(--ink)}
+.ppb-offer-price{font-family:var(--sans);font-weight:700;font-size:.95rem;color:var(--sage-deep)}
+.ppb-offer p{font-size:.92rem;line-height:1.65;color:var(--ink-soft);margin:8px 0 14px}
+.ppb-offer .ppb-offer-note{font-size:.82rem;margin:12px 0 0}
+.ppb-offer a.ppb-offer-link{font-family:var(--sans);font-weight:600;font-size:.92rem;color:var(--sage-deep);display:inline-block;padding:10px 0}
+.ppb-pay{display:inline-block;padding:15px 26px;border-radius:100px;background:var(--sage);color:#fff!important;font-family:var(--sans);font-weight:600;font-size:1rem;text-decoration:none;text-align:center}
+.ppb-pay:hover{background:var(--sage-deep)}
+.ppb-follow{margin-top:24px;padding:22px 24px;background:var(--sand);border:1px solid var(--line);border-radius:14px}
+.ppb-follow label{display:block;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);margin:0 0 6px}
+.ppb-follow input[type=text],.ppb-follow input[type=email]{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;margin-bottom:14px}
+.ppb-follow .ppb-consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.55}
+.ppb-follow .ppb-consent input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--sage)}
+.ppb-follow-status{font-size:.92rem;line-height:1.6;color:var(--ink);margin:12px 0 0}
+@media(max-width:640px){.ppb-pay{display:block}}
 /* ── Error state ────────────────────────────────────────────── */
 .ppb-error{border-color:var(--sage)!important;box-shadow:0 0 0 3px rgba(41,75,142,.15)!important}
 .ppb-error-msg{font-size:.8rem;color:var(--sage);font-family:var(--sans);margin-top:4px;display:none}
@@ -158,7 +200,7 @@ PARENTING_BUILDER = """
   .ppb-btn-prev,.ppb-btn-next{width:100%;justify-content:center}
   .ppb-actions{flex-direction:column}
   .ppb-btn-dl,.ppb-btn-reset{width:100%;text-align:center}
-  .ppb-step-dot{width:24px;height:24px;font-size:.65rem}
+  .ppb-stepper{display:none}
 }
 </style>
 
@@ -208,9 +250,9 @@ PARENTING_BUILDER = """
       </div>
       <div class="ppb-form-group">
         <label>Parental Responsibility Arrangement <span class="ppb-req">*</span></label>
-        <p class="ppb-help" style="margin-bottom:10px">This is about <strong>decision-making</strong>, not where the children live. Equal shared responsibility is the default under Australian family law — it means both parents must consult on major long-term decisions, regardless of where the children spend most of their time.</p>
+        <p class="ppb-help" style="margin-bottom:10px">This is about <strong>decision-making</strong>, not where the children live. There is no legal default: the presumption of equal shared parental responsibility was removed on 6 May 2024. Where there are no court orders, and it is safe to do so, the law encourages parents to consult each other on major long-term decisions and to put the children&rsquo;s best interests first. Choose what suits your family. <a href="https://www.ag.gov.au/families-and-marriage/families/children-and-family-law" target="_blank" rel="noopener">Attorney-General&rsquo;s Department guidance</a></p>
         <div class="ppb-radio-cards">
-          <div class="ppb-radio-card"><input type="radio" name="parental_responsibility" value="equal" id="ppb_r1" required><label for="ppb_r1">Equal shared parental responsibility — both parents decide together on major issues</label></div>
+          <div class="ppb-radio-card"><input type="radio" name="parental_responsibility" value="equal" id="ppb_r1" required><label for="ppb_r1">Joint decision-making (shared parental responsibility) — both parents decide together on major issues</label></div>
           <div class="ppb-radio-card"><input type="radio" name="parental_responsibility" value="sole_parent1" id="ppb_r2"><label for="ppb_r2">Sole parental responsibility to Party 1</label></div>
           <div class="ppb-radio-card"><input type="radio" name="parental_responsibility" value="sole_parent2" id="ppb_r3"><label for="ppb_r3">Sole parental responsibility to Party 2</label></div>
         </div>
@@ -307,7 +349,7 @@ PARENTING_BUILDER = """
       </div>
       <div class="ppb-form-group">
         <label>School Selection</label>
-        <p class="ppb-help" style="margin-bottom:10px">Which school the children attend is a major long-term decision. If you selected equal shared parental responsibility in Step 2, both parents must agree on school changes — this clause spells out how that works in practice.</p>
+        <p class="ppb-help" style="margin-bottom:10px">Which school the children attend is a major long-term decision. If you selected joint decision-making in Step 2, both parents must agree on school changes — this clause spells out how that works in practice.</p>
         <div class="ppb-radio-cards">
           <div class="ppb-radio-card"><input type="radio" name="school_selection" value="joint decision by both parties" id="ppb_s1"><label for="ppb_s1">Joint decision by both parties</label></div>
           <div class="ppb-radio-card"><input type="radio" name="school_selection" value="primary carer decides after consultation" id="ppb_s2"><label for="ppb_s2">Primary carer decides after consultation</label></div>
@@ -390,7 +432,38 @@ PARENTING_BUILDER = """
       </div>
       <div class="ppb-actions">
         <button type="button" class="ppb-btn-dl" id="ppbDownloadBtn">Download PDF Agreement →</button>
+        <button type="button" class="ppb-btn-reset" id="ppbShareBtn" hidden>Share or email my PDF</button>
         <button type="button" class="ppb-btn-reset" id="ppbRestartBtn">Start Over</button>
+      </div>
+      <div class="ppb-offers" id="ppbOffers">
+        <h4>Want a second pair of eyes before you both sign?</h4>
+        <p class="ppb-offers-lede">Your plan is free to keep and use as it is. If you would like help with it, here are three ways we can.</p>
+        <div class="ppb-offer ppb-offer-main">
+          <div class="ppb-offer-top"><strong>Have your plan checked</strong><span class="ppb-offer-price">@@PLAN_CHECK_PRICE@@</span></div>
+          <p>An accredited family mediator reads your plan and sends written notes on gaps, unclear wording and points that often cause arguments later. The notes are neutral, so you can share them with the other parent.</p>
+          @@PLAN_CHECK_BUTTON@@
+          <p class="ppb-offer-note">@@PLAN_CHECK_NOTE@@ This is a practical check, not legal advice. If there is family violence, or you feel pressured to agree, please don&rsquo;t rely on a plan check. Call <a href="tel:1800737732">1800RESPECT (1800 737 732)</a>, or 000 in an emergency.</p>
+        </div>
+        <div class="ppb-offer">
+          <div class="ppb-offer-top"><strong>Make it legally binding</strong><span class="ppb-offer-price">Typically $1,500&ndash;$3,500</span></div>
+          <p>A parenting plan can&rsquo;t be enforced by a court. Consent orders can. The price covers drafting and supporting documents, and the court filing fee is extra. We confirm the cost before you commit.</p>
+          <a class="ppb-offer-link" data-offer="consent_orders" href="/consent-orders/">See how consent orders work &rarr;</a>
+        </div>
+        <div class="ppb-offer">
+          <div class="ppb-offer-top"><strong>Settle the parts you can&rsquo;t agree on</strong><span class="ppb-offer-price">From $1,500 + GST each</span></div>
+          <p>A mediator helps you both work through what&rsquo;s left in a 3.5-hour session. Your first consultation is free.</p>
+          <a class="ppb-offer-link" data-offer="mediation" href="/book-a-consultation/">Book a free consultation &rarr;</a>
+        </div>
+        <div class="ppb-follow" id="ppbFollow">
+          <h4 style="font-size:1.15rem">Prefer us to contact you?</h4>
+          <p style="font-size:.92rem;line-height:1.65;color:var(--ink-soft);margin:0 0 16px">Optional. Leave your details and we&rsquo;ll email you about the next step. Your plan stays on your device and isn&rsquo;t sent to us.</p>
+          <label for="ppbFollowName">Your name</label><input type="text" id="ppbFollowName" autocomplete="name" maxlength="100">
+          <label for="ppbFollowEmail">An email address that&rsquo;s safe for us to use</label><input type="email" id="ppbFollowEmail" autocomplete="email" maxlength="200">
+          <input type="text" id="ppbFollowHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+          <label class="ppb-consent" for="ppbFollowConsent"><input type="checkbox" id="ppbFollowConsent"><span>I&rsquo;d like Mediations Australia to email me about my parenting plan, and I agree to the <a href="/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+          <button type="button" class="ppb-btn-reset" id="ppbFollowBtn" style="width:100%;margin-top:14px">Ask us to contact you</button>
+          <p class="ppb-follow-status" id="ppbFollowStatus" role="status" aria-live="polite"></p>
+        </div>
       </div>
       <div style="margin-top:32px;padding:24px 28px;background:var(--sand);border:1px solid var(--line);border-radius:14px;text-align:center">
         <p style="font-family:var(--sans);font-size:.95rem;color:var(--ink);margin:0 0 14px;line-height:1.6">We hope this parenting plan builder has been useful. If it has, spreading the word helps other separated parents find it — we'd be grateful for a quick Google review.</p>
@@ -452,6 +525,12 @@ PARENTING_BUILDER = """
     }
   });
 
+  /* Usage events: step numbers and button names only, never what a parent typed */
+  var seen={};
+  function track(n,p,once){if(once){if(seen[n+(p&&p.step||'')])return;seen[n+(p&&p.step||'')]=1;}try{if(typeof gtag!=='undefined')gtag('event',n,p||{});}catch(e){}}
+  form.addEventListener('input',function(e){if(e.target.name)track('plan_builder_start',{},true);});
+  form.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault();});
+
   function gd(n){return(new FormData(form).get(n)||'').toString();}
 
   function updateUI(){
@@ -480,6 +559,7 @@ PARENTING_BUILDER = """
     cur=Math.min(Math.max(cur+dir,1),TOTAL);
     form.querySelector('[data-section="'+cur+'"]').classList.add('active');
     if(cur===TOTAL) generateSummary();
+    if(dir>0) track(cur===TOTAL?'plan_builder_complete':'plan_builder_step',{step:cur},true);
     updateUI();
     /* Autosave on advance */
     autosave();
@@ -524,8 +604,8 @@ PARENTING_BUILDER = """
   }
 
   /* ---- PDF ---- */
-  document.getElementById('ppbDownloadBtn').addEventListener('click',function(){
-    if(typeof window.jspdf==='undefined'){alert('PDF library loading — please wait a moment and try again.');return;}
+  function buildPdf(){
+    if(typeof window.jspdf==='undefined'){alert('PDF library loading — please wait a moment and try again.');return null;}
     var jsPDF=window.jspdf.jsPDF;
     var doc=new jsPDF();
     var fd=new FormData(form);
@@ -550,7 +630,7 @@ PARENTING_BUILDER = """
     /* Clause 1 */
     para('1. PARENTAL RESPONSIBILITY',12,true,6);
     var pr=g('parental_responsibility');
-    if(pr==='equal') para('1.1 The parties shall have equal shared parental responsibility for the child/children.',11,false,4);
+    if(pr==='equal') para('1.1 The parties shall share parental responsibility and make major long-term decisions about the child/children jointly.',11,false,4);
     else if(pr==='sole_parent1') para('1.1 '+g('parent1_name')+' shall have sole parental responsibility for the child/children.',11,false,4);
     else if(pr==='sole_parent2') para('1.1 '+g('parent2_name')+' shall have sole parental responsibility for the child/children.',11,false,4);
     var majors=fd.getAll('major_decisions[]');
@@ -614,7 +694,40 @@ PARENTING_BUILDER = """
     doc.text('Date: ____________________',M,y);doc.text('Date: ____________________',110,y);
     doc.setFontSize(8);
     doc.text('Generated by Mediations Australia Parenting Plan Builder — www.mediationsaustralia.com.au',105,288,{align:'center'});
-    doc.save('parenting-plan-agreement.pdf');
+    return doc;
+  }
+  var PDF_NAME='parenting-plan-agreement.pdf';
+  document.getElementById('ppbDownloadBtn').addEventListener('click',function(){
+    var doc=buildPdf();if(!doc)return;
+    doc.save(PDF_NAME);track('plan_builder_download');
+  });
+
+  /* Share sheet (phones): the PDF goes straight from the device, never through our servers */
+  var shareBtn=document.getElementById('ppbShareBtn');
+  try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],PDF_NAME,{type:'application/pdf'})]}))shareBtn.hidden=false;}catch(e){}
+  shareBtn.addEventListener('click',function(){
+    var doc=buildPdf();if(!doc)return;
+    navigator.share({files:[new File([doc.output('blob')],PDF_NAME,{type:'application/pdf'})],title:'Parenting plan'}).then(function(){track('plan_builder_share');}).catch(function(){});
+  });
+
+  /* Offers */
+  var wantsCheck=false;
+  document.getElementById('ppbOffers').addEventListener('click',function(e){
+    var a=e.target.closest('[data-offer]');if(!a)return;var o=a.getAttribute('data-offer');track('plan_offer_click',{offer:o});if(o==='plan_check_request')wantsCheck=true;
+  });
+
+  /* Optional follow-up: same enquiry endpoint as the rest of the site. The plan itself is not sent. */
+  var fBtn=document.getElementById('ppbFollowBtn'),fStatus=document.getElementById('ppbFollowStatus'),fId=null;
+  fBtn.addEventListener('click',function(){
+    var name=document.getElementById('ppbFollowName').value.trim(),emEl=document.getElementById('ppbFollowEmail'),email=emEl.value.trim();
+    if(!name||!email||!emEl.checkValidity()){fStatus.textContent='Please add your name and a valid email address.';return;}
+    if(!document.getElementById('ppbFollowConsent').checked){fStatus.textContent='Please tick the box so we have your permission to email you.';return;}
+    fId=fId||(window.crypto&&crypto.randomUUID?crypto.randomUUID():undefined);
+    fBtn.disabled=true;fStatus.textContent='Sending…';
+    fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({form_variant:'quick',submission_id:fId,name:name,email:email,safe_email:true,privacy_consent:true,matter_category:'family_parenting',message:(wantsCheck?'PLAN CHECK REQUEST. ':'')+'Finished the online parenting plan builder and asked to be emailed about the next step.',attribution_landing:location.pathname,_hp:document.getElementById('ppbFollowHp').value})})
+    .then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok)throw new Error(r.status===429||r.status===503?d.error:'');return d;});})
+    .then(function(d){fStatus.textContent='Thank you. We have your details and will email you.';fBtn.style.display='none';if(!d.duplicate){track('plan_followup_submitted');track('generate_lead',{form_id:'parenting_plan_builder'});}})
+    .catch(function(err){fBtn.disabled=false;fStatus.textContent=(err&&err.message&&err.name==='Error'&&err.message)||'That didn\u2019t send. Please try again, or call us on (02) 7227 7373.';});
   });
 
   document.getElementById('ppbRestartBtn').addEventListener('click',function(){
@@ -669,6 +782,8 @@ PARENTING_BUILDER = """
 </script>
 </section>
 """
+
+PARENTING_BUILDER = plan_check_html(PARENTING_BUILDER)
 
 # ---- PARENTING PLAN TEMPLATE ----
 # Download box shown above the builder on /parenting-plan-template/ (brief §4.1)
@@ -988,7 +1103,41 @@ def _ppt_layout():
          '<a class="btn btn-ghost" href="#guide">Read the guide ↓</a>')],
         'A parenting plan is a discussion document, not a court order. '
         'Disagreeing on the details? <a href="/parenting-plan-mediation/">Parenting mediation</a> can help.')
+    import re as _re
+    d = _re.sub(r'"datePublished": "[^"]+"', '"datePublished": "2026-11-22"', d, count=1)  # keep the real publish date
     open(p, "w").write(d)
 
 _ppt_layout()
+
+def build_plan_check_thanks():
+    """Where Stripe sends people after they pay for a plan check. Not indexed, not in the sitemap."""
+    slug = "parenting-plan-check/thank-you"
+    d = head("Send Us Your Parenting Plan | Mediations Australia",
+             "How to send us your parenting plan after paying for a plan check.", slug, extra_schema=[org_schema()])
+    d = d.replace('<meta name="robots" content="index, follow, max-image-preview:large">',
+                  '<meta name="robots" content="noindex, follow">')
+    d += nav() + f"""<main id="main">
+{crumb_html([("Home",""),("Parenting plan template","parenting-plan-template"),("Send your plan",None)])}
+<section class="phero"><div class="phero-blob"></div><div class="wrap">
+<h1>Now send us <em>your plan</em></h1>
+<p class="lede">If your payment went through, Stripe has shown or emailed you a confirmation. There is one step left.</p>
+</div></section>
+<article class="body"><div class="wrap-narrow">
+<h2>What to do next</h2>
+<ol>
+<li>Find the PDF you downloaded, called <strong>parenting-plan-agreement.pdf</strong>. If you haven&rsquo;t saved it yet, go back to the tab with your plan and choose Download.</li>
+<li>Email it to <a href="mailto:hello@mediationsaustralia.com.au?subject=Parenting%20plan%20check">hello@mediationsaustralia.com.au</a> with the subject &ldquo;Parenting plan check&rdquo;.</li>
+<li>Use the same email address you paid with, so we can match your plan to your payment.</li>
+</ol>
+<p><a class="btn btn-primary" href="mailto:hello@mediationsaustralia.com.au?subject=Parenting%20plan%20check">Email my plan</a></p>
+<h2>What we&rsquo;ll send back</h2>
+<p>Written notes on gaps, unclear wording and points that often cause arguments later. It is a practical check, not legal advice, and it doesn&rsquo;t make the plan legally binding.</p>
+<p>Please don&rsquo;t sign the plan until you have read the notes. Something not right with your payment? Call <a href="{PHONE_HREF}">{PHONE}</a>.</p>
+<p>If you or your children are not safe, call <strong>000</strong>. For confidential family violence support, call <a href="tel:1800737732">1800RESPECT (1800 737 732)</a>.</p>
+</div></article></main>""" + page_end()
+    d = d.replace("</body>", "<script>try{if(window.gtag)gtag('event','plan_check_thank_you_view')}catch(e){}</script>\n</body>")
+    p = os.path.join(OUT, slug); os.makedirs(p, exist_ok=True)
+    open(os.path.join(p, "index.html"), "w").write(d)
+
+build_plan_check_thanks()
 print("Resource pages built.")
