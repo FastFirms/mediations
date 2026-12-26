@@ -12,6 +12,10 @@ AUTHORITY = {
  "fcfcoa_disclosure": ("FCFCOA duty of disclosure", "https://www.fcfcoa.gov.au/fl/duty-disclosure"),
  "fcfcoa_consent_orders": ("FCFCOA consent orders", "https://www.fcfcoa.gov.au/fl/consent-orders"),
  "fcfcoa_apply_consent": ("FCFCOA: Apply for consent orders", "https://www.fcfcoa.gov.au/hdi/apply-consent-orders"),
+ "fcfcoa_forms": ("FCFCOA family law forms", "https://www.fcfcoa.gov.au/fl/forms"),
+ "fcfcoa_consent_word": ("court's filing update", "https://www.fcfcoa.gov.au/news-and-media-centre/updates-profession/consent-orders-1025"),
+ "fcfcoa_changing": ("FCFCOA: Changing parenting arrangements", "https://www.fcfcoa.gov.au/fl/children/changing-arrangements"),
+ "fcwa_consent": ("Family Court of WA: Applying for consent orders", "https://www.familycourt.wa.gov.au/A/application_consent_orders.aspx"),
  "fcfcoa_safety_risk": ("FCFCOA: Safety and risk in children's matters", "https://www.fcfcoa.gov.au/fl/children/safety-risk"),
  "fcfcoa_serve_divorce": ("FCFCOA: Serving divorce documents", "https://www.fcfcoa.gov.au/fl/divorce/serve-divorce"),
  "fcfcoa_served": ("FCFCOA: I have been served with a divorce application", "https://www.fcfcoa.gov.au/fl/divorce/served"),
@@ -67,9 +71,10 @@ AUTHORITY = {
  "dsm_pd": ("APA \u2014 personality disorders (DSM-5)", "https://www.psychiatry.org/patients-families/personality-disorders/what-are-personality-disorders"),
 }
 
-def cite(key):
-    """Return an <a> tag for an authority source."""
+def cite(key, text=None):
+    """Return an <a> tag for an authority source (text overrides the default label)."""
     label, url = AUTHORITY[key]
+    label = text or label
     return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
 
 # Recommended sources by post topic (for writers building the backlog)

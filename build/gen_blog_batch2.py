@@ -7,142 +7,234 @@ from authority_sources import cite
 
 # ---- CONSENT ORDERS EXPLAINED ----
 post("consent-orders-explained",
- "Consent Orders Explained: How They Work in Australia (2026)",
- "What are consent orders, how do you apply, and what do they cost? A 2026 guide to making your separation agreement legally binding without going to court.",
+ "Consent Orders in Australia: How They Work (2026 Guide)",
+ "How consent orders work in Australia: who can apply, the 2026 forms and $215 fee, time limits, how long approval takes, and why applications get sent back.",
  "Consent orders",
- "Consent Orders <em>Made Legally Binding</em>",
- "Consent orders turn an agreement you've already reached into legally binding court orders \u2014 without anyone setting foot in a courtroom. This guide explains exactly what they are, how to apply, what they cost, how long they take, and how to change or enforce them.",
+ "Consent orders in Australia <em>explained</em>",
+ "Consent orders turn an agreement you have already reached into binding court orders, usually without anyone going to court. Here is what they cover, how to apply in 2026, what they cost, and how to avoid having your application sent back.",
  [("what-are","What are consent orders?"),
-  ("parenting-property","Parenting vs property consent orders"),
-  ("how-apply","How to apply: the forms and the portal"),
-  ("time-limits","Time limits: the deadline to apply"),
-  ("how-long","How long do consent orders take?"),
-  ("cost","What do consent orders cost?"),
-  ("just-equitable","How the court checks your orders"),
-  ("superannuation","Splitting superannuation by consent"),
-  ("change","Can you change or set aside consent orders?"),
-  ("breach","Enforcing consent orders if someone breaches")],
- key_takeaway("Consent orders are written agreements approved by the Federal Circuit and Family Court that become legally binding without a hearing. They can cover property, finances and parenting. You apply jointly, a registrar checks the terms are just and equitable (for property) or in the child's best interests (for parenting), and the filing fee is modest \u2014 far cheaper than litigation.")
+  ("parenting-property","What they can cover"),
+  ("when-apply","When you can apply"),
+  ("how-apply","How to apply, step by step"),
+  ("checklist","Document checklist"),
+  ("time-limits","Time limits"),
+  ("how-long","How long approval takes"),
+  ("cost","What they cost"),
+  ("just-equitable","Can the court refuse?"),
+  ("wont-sign","If your ex won't sign"),
+  ("change","Changing or overturning orders"),
+  ("breach","If someone breaches"),
+  ("states","Your state or territory")],
+ key_takeaway("Consent orders are court orders made from an agreement you and your former partner have both signed. They can cover property, superannuation, spousal maintenance and parenting. A registrar normally decides the application on the papers, so you do not attend court. The filing fee is $215, and you can apply any time after you separate.")
  + f"""
 <h2 id="what-are">What are consent orders?</h2>
-<p>Consent orders are an agreement between separating parties that a court has approved and turned into formal orders. Once made, they carry the same legal force as orders a judge would impose after a contested hearing \u2014 except you reach them yourselves and avoid the hearing entirely. They can deal with property and financial matters, parenting arrangements for children, or both in the one application.</p>
-<p>The point of formalising an agreement this way is certainty. A handshake deal, or even a signed written one, is not automatically enforceable; consent orders are. For property, they also close the door on future claims between you, so neither party can come back years later for a second bite. According to the {cite("fcfcoa_consent_orders")}, the process is designed to be straightforward where the parties already agree \u2014 the court is checking your agreement, not re-running the dispute.</p>
-<p>That distinction matters: consent orders are the <em>formalisation</em> step, not the negotiation. The hard part is reaching a fair agreement in the first place. Court has its place for genuine disputes, but where you can agree, consent orders let you keep control of the outcome instead of handing it to a judge.</p>
+<p>Consent orders are a written agreement between separated people that a court has approved and made into formal orders. They have the same legal force as orders made by a judge after a trial. The difference is that you decide the terms together.</p>
+<p><strong>Are consent orders legally binding?</strong> Yes. Once the court makes them, both people must follow them, and the court can enforce them. An informal agreement does not give you that protection, even if it is written down and signed.</p>
+<p><strong>Do they protect against future claims?</strong> Property orders are designed to be final, so they generally prevent either of you from making another property claim later. The exceptions are narrow, and we cover them <a href="#change">below</a>.</p>
+<figure class="tbl"><table><caption>Consent orders at a glance</caption>
+<tbody>
+<tr><th>Who decides</th><td>You both agree on the terms, then a court registrar reviews them</td></tr>
+<tr><th>Do you go to court?</th><td>Not usually. You attend only if the registrar asks</td></tr>
+<tr><th>Court filing fee</th><td>$215 (from 1 July 2026)</td></tr>
+<tr><th>Earliest you can apply</th><td>Any time after separation. You do not need to be divorced</td></tr>
+<tr><th>Property deadline</th><td>12 months after divorce, or 2 years after a de facto relationship ends</td></tr>
+<tr><th>Usual wait after filing</th><td>Often around 6 to 8 weeks, but it varies</td></tr>
+</tbody></table></figure>
 """
- + inline_cta("Reached an agreement and want to make it official? We'll help you turn it into binding consent orders.")
+ + inline_cta("Agree on most things but not everything? Mediations Australia can help you settle the last issues and move towards consent orders.", "Talk to a mediator")
  + """
-<h2 id="parenting-property">Parenting consent orders vs property consent orders</h2>
-<p>Consent orders come in two broad types, and the court applies a different test to each:</p>
+<h2 id="parenting-property">What can consent orders cover?</h2>
+<p>You can apply for parenting orders, property orders or both in one application, for one fee.</p>
+<figure class="tbl"><table><caption>What you can include, and the test the court applies</caption>
+<thead><tr><th></th><th>Property and financial orders</th><th>Parenting orders</th></tr></thead>
+<tbody>
+<tr><td>Common terms</td><td>Sale or transfer of the home, savings, debts, vehicles, business interests, superannuation splits and spousal maintenance</td><td>Where children live, time with each parent, holidays, decision-making, handovers, travel and communication</td></tr>
+<tr><td>The court asks</td><td>Is this just and equitable?</td><td>Is this in the child's best interests?</td></tr>
+<tr><td>How final is it?</td><td>Intended to be final</td><td>Can be revisited as circumstances change</td></tr>
+</tbody></table></figure>
+<h3>Can you include child support?</h3>
+<p>Child support is normally handled separately, through a Services Australia assessment or a child support agreement. Do not rely on parenting orders to deal with it. Our <a href="/child-support-guide/">child support guide</a> explains the options.</p>
+<h3>How specific should parenting orders be?</h3>
+<p>Specific enough that both parents, and a stranger, would read them the same way. "Reasonable time" invites argument. "From after school Friday to 5 pm Sunday each alternate weekend, starting 5 February" does not. For a baby or toddler, consider orders that step up in stages as the child grows, so you do not have to start again each year. See our <a href="/consent-orders-example/">annotated consent orders example</a> for sample wording.</p>
+<h3>Consent orders, a financial agreement or a parenting plan?</h3>
+<figure class="tbl"><table><caption>Ways to record an agreement</caption>
+<thead><tr><th></th><th>Consent orders</th><th>Binding financial agreement</th><th>Parenting plan</th></tr></thead>
+<tbody>
+<tr><td>Covers property</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Covers parenting</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><td>Checked by a court</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Independent legal advice required</td><td>No, but strongly recommended</td><td>Yes, for each person</td><td>No</td></tr>
+<tr><td>Legally enforceable</td><td>Yes</td><td>Yes, if validly made</td><td>No</td></tr>
+</tbody></table></figure>
+<p>Still deciding? Compare <a href="/bfa-or-consent-orders/">financial agreements and consent orders</a> in more detail, or start with a <a href="/parenting-plan-template/">parenting plan template</a>.</p>
+"""
+ + inline_cta("Not sure which option suits your family? Get a clear answer before you spend money on documents.", "Book a free consultation")
+ + f"""
+<h2 id="when-apply">When can you apply for consent orders?</h2>
+<p>You can apply as soon as you have separated and reached an agreement. The {cite("fcfcoa_apply_consent")} guide confirms there is no waiting period.</p>
 <ul>
-  <li><strong>Property and financial consent orders</strong> divide assets, debts and superannuation, and can deal with spousal maintenance. The court must be satisfied the division is "just and equitable".</li>
-  <li><strong>Parenting consent orders</strong> set out where children live, the time they spend with each parent, and how major decisions about them are made. Here the court's only concern is the best interests of the child.</li>
+  <li><strong>Before your divorce is final?</strong> Yes. You do not need to be divorced, or to have applied. Many couples finalise property first.</li>
+  <li><strong>Without a property valuation?</strong> Sometimes. You must give the court a realistic value for everything you own and owe. You may be able to agree on a value using recent appraisals and statements. A formal valuation is safer for a business, an unusual property or any figure you disagree about. Superannuation figures must be current, and a super split needs written proof of value.</li>
+  <li><strong>Without mediation first?</strong> Yes. You do not need a Section 60I certificate if you both agree on the parenting orders. Mediation is simply a good way to reach that agreement.</li>
+  <li><strong>Do both of you have to sign?</strong> Yes. If one person will not sign, you cannot use this process. See <a href="#wont-sign">what to do if your ex refuses</a>.</li>
 </ul>
-<p>You can apply for one or both, and most separating couples resolve everything together so the whole settlement is locked in at once. Parenting can also be handled less formally through a <a href="/parenting-plan-template/">parenting plan</a>, but a plan is not enforceable the way orders are \u2014 see <a href="/bfa-or-consent-orders/">how the instruments compare</a> if you are weighing your options.</p>
-<figure class="tbl"><table><caption>Consent orders vs a binding financial agreement vs a contested court hearing</caption>
-<thead><tr><th>&nbsp;</th><th>Consent orders</th><th>Binding financial agreement</th><th>Contested hearing</th></tr></thead>
-<tbody>
-<tr><td>Legally binding</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Court approves the terms</td><td>Yes (on the papers)</td><td>No (private contract)</td><td>Yes (a judge decides)</td></tr>
-<tr><td>Independent legal advice required</td><td>No</td><td>Yes, for each party</td><td>Usually represented</td></tr>
-<tr><td>Can cover parenting</td><td>Yes</td><td>No (financial only)</td><td>Yes</td></tr>
-<tr><td>Typical cost</td><td>~$200 filing fee + preparation</td><td>Higher (two lawyers advise)</td><td>Tens of thousands</td></tr>
-<tr><td>You keep control of the outcome</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-</tbody></table></figure>
-"""
- + inline_cta("Already agreed on how to split things, or how the children's time will work? We'll turn it into binding consent orders — property, parenting, or both.")
- + f"""
-<h2 id="how-apply">How to apply: the forms and the portal</h2>
-<p>When both parties agree, applying for consent orders is largely a paperwork exercise \u2014 there is no hearing to attend. The steps are:</p>
+
+<h2 id="how-apply">How to apply for consent orders, step by step</h2>
 <ol>
-  <li><strong>Reach a clear agreement</strong> \u2014 ideally through <a href="/family-law-mediation/">mediation</a>, the most efficient way to settle every term and get it written down.</li>
-  <li><strong>Exchange full financial disclosure</strong> (for property) \u2014 each party must honestly set out their assets, liabilities, income and superannuation. The {cite("fcfcoa_disclosure")} makes this an ongoing duty, and orders made on incomplete disclosure can later be set aside.</li>
-  <li><strong>Prepare the documents</strong> \u2014 an Application for Consent Orders, which gives the court your financial and family details, plus a Minute of Consent Orders (the "minute of order") setting out the exact terms you want made.</li>
-  <li><strong>File online</strong> \u2014 the application is lodged electronically through the {cite("comcourts_portal")}, with the filing fee paid at lodgement.</li>
-  <li><strong>Registrar review</strong> \u2014 a court registrar reads the application on the papers to check the orders are appropriate. You do not appear.</li>
-  <li><strong>Orders made and sealed</strong> \u2014 once approved, the orders are sealed with the court's stamp and are legally binding from that date.</li>
+  <li><strong>Reach a complete agreement.</strong> Settle the detail as well as the big picture: dates, amounts, who pays, and what happens if a sale or refinance falls through. <a href="/family-law-mediation/">Family law mediation</a> can help you get there.</li>
+  <li><strong>Exchange financial documents.</strong> If the orders cover property, you must each make {cite("fcfcoa_disclosure", "full financial disclosure")}. Orders based on hidden information can be set aside later.</li>
+  <li><strong>Notify the super fund, if you are splitting super.</strong> Send the trustee the proposed orders at least 28 days before you file. Many people miss this step and lose a month.</li>
+  <li><strong>Complete the current form.</strong> Download the latest Application for Consent Orders kit from the {cite("fcfcoa_forms")} page. The court updated the form in late 2025 and no longer accepts the older version. Answer every question that applies.</li>
+  <li><strong>Write the proposed orders.</strong> These are also called the minute of consent orders. Use the court's template and number each paragraph.</li>
+  <li><strong>Sign everything.</strong> You both sign and date every page of the proposed orders, and each sign a Statement of Truth in the application.</li>
+  <li><strong>File within 90 days.</strong> The clock starts when the first person signs their Statement of Truth. File online through the {cite("comcourts_portal")} and pay the fee.</li>
+  <li><strong>Wait for the registrar.</strong> If the orders are made, you download the sealed copy from the portal.</li>
 </ol>
-<p>Getting the Minute right is where applications most often stumble: vague, unworkable or one-sided terms can prompt the registrar to ask questions or decline to make the orders, which costs weeks. A precisely drafted minute that reflects a fair, mediated agreement usually goes through cleanly.</p>
-<figure class="tbl"><table><caption>What you file for consent orders</caption>
-<thead><tr><th>Document</th><th>What it does</th></tr></thead>
+<h3>Uploading signed orders to the Commonwealth Courts Portal</h3>
+<p>Since 31 October 2025 you must upload the proposed orders <strong>twice</strong>: once as a PDF with every page signed by both people, and once as an unsigned Word document (.docx). The {cite("fcfcoa_consent_word")} requires the wording to be identical, and you tick a box to confirm it. The Word file must not be locked or contain tracked changes, images or macros.</p>
+<h3>Do signatures need to be witnessed?</h3>
+<p>The application uses a Statement of Truth, not an affidavit. Follow the signing instructions in the current kit, because they changed in late 2025. Western Australia uses its own forms with its own signing rules.</p>
+"""
+ + inline_cta("Mediations Australia can take you from \u201cwe mostly agree\u201d to clear, workable terms that are ready to be drafted.", "Get help with consent orders")
+ + f"""
+<h2 id="checklist">Consent orders document checklist</h2>
+<figure class="tbl"><table><caption>What to file with your application</caption>
+<thead><tr><th>Document</th><th>When you need it</th></tr></thead>
 <tbody>
-<tr><td>Application for Consent Orders</td><td>Gives the court your personal, family and financial details so it can assess the orders</td></tr>
-<tr><td>Minute of Consent Orders</td><td>Sets out the exact orders you ask the court to make \u2014 the operative terms</td></tr>
-<tr><td>Financial disclosure</td><td>Each party's assets, liabilities, income and superannuation (for property matters)</td></tr>
-<tr><td>Superannuation documents</td><td>Where super is split: a valuation and notice to the fund trustee</td></tr>
+<tr><td>Application for Consent Orders (current version)</td><td>Always</td></tr>
+<tr><td>Proposed orders: signed PDF and matching Word file</td><td>Always</td></tr>
+<tr><td>Notice of Child Abuse, Family Violence or Risk</td><td>If you want parenting orders, even when there are no concerns to report</td></tr>
+<tr><td>Proof of super value, no more than 3 months old</td><td>If your property orders involve superannuation</td></tr>
+<tr><td>Proof the super trustee was notified and did not object</td><td>If you are splitting super</td></tr>
+<tr><td>Copy of existing orders</td><td>If you are changing or ending earlier family law orders</td></tr>
+<tr><td>Relationship registration certificate</td><td>If you were de facto and registered the relationship</td></tr>
+<tr><td>Evidence for a fee exemption</td><td>If you hold an eligible concession card or are in financial hardship</td></tr>
 </tbody></table></figure>
-"""
- + inline_cta("We prepare consent order applications that satisfy the court the first time \u2014 no costly back-and-forth.")
- + f"""
-<h2 id="time-limits">Time limits: the deadline to apply</h2>
-<p>Property consent orders have a deadline, and it catches people out. Under the {cite("family_law_act")}:</p>
-<figure class="tbl"><table><caption>Deadline to apply for property consent orders</caption>
-<thead><tr><th>Situation</th><th>Deadline to apply</th></tr></thead>
+
+<h2 id="time-limits">Time limits: how long after separation can you apply?</h2>
+<p>There is no minimum wait, but property matters have a deadline.</p>
+<figure class="tbl"><table><caption>Deadlines for consent orders</caption>
+<thead><tr><th>Your situation</th><th>Apply within</th></tr></thead>
 <tbody>
-<tr><td>Married couples</td><td>Within 12 months of the divorce becoming final</td></tr>
-<tr><td>De facto couples</td><td>Within 24 months of the date of separation</td></tr>
-<tr><td>Parenting arrangements</td><td>No time limit \u2014 best interests apply at any time</td></tr>
+<tr><td>Married: property or spousal maintenance</td><td>12 months of the divorce taking effect</td></tr>
+<tr><td>De facto: property or maintenance</td><td>2 years of the relationship ending</td></tr>
+<tr><td>Parenting orders</td><td>No deadline while the child is under 18</td></tr>
 </tbody></table></figure>
-<p>Applying after the deadline is not impossible, but you need the court's permission ("leave"), which is not guaranteed and adds cost and delay. Parenting orders have no equivalent time limit \u2014 a child's best interests can be addressed at any time \u2014 but it is always better to formalise arrangements while everyone is cooperating. If your deadline is approaching, don't let the paperwork drift. <a href="/property-settlement-after-separation/">Read our property settlement guide \u2192</a></p>
+<p>Missed the date? An application may still be possible if you both agree or the court gives permission, called leave. Get legal advice before you file, because the first order you ask for may need to be for that permission. Our guide to <a href="/family-law-time-limits-australia/">family law time limits</a> has more detail.</p>
+"""
+ + inline_cta("Deadline getting close? An early conversation gives you the best chance of reaching agreement in time.", "Book a free consultation")
+ + f"""
+<h2 id="how-long">How long do consent orders take to be approved?</h2>
+<p>Many applications are finished about <strong>6 to 8 weeks</strong> after filing. A simple, complete application can be quicker, and a complex one can take around 12 weeks. The court does not promise a timeframe, so avoid locking in a settlement date that depends on an exact approval day.</p>
+<figure class="tbl"><table><caption>A realistic timeline from agreement to sealed orders</caption>
+<thead><tr><th>Stage</th><th>Typical time</th></tr></thead>
+<tbody>
+<tr><td>Reaching agreement</td><td>Days to months, depending on how far apart you are</td></tr>
+<tr><td>Exchanging documents and drafting</td><td>2 to 6 weeks</td></tr>
+<tr><td>Super trustee notice, if needed</td><td>At least 28 days before filing</td></tr>
+<tr><td>Registrar's review</td><td>Often 6 to 8 weeks</td></tr>
+<tr><td>Answering questions from the court</td><td>Can add several weeks</td></tr>
+</tbody></table></figure>
+<h3>What happens at a consent orders hearing?</h3>
+<p>Usually there isn't one. A registrar reads your documents in private and makes a decision. You only attend if the registrar specifically asks you to. If you already have a case before the court, you can hand up agreed orders there instead, and the judge or registrar will consider them.</p>
 
-<h2 id="how-long">How long do consent orders take?</h2>
-<p>Once filed, consent orders are typically processed within a few weeks, though timeframes shift with the court's workload at the time. There is no hearing date to wait for \u2014 a registrar simply reviews the papers when your application reaches the front of the queue.</p>
-<p>The real variable is how long it takes to <em>reach</em> the agreement in the first place. That is where months can disappear if matters are left to drift or to lawyers' letters going back and forth. Mediation compresses that stage from months into a session or two, and then the formalisation is quick. <a href="/how-long-does-mediation-take/">See how long mediation takes \u2192</a></p>
+<h2 id="cost">How much do consent orders cost?</h2>
+<figure class="tbl"><table><caption>Typical costs in 2026</caption>
+<thead><tr><th>Item</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Court filing fee</td><td>$215, for parenting, property or both</td></tr>
+<tr><td>Professional drafting</td><td>Often $1,500 to $3,500, depending on complexity</td></tr>
+<tr><td>Extra costs in some matters</td><td>Valuations, super information, conveyancing and lender fees</td></tr>
+</tbody></table></figure>
+<p>The filing fee is set by the {cite("fcfcoa_fees")} and usually rises each July. You may be able to get an exemption if you hold an eligible government concession card or can show financial hardship.</p>
+<p><strong>Do you need a lawyer?</strong> No. The court publishes a free do-it-yourself kit. It strongly recommends legal advice, though, and so do we. Property orders are very hard to undo, so a short review by a lawyer before you sign is money well spent.</p>
+<p>Property transfers made under court orders may also qualify for stamp duty and capital gains tax relief. The rules depend on your state and circumstances, so check with a lawyer or accountant first.</p>
 """
- + inline_cta("The faster you reach agreement, the faster it's sealed. A mediation session or two is usually all it takes.")
- + callout("Not sure whether to use consent orders or a BFA?",
-   "Both make a financial settlement binding. Consent orders are court-approved and usually cheaper; a binding financial agreement is a private contract that offers more flexibility but requires independent legal advice for each party. Our BFA-or-consent-orders guide walks through which suits which situation.")
+ + inline_cta("Agreement first, paperwork second. See what it could cost to resolve your matter with Mediations Australia.", "Ask about pricing")
  + f"""
-<h2 id="cost">What do consent orders cost?</h2>
-<p>The court filing fee for an Application for Consent Orders is modest \u2014 around $200 \u2014 and is set out in the {cite("fcfcoa_fees")}. Fee reductions are available for people who hold certain concession cards or would face financial hardship. On top of the filing fee, your main cost is preparing the documents: a well-drafted Minute is worth the investment, because it is what makes the orders work.</p>
-<p>Set that against a contested property case, which can consume tens of thousands of dollars \u2014 often a meaningful slice of the very asset pool you are dividing. Consent orders are one of the cheapest, most durable ways to lock in certainty. <a href="/our-fee-structure/">See our transparent fees \u2192</a></p>
-"""
- + inline_cta("Curious what your matter would cost to formalise? Book a free initial consultation and we'll give you a straight answer.")
- + f"""
-<h2 id="just-equitable">How the court checks your orders</h2>
-<p>A registrar will not simply rubber-stamp whatever you submit \u2014 and that protection is a feature, not an obstacle. For <strong>property</strong>, the orders must be "just and equitable" under the {cite("family_law_act")}. In practice the court works through a familiar four-step approach: identify and value the asset pool; weigh each party's financial and non-financial contributions; consider future needs (things like the care of children, age, health and earning capacity); then stand back to check the overall result is fair.</p>
-<p>For <strong>parenting</strong>, the only test is the best interests of the child. The factors the court weighs were reshaped by recent reforms to the {cite("family_law_act")} \u2014 <a href="/changes-to-family-law-act-2025/">see what changed</a>. A well-prepared application that reflects a genuinely fair, child-focused agreement generally satisfies the registrar without difficulty. <a href="/what-am-i-entitled-to-in-a-separation-in-australia/">Learn what a fair division looks like \u2192</a></p>
+<h2 id="just-equitable">Can the court refuse consent orders?</h2>
+<p>Yes. The registrar is not a rubber stamp, even when you both agree. There are three possible results: the orders are made, the court emails you for more information or corrected documents, or the application is dismissed.</p>
+<p>A request for more information is called a <strong>requisition</strong>. It is common and it is not a refusal. Answer every point, fix the documents and reply by the date given.</p>
+<figure class="tbl"><table><caption>Why applications are sent back, and how to avoid it</caption>
+<thead><tr><th>Problem</th><th>How to avoid it</th></tr></thead>
+<tbody>
+<tr><td>The property split looks unfair and nobody has explained why</td><td>Use the form to explain contributions, care of children, health, income and any other reason</td></tr>
+<tr><td>Vague orders</td><td>Say who does what, by what date, and what happens if they don't</td></tr>
+<tr><td>Figures don't match</td><td>Check the form, the orders and the statements against each other</td></tr>
+<tr><td>Old form or unanswered questions</td><td>Download a fresh form and mark every box that applies</td></tr>
+<tr><td>Super trustee was not notified, or the value is out of date</td><td>Give 28 days' notice and use a value less than 3 months old</td></tr>
+<tr><td>Safety concerns are not addressed</td><td>Disclose them, and explain how the orders keep the child safe</td></tr>
+<tr><td>More than 90 days since the first Statement of Truth</td><td>Sign close together, then file promptly</td></tr>
+</tbody></table></figure>
+<h3>How does the registrar decide what is fair?</h3>
+<p>For property, the {cite("family_law_act")} directs the court to identify what you each own and owe, look at your contributions, consider your current and future circumstances, and check that the result is just and equitable. The effect of family violence can be relevant. An uneven split can be approved if there is a good reason for it.</p>
+<p>For parenting, the court looks at the child's best interests, starting with safety. There is no longer a legal presumption of equal shared parental responsibility. See <a href="/changes-to-family-law-act-2025/">what changed in family law</a>.</p>
 
-<h2 id="superannuation">Splitting superannuation by consent</h2>
-<p>Superannuation is treated as property under Australian family law, so it can be divided by consent orders just like other assets. A super split moves a portion of one person's superannuation into the other's fund; it does not turn super into cash, and the split amount stays preserved under the normal superannuation rules until a condition of release is met.</p>
-<p>Two practical points trip people up. First, you generally need to <strong>value the interest</strong> properly before splitting it \u2014 especially for defined-benefit funds. Second, the law requires you to give the superannuation fund's trustee <strong>procedural fairness</strong>: the trustee must be notified of the proposed orders and given the chance to object before the court makes them. Building these steps in from the start avoids a knock-back. <a href="/superannuation-and-divorce/">Read our superannuation and divorce guide \u2192</a></p>
+<h2 id="wont-sign">What if your ex refuses to sign?</h2>
+<p>Consent orders need genuine agreement, so nobody can be made to sign. You still have options:</p>
+<ol>
+  <li><strong>Find out what the real objection is.</strong> It is often one term, one number or a fear about cash flow, rather than the whole deal.</li>
+  <li><strong>Suggest mediation.</strong> A neutral person can test the sticking points and explore alternatives. Read <a href="/family-law-mediation/">how family law mediation works</a>.</li>
+  <li><strong>Get legal advice about court.</strong> If agreement is not possible, a court can decide. That usually takes longer and costs more, but sometimes it is necessary.</li>
+</ol>
+<p><strong>Never sign because you feel pressured or afraid.</strong> If there is family violence, mediation may not be suitable and other pathways are available. In an emergency call <strong>000</strong>. For confidential support, call <strong>1800RESPECT</strong> on 1800 737 732. See <a href="/domestic-violence-and-family-law/">family violence and family law</a>.</p>
 """
- + inline_cta("Superannuation splits have technical traps. We'll make sure your orders are drafted so the fund and the court both accept them.")
+ + inline_cta("Stuck on one or two issues? That is exactly where a skilled mediator can help. Your first consultation is free.", "Get unstuck")
  + f"""
-<h2 id="change">Can you change or set aside consent orders?</h2>
-<p>Yes, but not casually \u2014 and the difference between property and parenting matters.</p>
-<p><strong>Financial consent orders are usually final.</strong> That finality is the whole point: both of you can move on knowing the settlement is closed. A court will only set them aside in the limited circumstances set out in the {cite("family_law_act")} \u2014 for example fraud or a failure to disclose assets, duress, a later event that makes the orders impracticable to carry out, or a default in performance. This is also why honest, complete disclosure at the start protects you: orders built on hidden assets are vulnerable.</p>
-<p><strong>Parenting consent orders can be changed</strong> where there has been a significant change in circumstances and it is in the child's best interests \u2014 ideally by fresh agreement (often revisited through mediation) rather than by going back to court. Children grow and lives shift, and the orders can evolve with them.</p>
+<h2 id="change">Can consent orders be changed or overturned?</h2>
+<h3>Property orders</h3>
+<p>Only in limited situations. A court may change or set aside property orders where, for example, there was fraud, pressure or hidden assets, where the orders have become impracticable to carry out, or where someone has not done what the orders require. You can also both agree to ask the court to change them. Regretting the deal is not enough.</p>
+<h3>Parenting orders</h3>
+<p>If you both agree, you can apply for new consent orders. You can also record the change in a signed and dated parenting plan, which can alter how the earlier orders work unless those orders say otherwise. A plan is not enforceable by itself, so new orders are safer for major changes.</p>
+<p>If you do not agree, the court must first consider whether there has been a {cite("fcfcoa_changing", "significant change in circumstances")} and whether reopening the orders is in the child's best interests. Read more on <a href="/how-to-change-parenting-orders/">changing parenting orders</a>.</p>
+<h3>Do consent orders expire?</h3>
+<p>Property orders do not have an expiry date, but they contain deadlines you must meet. Parenting orders generally stop applying to a child who turns 18, marries or enters a de facto relationship.</p>
+
+<h2 id="breach">What happens if someone breaches consent orders?</h2>
+<p>Consent orders are court orders, so breaking them can have serious consequences.</p>
+<ul>
+  <li><strong>Property orders:</strong> the court can enforce them. Depending on the orders, that can include having documents signed on a person's behalf, ordering a sale or recovering money owed.</li>
+  <li><strong>Parenting orders:</strong> you can file a contravention application. If there was no reasonable excuse, results can include make-up time, a parenting program, a bond, a fine or, in the most serious cases, imprisonment.</li>
+</ul>
+<p>Keep records, put your concerns in writing and get advice early. If the breach comes from confusion or changed circumstances, mediation may fix it faster. Our guide to <a href="/enforcing-consent-orders-australia/">enforcing consent orders</a> covers each step.</p>
+
+<h2 id="states">Consent orders in your state or territory</h2>
+<p>Family law is national. The process, form and $215 fee are the same in <strong>New South Wales, Victoria, Queensland, South Australia, Tasmania, the ACT and the Northern Territory</strong>. Whether you live in Sydney, Melbourne, Brisbane or Adelaide, you file online with the Federal Circuit and Family Court of Australia.</p>
+<p><strong>Western Australia is different.</strong> It has its own court, forms and filing process, and separate laws apply to some de facto matters. Use the {cite("fcwa_consent")} page if you live in Perth or elsewhere in WA.</p>
+<p>Mediations Australia works with separated couples in every state and territory, in person or online.</p>
+<p><em>This guide was last reviewed on 26 December 2026. It is general information, not legal advice.</em></p>
 """
- + inline_cta("Circumstances changed and your orders no longer fit? Mediation can update them by agreement, without a court fight.")
- + f"""
-<h2 id="breach">Enforcing consent orders if someone breaches</h2>
-<p>Because consent orders are court orders, ignoring them carries real consequences. For <strong>parenting orders</strong>, the other parent can file a contravention application; if a breach is proven without reasonable excuse, outcomes range from make-up time and attendance at a parenting program through to bonds, fines and, in the most serious cases, imprisonment. For <strong>financial orders</strong>, the court has enforcement mechanisms to compel payment or the transfer of property.</p>
-<p>Enforcement is the last resort, not the first. Where a breach reflects a genuine change in circumstances or a misunderstanding, returning to mediation is usually the faster, cheaper way to resolve it \u2014 and often the way to update the orders so the problem does not recur. <a href="/family-law-mediation/">Talk to us about resolving a breach \u2192</a></p>
-"""
+ + inline_cta("Ready to make your agreement official? Tell us where things are up to and we will help you plan the next step.", "Book a free consultation")
  ,
  [("What are consent orders in Australia?",
-   "Consent orders are a written agreement approved by the Federal Circuit and Family Court that becomes legally binding without a hearing. They can cover property, finances and parenting arrangements."),
-  ("Is there a time limit to apply for consent orders?",
-   "Yes, for property. Married couples have 12 months from the date their divorce becomes final; de facto couples have 24 months from separation. Applying later needs the court's permission. Parenting orders have no time limit."),
-  ("How long do consent orders take?",
-   "Once filed, they're typically processed within a few weeks, depending on court workload. Reaching the underlying agreement \u2014 best done through mediation \u2014 is usually the longer part."),
-  ("How much do consent orders cost?",
-   "The court filing fee is modest (around $200), plus any cost of preparing the documents. This is far cheaper than a contested property case, and fee reductions are available in cases of hardship."),
-  ("Do I need a lawyer to get consent orders?",
-   "No, you can apply yourselves \u2014 but the application and the Minute of Consent Orders must be drafted correctly, or the registrar may decline them. Many people have a mediator or lawyer prepare the documents while keeping the process out of court."),
+   "Consent orders are court orders made from an agreement that both people have signed. They can cover property, superannuation, spousal maintenance and parenting, and they are legally binding once the court makes them."),
+  ("Can you get consent orders before your divorce is final?",
+   "Yes. You can apply for consent orders any time after you separate. You do not need to be divorced or to have applied for a divorce. For property, do not leave it later than 12 months after a divorce takes effect."),
+  ("How long do consent orders take to be approved?",
+   "Many applications are finished about 6 to 8 weeks after filing. Simple applications can be quicker, while complex ones or those with errors can take around 12 weeks or longer."),
+  ("How much do consent orders cost in 2026?",
+   "The court filing fee is $215 from 1 July 2026, whether you apply for parenting orders, property orders or both. Professional drafting often costs between $1,500 and $3,500, depending on complexity. Fee exemptions may be available for concession card holders or people in financial hardship."),
+  ("Do both parties need to sign consent orders?",
+   "Yes. Both people must sign and date every page of the proposed orders and sign a Statement of Truth in the application. The application must be filed within 90 days of the first Statement of Truth being signed."),
+  ("Why would a court reject consent orders?",
+   "Common reasons are an unexplained and apparently unfair property split, vague wording, figures that do not match, missing superannuation documents, or parenting orders that do not address safety or the child's best interests. The court will often ask for corrections first."),
+  ("Do I need a lawyer for consent orders?",
+   "No. The court provides a free do-it-yourself kit. Legal advice is strongly recommended because property orders are intended to be final and are very difficult to change."),
+  ("Do consent orders require full financial disclosure?",
+   "Yes, if they deal with property or money. Each person must give full and honest information about their income, assets, debts and superannuation. Orders made without it can later be set aside."),
+  ("Can consent orders be overturned?",
+   "Property orders can be set aside only in limited situations, such as fraud, duress, hidden assets or orders that have become impracticable. Parenting orders can be changed by agreement, or by the court after considering whether circumstances have changed significantly and what is best for the child."),
   ("Can consent orders include superannuation?",
-   "Yes. Superannuation is treated as property and can be split by consent orders. The interest usually needs to be valued, and the super fund's trustee must be notified and given the chance to object before the orders are made."),
-  ("Can consent orders be changed later?",
-   "Financial consent orders are usually final and can only be set aside in limited circumstances such as fraud or non-disclosure. Parenting orders can be varied if circumstances change significantly and it's in the child's best interests."),
-  ("What happens if my ex breaches consent orders?",
-   "Because they're court orders, breaches can be enforced. Parenting breaches can lead to a contravention application; financial orders have enforcement mechanisms. Mediation is often the fastest first step.")],
+   "Yes. A superannuation splitting order moves part of one person's super to the other. You need current proof of value, and must give the fund's trustee written notice at least 28 days before you file.")],
  [("consent-orders","Consent Orders Service"),
-  ("financial-agreements-mediation","Binding Financial Agreements"),
+  ("consent-orders-example","Consent Orders Example"),
+  ("enforcing-consent-orders-australia","Enforcing Consent Orders"),
   ("bfa-or-consent-orders","BFA or Consent Orders?"),
   ("property-settlement-after-separation","Property Settlement After Separation"),
-  ("superannuation-and-divorce","Superannuation & Divorce"),
-  ("how-mediation-works","How Mediation Works")],
- read_min=11)
+  ("how-to-change-parenting-orders","How to Change Parenting Orders")],
+ read_min=14, published="2026-06-02",
+ closing=("Agreed, or nearly there? <em>Make it official.</em>",
+          "Book a free, confidential consultation with Mediations Australia, or call (02) 7227 7373. We will help you work out the simplest path to a binding agreement."))
 
 print("consent-orders-explained built")
 

@@ -33,7 +33,7 @@ post(
             "Consent orders convert a negotiated agreement — reached through mediation or "
             "direct negotiation — into a legally binding court order without a contested "
             "hearing. In 2026, the FCFCOA continues to process most consent order applications "
-            "on the papers in 8–12 weeks, though parenting orders now require stronger "
+            "on the papers in about 6–12 weeks, though parenting orders now require stronger "
             "evidence that the orders are in the best interests of the child following the "
             "2025 family law reforms."
         )
@@ -128,7 +128,7 @@ family law matters without any court intervention.</p>
 
 <h2 id="how-long">How Long Do Consent Orders Take in 2026?</h2>
 <p>For property and financial orders, most applications are processed on the papers by the
-FCFCOA in <strong>8–12 weeks</strong> from filing, assuming the documents are complete and
+FCFCOA in <strong>about 6–12 weeks</strong> from filing, assuming the documents are complete and
 correctly drafted. Parenting-only applications are generally faster (4–8 weeks). Applications
 that are returned for amendment — the most common cause of delay — can add 4–8 weeks
 depending on how quickly the parties can correct and refile.</p>

@@ -690,7 +690,7 @@ build("parenting-plan-template",
  """
  <h2>What is a parenting plan?</h2>
  <p>A parenting plan is a written agreement between separated parents that sets out how their children will be raised across two households. Under the <a href="https://www.legislation.gov.au/Details/C2021C00095" target="_blank" rel="noopener">Family Law Act 1975</a>, a parenting plan must be in writing and signed and dated by both parents. It is not a court order, but a court will consider it in any later dispute — and it is far more useful than an oral agreement that each party later remembers differently.</p>
- <p>A parenting plan is different from <a href="/consent-orders/">consent orders</a>, which are court-approved and directly enforceable. Many families use a parenting plan as a starting point and later formalise it as consent orders once arrangements have settled.</p>
+ <p>A parenting plan is different from <a href="/consent-orders-explained/">consent orders</a>, which are court-approved and directly enforceable. Many families use a parenting plan as a starting point and later formalise it as consent orders once arrangements have settled.</p>
 
  <h2 id="download">Download the blank parenting plan (PDF and Word)</h2>
  <p>Our free parenting plan template is a <strong>discussion worksheet</strong> with ten sections and space to write what you agree. No email or sign-up is needed.</p>

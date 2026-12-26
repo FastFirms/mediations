@@ -157,7 +157,7 @@ service_page(
 # ====================================================================
 service_page(
     slug="consent-orders",
-    title="Consent Orders in Australia | Mediations Australia",
+    title="Consent Orders Service: Mediation and Drafting Help",
     desc="Make your mediated agreement legally binding through consent orders. How they work, what they cost and how long they take.",
     breadcrumb_label="Consent Orders",
     eyebrow="Make your agreement stick \u2014 legally and permanently",
