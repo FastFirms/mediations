@@ -225,7 +225,7 @@ JS = """<script>
       .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{s:r.status,j:j}})})
       .then(function(r){
         if(r.s>=200&&r.s<300){ev('mediator_eoi_submit_success');f.hidden=true;var dn=document.getElementById('eoiDone');dn.hidden=false;setTimeout(function(){location.href='/join-our-mediator-network/thank-you/'},350);return}
-        fail('Something went wrong. Please try again, or email hello@mediationsaustralia.com.au.')})
+        fail('Something went wrong. Please try again, or email contact@mediationsaustralia.com.au.')})
       .catch(function(){fail('We could not reach our server. Please check your connection and try again.')})
       .then(function(){busy=false;btn.disabled=false;txt.textContent='Submit Expression of Interest'})});
 })();
@@ -377,7 +377,7 @@ def build_thanks():
       <li><strong>We may be in touch.</strong> If there's a potential fit, we may contact you to discuss your experience, availability and professional requirements.</li>
       <li><strong>Next steps by invitation.</strong> Where appropriate, we may request verification documents or arrange a conversation before considering network participation.</li>
     </ol>
-    <div class="answer"><p><strong>Please note:</strong> Submission does not guarantee acceptance to the network or future work. If you need to update anything you've sent, email <a href="mailto:hello@mediationsaustralia.com.au">hello@mediationsaustralia.com.au</a>.</p></div>
+    <div class="answer"><p><strong>Please note:</strong> Submission does not guarantee acceptance to the network or future work. If you need to update anything you've sent, email <a href="mailto:contact@mediationsaustralia.com.au">contact@mediationsaustralia.com.au</a>.</p></div>
   </div>
 </section>
 </main>"""

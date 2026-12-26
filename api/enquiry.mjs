@@ -423,7 +423,7 @@ export default async function handler(req, res) {
     // Neon unavailable — return truthful error with alternative contact route.
     // Do NOT tell the visitor their enquiry was received.
     return res.status(503).json({
-      error: 'We could not save your enquiry right now. Please call us on (02) 7227 7373 or email hello@mediationsaustralia.com.au and we will help you directly.',
+      error: 'We could not save your enquiry right now. Please call us on (02) 7227 7373 or email contact@mediationsaustralia.com.au and we will help you directly.',
       fallback: true,
     });
   }
