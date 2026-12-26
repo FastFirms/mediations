@@ -33,25 +33,58 @@ def build(slug,title,desc,eyebrow,h1,lede,ans,blocks,qa,crumb,cta_h,cta_p,is_art
     import re; return slug,len(re.sub(r'<[^>]+>',' ',d).split())
 
 # ---- PAID PLAN CHECK (Stripe Payment Link) ----
-# Paste the live https://buy.stripe.com/... link here to turn on card payment.
-# While it is empty the button asks people to request a check instead, so nothing is broken.
-# In Stripe, set "After the payment" to redirect to
-# https://www.mediationsaustralia.com.au/parenting-plan-check/thank-you/
-PLAN_CHECK_LINK = "https://buy.stripe.com/6oU28rfFb6FJgWw4lffIs06"
-PLAN_CHECK_PRICE = "$295 including GST"   # must match the price on the Stripe link
+# Three fixed-price options. "live" is the live Stripe Payment Link: while it is empty, that
+# button goes to the contact page instead, so nothing is broken. Prices must match Stripe.
+# Every link redirects after payment to /parenting-plan-check/thank-you/
+# STRIPE_TEST=1 python3 gen_resources.py builds with the test links. Never push that build to main.
+PLAN_CHECK_PRICE = "$295 including GST"
+PLAN_TIERS = [
+    dict(id="plan_check", name="Plan check", price="$295", best=False,
+         line="Find out what needs fixing, then update it yourselves.",
+         items=["Written notes on what&rsquo;s missing, unclear or likely to cause conflict",
+                "Questions to answer together",
+                "Neutral notes you can share with the other parent"],
+         cta="Get my plan checked",
+         live="https://buy.stripe.com/6oU28rfFb6FJgWw4lffIs06",
+         test="https://buy.stripe.com/test_fZudR950x3tx8q04lffIs00"),
+    dict(id="plan_rewrite", name="Check and rewrite", price="$495", best=True,
+         line="We check your plan and fix the wording for you.",
+         items=["Everything in the plan check",
+                "Your plan rewritten in clear, specific wording",
+                "One round of changes",
+                "A final version, ready for you both to sign"],
+         cta="Check and rewrite my plan",
+         live="",
+         test="https://buy.stripe.com/test_7sYeVdfFb0hl7lW5pjfIs01"),
+    dict(id="plan_session", name="Plan session", price="$1,250", best=False,
+         line="Settle the last few points together, with a mediator.",
+         items=["Everything in check and rewrite",
+                "One 60-minute online session with both parents and a mediator",
+                "A private call with each parent first",
+                "Two rounds of changes"],
+         small="You both need to agree to take part. If a joint session isn&rsquo;t suitable, we&rsquo;ll offer another option or a refund.",
+         cta="Book a plan session",
+         live="",
+         test="https://buy.stripe.com/test_eVq28r3Wt9RV5dO6tnfIs02"),
+]
 
 def plan_check_html(html):
-    if PLAN_CHECK_LINK:
-        assert PLAN_CHECK_LINK.startswith("https://buy.stripe.com/"), "PLAN_CHECK_LINK must be a Stripe Payment Link"
-        assert "/test_" not in PLAN_CHECK_LINK or os.environ.get("ALLOW_TEST_LINK"), "That is a Stripe TEST link"
-        btn = (f'<a class="ppb-pay" data-offer="plan_check" href="{PLAN_CHECK_LINK}" target="_blank" rel="noopener">'
-               'Get my plan checked &rarr;</a>')
-        note = "You&rsquo;ll pay securely through Stripe in a new tab. Your plan stays open here, so you can download it afterwards and email it to us."
-    else:
-        btn = '<a class="ppb-pay" data-offer="plan_check_request" href="#ppbFollow">Get my plan checked &rarr;</a>'
-        note = "Leave your details below and we&rsquo;ll email you to arrange it."
+    test = bool(os.environ.get("STRIPE_TEST"))
+    out = ""
+    for t in PLAN_TIERS:
+        link = t["test"] if test else t["live"]
+        assert not link or link.startswith("https://buy.stripe.com/")
+        assert test or "/test_" not in link, "Stripe TEST link in a live build"
+        href = f'href="{link}" target="_blank" rel="noopener"' if link else 'href="/contact-us/"'
+        out += (f'<div class="ppb-tier{" ppb-tier-best" if t["best"] else ""}">'
+                + ('<p class="ppb-tier-flag">Recommended</p>' if t["best"] else "")
+                + f'<p class="ppb-tier-name">{t["name"]}</p><p class="ppb-tier-price">{t["price"]}</p>'
+                f'<p class="ppb-tier-line">{t["line"]}</p><ul>' + "".join(f"<li>{i}</li>" for i in t["items"]) + "</ul>"
+                + (f'<p class="ppb-tier-small">{t["small"]}</p>' if t.get("small") else "")
+                + f'<a class="ppb-pay" data-offer="{t["id"]}" {href}>{t["cta"]} &rarr;</a></div>')
+    note = "You&rsquo;ll pay securely through Stripe in a new tab. Your plan stays open here, so you can download it afterwards and email it to us."
     return (html.replace("@@PLAN_CHECK_PRICE@@", PLAN_CHECK_PRICE)
-                .replace("@@PLAN_CHECK_BUTTON@@", btn).replace("@@PLAN_CHECK_NOTE@@", note))
+                .replace("@@PLAN_TIERS@@", out).replace("@@PLAN_CHECK_NOTE@@", note))
 
 # ---- PARENTING PLAN BUILDER TOOL (embedded on parenting-plan-template page) ----
 PARENTING_BUILDER = """
@@ -84,7 +117,7 @@ PARENTING_BUILDER = """
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
     </div>
     <h3 style="font-family:var(--sans);font-size:1rem;font-weight:700;color:var(--ink);margin:0 0 8px">What you get</h3>
-    <p style="font-size:.9rem;color:var(--ink-soft);line-height:1.65;margin:0">A formatted PDF parenting plan agreement, ready for both parties to sign. Covers all standard Australian parenting plan clauses under the Family Law Act 1975. Free to download, private to your device. You can also have a family mediator check it for @@PLAN_CHECK_PRICE@@.</p>
+    <p style="font-size:.9rem;color:var(--ink-soft);line-height:1.65;margin:0">A formatted PDF parenting plan agreement, ready for both parties to sign. Covers all standard Australian parenting plan clauses under the Family Law Act 1975. Free to download, private to your device. You can also have a family mediator check it, from @@PLAN_CHECK_PRICE@@.</p>
   </div>
 </div>
 <style>@media(max-width:640px){.ppb-intro-grid{grid-template-columns:1fr!important}}</style>
@@ -192,6 +225,20 @@ PARENTING_BUILDER = """
 .ppb-check ul{list-style:none;padding:0;margin:0 0 24px}
 .ppb-check li{position:relative;padding-left:30px;margin-bottom:11px;color:#fff;font-size:.98rem;line-height:1.55}
 .ppb-check li::before{content:"\\2713";position:absolute;left:2px;top:0;color:#f5c347;font-weight:700}
+.ppb-check .ppb-tiers{display:grid;gap:16px;margin:0 0 18px}
+.ppb-check .ppb-tier{background:#fff;border-radius:14px;padding:24px 24px 22px;display:flex;flex-direction:column;position:relative}
+.ppb-check .ppb-tier-best{box-shadow:0 0 0 4px #f5c347;padding-top:40px;margin-top:4px}
+.ppb-check .ppb-tier p{color:var(--ink);margin:0}
+.ppb-check .ppb-tier .ppb-tier-flag{position:absolute;top:0;left:24px;background:#f5c347;color:#1a1a1a;font-family:var(--sans);font-weight:700;font-size:.78rem;padding:4px 12px 5px;border-radius:0 0 8px 8px}
+.ppb-check .ppb-tier .ppb-tier-name{font-family:var(--sans);font-weight:700;font-size:1.08rem}
+.ppb-check .ppb-tier .ppb-tier-price{font-family:var(--sans);font-weight:700;font-size:1.9rem;line-height:1.25;color:var(--sage-deep)}
+.ppb-check .ppb-tier .ppb-tier-line{font-size:.96rem;line-height:1.5;margin:4px 0 14px}
+.ppb-check .ppb-tier ul{margin:0 0 16px;flex:1}
+.ppb-check .ppb-tier li{color:var(--ink);font-size:.93rem;margin-bottom:8px;padding-left:26px}
+.ppb-check .ppb-tier li::before{color:var(--sage)}
+.ppb-check .ppb-tier .ppb-tier-small{font-size:.84rem;line-height:1.5;color:var(--ink-soft);margin:0 0 16px}
+.ppb-check .ppb-tier .ppb-pay{font-size:1rem;padding:15px 18px}
+.ppb-check .ppb-tier:not(.ppb-tier-best) .ppb-pay{background:#fff;color:var(--sage-deep)!important;box-shadow:inset 0 0 0 2px var(--sage-deep)}
 .ppb-check .ppb-check-price{font-family:var(--sans);color:#fff;font-size:1rem;margin:0 0 16px}
 .ppb-check-price strong{display:block;font-size:1.6rem;line-height:1.3;color:#fff;margin-bottom:2px}
 .ppb-check .ppb-offer-note{font-size:.84rem;margin:16px 0 0;color:#d3dcee}
@@ -444,7 +491,7 @@ PARENTING_BUILDER = """
     <div class="ppb-section" data-section="10">
       <div class="ppb-section-header">
         <h3 class="ppb-section-title">Your plan is ready</h3>
-        <p class="ppb-section-subtitle">Before you both sign it, take a minute to read this.</p>
+        <p class="ppb-section-subtitle">Your free download is further down. Before you both sign, take a minute to read this.</p>
       </div>
       <div class="ppb-check" id="ppbCheck">
         <p class="ppb-check-tag">Before you both sign</p>
@@ -454,17 +501,11 @@ PARENTING_BUILDER = """
           <p><b>A plan might say</b>&ldquo;School holidays will be shared equally.&rdquo;</p>
           <p><b>We&rsquo;d ask you to settle</b>Who has the first half? What day and time do you swap? What happens if someone has already booked a trip?</p>
         </div>
-        <p style="margin-bottom:12px">An accredited family mediator reads your whole plan and sends you written notes on:</p>
-        <ul>
-          <li><strong>What&rsquo;s missing,</strong> so you can agree on it now</li>
-          <li><strong>What&rsquo;s unclear,</strong> with the questions to answer together</li>
-          <li><strong>What often causes conflict,</strong> so you can plan for it</li>
-        </ul>
-        <p>The notes don&rsquo;t take sides, so you can share them with the other parent and fix the wording together.</p>
-        <p class="ppb-check-price"><strong>@@PLAN_CHECK_PRICE@@</strong> One fixed price for your whole plan, not per parent.</p>
-        @@PLAN_CHECK_BUTTON@@
+        <p>An accredited family mediator can read your whole plan and help you fix it. Choose how much help you want.</p>
+        <div class="ppb-tiers">@@PLAN_TIERS@@</div>
+        <p class="ppb-check-price">All prices include GST and cover your whole plan, not each parent.</p>
         <p class="ppb-offer-note">@@PLAN_CHECK_NOTE@@</p>
-        <p class="ppb-offer-note">This is a practical check, not legal advice, and it doesn&rsquo;t make your plan legally binding. If there is family violence, or you feel pressured to agree, please don&rsquo;t rely on a plan check. Call <a href="tel:1800737732">1800RESPECT (1800 737 732)</a>, or 000 in an emergency.</p>
+        <p class="ppb-offer-note">These services are practical help, not legal advice, and they don&rsquo;t make your plan legally binding. If there is family violence, or you feel pressured to agree, they may not be right for you. Call <a href="tel:1800737732">1800RESPECT (1800 737 732)</a>, or 000 in an emergency.</p>
         <p class="ppb-skip"><a href="#ppbYourPlan">Or go to your free plan &darr;</a></p>
       </div>
       <h4 class="ppb-yourplan" id="ppbYourPlan">Your free plan</h4>
@@ -751,9 +792,8 @@ PARENTING_BUILDER = """
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){track('plan_check_view',{},true);io.disconnect();}});},{threshold:.35});io.observe(document.getElementById('ppbCheck'));}
 
   /* Offers */
-  var wantsCheck=false;
   form.querySelector('[data-section="10"]').addEventListener('click',function(e){
-    var a=e.target.closest('[data-offer]');if(!a)return;var o=a.getAttribute('data-offer');track('plan_offer_click',{offer:o});if(o==='plan_check_request')wantsCheck=true;
+    var a=e.target.closest('[data-offer]');if(!a)return;var o=a.getAttribute('data-offer');track('plan_offer_click',{offer:o});
   });
 
   /* Optional follow-up: same enquiry endpoint as the rest of the site. The plan itself is not sent. */
@@ -764,7 +804,7 @@ PARENTING_BUILDER = """
     if(!document.getElementById('ppbFollowConsent').checked){fStatus.textContent='Please tick the box so we have your permission to email you.';return;}
     fId=fId||(window.crypto&&crypto.randomUUID?crypto.randomUUID():undefined);
     fBtn.disabled=true;fStatus.textContent='Sending…';
-    fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({form_variant:'quick',submission_id:fId,name:name,email:email,safe_email:true,privacy_consent:true,matter_category:'family_parenting',message:(wantsCheck?'PLAN CHECK REQUEST. ':'')+'Finished the online parenting plan builder and asked to be emailed about the next step.',attribution_landing:location.pathname,_hp:document.getElementById('ppbFollowHp').value})})
+    fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({form_variant:'quick',submission_id:fId,name:name,email:email,safe_email:true,privacy_consent:true,matter_category:'family_parenting',message:'Finished the online parenting plan builder and asked to be emailed about the next step.',attribution_landing:location.pathname,_hp:document.getElementById('ppbFollowHp').value})})
     .then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok)throw new Error(r.status===429||r.status===503?d.error:'');return d;});})
     .then(function(d){fStatus.textContent='Thank you. We have your details and will email you.';fBtn.style.display='none';if(!d.duplicate){track('plan_followup_submitted');track('generate_lead',{form_id:'parenting_plan_builder'});}})
     .catch(function(err){fBtn.disabled=false;fStatus.textContent=(err&&err.message&&err.name==='Error'&&err.message)||'That didn\u2019t send. Please try again, or call us on (02) 7227 7373.';});
@@ -843,7 +883,7 @@ build("parenting-plan-template",
  <p class="ppt-dl"><a class="btn btn-primary" href="/downloads/parenting-plan-template.pdf" target="_blank" rel="noopener" data-template="pdf">Blank PDF (5 pages)</a>
  <a class="btn btn-ghost" href="/downloads/parenting-plan-template.docx" data-template="word">Blank Word document</a></p>
  <p>Print the PDF and fill it in by hand, or type into the Word version and save your own copy.</p>
- <div class="ppb-nudge" id="pptAfter" role="status" aria-live="polite" hidden><strong>Thanks for downloading the template.</strong> Once you&rsquo;ve both filled it in, <a data-offer="plan_check_after_template" href="/parenting-plan-check/">have a family mediator check it before you sign</a>. It&rsquo;s a fixed @@PLAN_CHECK_PRICE@@.</div>
+ <div class="ppb-nudge" id="pptAfter" role="status" aria-live="polite" hidden><strong>Thanks for downloading the template.</strong> Once you&rsquo;ve both filled it in, <a data-offer="plan_check_after_template" href="/parenting-plan-check/">have a family mediator check it before you sign</a>. Fixed prices start at @@PLAN_CHECK_PRICE@@.</div>
  <h3>How to use, edit and print it</h3>
  <p>Work through each section together, or separately before a mediation session. Leave sections blank if they do not apply. When you have agreed, Family Relationships Online explains that a parenting plan must be <strong>in writing, dated and signed by both parents</strong>, and can include ways to change arrangements and resolve disagreements (<a href="https://www.familyrelationships.gov.au/separation/family-mediation-dispute-res" target="_blank" rel="noopener">Family Relationships Online</a>). Keep a signed copy each. Children do not sign the plan.</p>
  <h3>When not to use a generic template</h3>
@@ -1149,7 +1189,7 @@ def build_plan_check_thanks():
     """Where Stripe sends people after they pay for a plan check. Not indexed, not in the sitemap."""
     slug = "parenting-plan-check/thank-you"
     d = head("Send Us Your Parenting Plan | Mediations Australia",
-             "How to send us your parenting plan after paying for a plan check.", slug, extra_schema=[org_schema()])
+             "How to send us your parenting plan after you have paid.", slug, extra_schema=[org_schema()])
     d = d.replace('<meta name="robots" content="index, follow, max-image-preview:large">',
                   '<meta name="robots" content="noindex, follow">')
     d += nav() + f"""<main id="main">
@@ -1166,9 +1206,14 @@ def build_plan_check_thanks():
 <li>Use the same email address you paid with, so we can match your plan to your payment.</li>
 </ol>
 <p><a class="btn btn-primary" href="mailto:contact@mediationsaustralia.com.au?subject=Parenting%20plan%20check">Email my plan</a></p>
-<h2>What we&rsquo;ll send back</h2>
-<p>Written notes on gaps, unclear wording and points that often cause arguments later. It is a practical check, not legal advice, and it doesn&rsquo;t make the plan legally binding.</p>
-<p>Please don&rsquo;t sign the plan until you have read the notes. Something not right with your payment? Call <a href="{PHONE_HREF}">{PHONE}</a>.</p>
+<h2>What happens after that</h2>
+<ul>
+<li><strong>Plan check:</strong> we send you written notes on what&rsquo;s missing, unclear or likely to cause conflict.</li>
+<li><strong>Check and rewrite:</strong> we send you notes and a rewritten plan. You can ask for one round of changes, then we send the final version.</li>
+<li><strong>Plan session:</strong> we reply to arrange a private call with each parent, then your 60-minute online session. Please make sure the other parent knows and is willing to take part.</li>
+</ul>
+<p>This is practical help, not legal advice, and it doesn&rsquo;t make the plan legally binding.</p>
+<p>Please don&rsquo;t sign the plan until you have our notes or final version. Something not right with your payment? Call <a href="{PHONE_HREF}">{PHONE}</a>.</p>
 <p>If you or your children are not safe, call <strong>000</strong>. For confidential family violence support, call <a href="tel:1800737732">1800RESPECT (1800 737 732)</a>.</p>
 </div></article></main>""" + page_end()
     d = d.replace("</body>", "<script>try{if(window.gtag)gtag('event','plan_check_thank_you_view')}catch(e){}</script>\n</body>")
@@ -1181,8 +1226,8 @@ def build_plan_check_page():
     """Landing page for the paid plan check. The template PDF and Word files link here."""
     import re as _re
     slug = "parenting-plan-check"
-    title = "Parenting Plan Check | Fixed Fee Review Before You Sign"
-    desc = "Have an accredited family mediator check your parenting plan before you both sign. Written notes on gaps and unclear wording for a fixed $295 including GST."
+    title = "Parenting Plan Check and Rewrite | Fixed Fees From $295"
+    desc = "Have an accredited family mediator check or rewrite your parenting plan before you both sign. Three fixed-price options from $295 including GST."
     css = "\n".join(l for l in PARENTING_BUILDER.splitlines() if _re.match(r"\.ppb-(check|pay|eg|nudge)", l) or l.startswith("@media(max-width:640px){.ppb-check"))
     i = PARENTING_BUILDER.index('<div class="ppb-check" id="ppbCheck">')
     j = PARENTING_BUILDER.index('<h4 class="ppb-yourplan"', i)
@@ -1190,29 +1235,30 @@ def build_plan_check_page():
     panel = panel.replace("<h4>", "<h2>").replace("</h4>", "</h2>").replace("Your plan stays open here, so you can download it afterwards and email it to us.", "Then we&rsquo;ll show you how to send us your plan.")
     assert "ppb-skip" not in panel and "stays open here" not in panel
     css = css.replace(".ppb-check h4", ".ppb-check h2")
-    qa = [("Do both parents need to agree to the check?", "No. Either parent can ask for one. The notes don&rsquo;t take sides, so you can share them with the other parent."),
+    qa = [("Which option should I choose?", "Choose the plan check if you&rsquo;re happy to fix the wording yourselves. Choose check and rewrite if you agree on the arrangements but want us to do the writing. Choose the plan session if there are still a few points to settle."),
+          ("Do both parents need to agree to the check?", "Not for a plan check. Either parent can ask for one. For a rewrite, you both need to be happy with the final wording before you sign. For a plan session, you both need to agree to take part."),
           ("Can you check a plan that wasn&rsquo;t made with your template?".replace("&rsquo;", "'"), "Yes, as long as it is a written parenting plan. Send a PDF, a Word file, or a clear scan or photo of every page."),
           ("Does a plan check make my parenting plan legally binding?", 'No. A parenting plan can&rsquo;t be enforced like a court order. If you want that, ask about <a href="/consent-orders/">consent orders</a>.'),
-          ("Is this legal advice?", "No. It is a practical check by a mediator. For advice about your legal rights, speak to a family lawyer, Legal Aid or a community legal centre."),
-          ("What if we disagree about part of the plan?", 'The notes can help you talk it through. If you are still stuck, <a href="/parenting-plan-mediation/">parenting mediation</a> can help you settle it together.')]
+          ("Is this legal advice?", "No. It is practical help from a mediator. For advice about your legal rights, speak to a family lawyer, Legal Aid or a community legal centre."),
+          ("What if we disagree about part of the plan?", 'The notes can help you talk it through. A plan session can help you settle a few remaining points in one hour. If there is more to work through, <a href="/parenting-plan-mediation/">parenting mediation</a> gives you more time.')]
     d = head(title, desc, slug, extra_schema=[org_schema(), breadcrumb_schema([("Home",""),("Parenting plan template","parenting-plan-template"),("Parenting plan check",slug)]), faq_schema(qa)])
     d += nav() + f"""<main id="main">
 {crumb_html([("Home",""),("Parenting plan template","parenting-plan-template"),("Parenting plan check",None)])}
 <style>{css}
-.ppb-check{{margin:0}}</style>
+.ppb-check{{margin:0}}@media(min-width:980px){{.ppb-check .ppb-tiers{{grid-template-columns:repeat(3,1fr)}}.ppb-check .ppb-tier-best{{margin-top:0}}.ppb-check .ppb-tier{{padding-top:40px}}}}</style>
 <section class="phero"><div class="phero-blob"></div><div class="wrap">
 <h1>Parenting plan check <em>before you sign</em></h1>
-<p class="lede">You&rsquo;ve done the hard part and written it down. Have an accredited family mediator read it before you both sign.</p>
+<p class="lede">You&rsquo;ve done the hard part and written it down. Have an accredited family mediator check it, or fix it for you, before you both sign.</p>
 </div></section>
-<div class="wrap-narrow" style="padding-top:clamp(28px,4vw,48px)">
+<div class="wrap" style="padding-top:clamp(28px,4vw,48px)">
 {panel}
 </div>
 <article class="body"><div class="wrap-narrow">
 <h2>How it works</h2>
 <ol>
-<li><strong>Pay the fixed fee.</strong> Payment is by card, through Stripe.</li>
+<li><strong>Choose an option and pay.</strong> Payment is by card, through Stripe.</li>
 <li><strong>Email us your plan.</strong> A PDF, a Word file, or a clear scan or photo of every page is fine.</li>
-<li><strong>Get your written notes.</strong> Read them, share them with the other parent if you choose, and update the wording before you sign.</li>
+<li><strong>We get to work.</strong> With a plan check, you get written notes and update the plan yourselves. With the other two options, we also rewrite it and send you a final version to sign.</li>
 </ol>
 <h2>What we look at</h2>
 <ul>
