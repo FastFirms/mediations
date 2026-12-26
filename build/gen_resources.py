@@ -826,21 +826,12 @@ PARENTING_BUILDER = """
 PARENTING_BUILDER = plan_check_html(PARENTING_BUILDER)
 
 # ---- PARENTING PLAN TEMPLATE ----
-# Download box shown above the builder on /parenting-plan-template/ (brief §4.1)
-PPT_DOWNLOAD_BOX = """<div class="wrap-narrow"><div class="answer reveal" style="margin-top:1.5rem">
-<p style="margin:0 0 .5rem"><strong>Download the free template:</strong> a blank parenting plan worksheet, no sign-up needed.</p>
-<p style="margin:0;display:flex;gap:12px;flex-wrap:wrap">
-<a class="btn btn-primary" href="/downloads/parenting-plan-template.pdf">PDF (5 pages, 140 KB)</a>
-<a class="btn btn-ghost" href="/downloads/parenting-plan-template.docx">Word, editable (13 KB)</a></p>
-<p style="margin:.6rem 0 0;font-size:.85rem">A discussion worksheet, not a court document. <a href="#download">How to use it</a></p>
-</div></div>"""
-
 build("parenting-plan-template",
  "Free Parenting Plan Template Australia | PDF & Word",
  "Download a free editable parenting plan template, explore practical examples, and understand how a parenting plan differs from enforceable court orders.",
  "A practical guide for separated parents",
  "Free parenting plan template for Australian parents",
- "Download our free parenting plan template as a <a href=\"/downloads/parenting-plan-template.pdf\"><strong>PDF</strong></a> or editable <a href=\"/downloads/parenting-plan-template.docx\"><strong>Word document</strong></a>, with no sign-up. Then use this guide to work through every section a thorough Australian parenting plan should cover, with worked examples and common mistakes to avoid.",
+ "Answer guided questions to build your plan online and download it as a PDF, free. Prefer to fill in a blank copy? The template also comes as a <a href=\"#download\"><strong>PDF or editable Word document</strong></a>, with no sign-up. The guide below covers every section, with worked examples.",
  "A parenting plan records agreed arrangements for children after separation. A template can help parents discuss practical details, but it does not replace individual legal advice or become a court order simply because it is signed. Download the blank worksheet below (PDF or Word), use the checklist to consider your child's needs, and seek help where safety concerns or disagreement make discussion difficult.",
  """
  <h2>What is a parenting plan?</h2>
@@ -849,10 +840,10 @@ build("parenting-plan-template",
 
  <h2 id="download">Download the blank parenting plan (PDF and Word)</h2>
  <p>Our free parenting plan template is a <strong>discussion worksheet</strong> with ten sections and space to write what you agree. No email or sign-up is needed.</p>
- <ul>
-   <li><a href="/downloads/parenting-plan-template.pdf">Parenting plan template, PDF</a> (5 pages, about 140 KB): print it and fill it in by hand.</li>
-   <li><a href="/downloads/parenting-plan-template.docx">Parenting plan template, Word</a> (about 13 KB): type into it on a computer and save your own copy.</li>
- </ul>
+ <p class="ppt-dl"><a class="btn btn-primary" href="/downloads/parenting-plan-template.pdf" target="_blank" rel="noopener" data-template="pdf">Blank PDF (5 pages)</a>
+ <a class="btn btn-ghost" href="/downloads/parenting-plan-template.docx" data-template="word">Blank Word document</a></p>
+ <p>Print the PDF and fill it in by hand, or type into the Word version and save your own copy.</p>
+ <div class="ppb-nudge" id="pptAfter" role="status" aria-live="polite" hidden><strong>Thanks for downloading the template.</strong> Once you&rsquo;ve both filled it in, <a data-offer="plan_check_after_template" href="/parenting-plan-check/">have a family mediator check it before you sign</a>. It&rsquo;s a fixed @@PLAN_CHECK_PRICE@@.</div>
  <h3>How to use, edit and print it</h3>
  <p>Work through each section together, or separately before a mediation session. Leave sections blank if they do not apply. When you have agreed, Family Relationships Online explains that a parenting plan must be <strong>in writing, dated and signed by both parents</strong>, and can include ways to change arrangements and resolve disagreements (<a href="https://www.familyrelationships.gov.au/separation/family-mediation-dispute-res" target="_blank" rel="noopener">Family Relationships Online</a>). Keep a signed copy each. Children do not sign the plan.</p>
  <h3>When not to use a generic template</h3>
@@ -864,7 +855,7 @@ build("parenting-plan-template",
    <li>a child has complex health or developmental needs;</li>
    <li>you cannot discuss arrangements without pressure or fear.</li>
  </ul>
- <p>Prefer to build your plan step by step on screen? The interactive builder above walks you through the same topics.</p>
+ <p>Prefer to build your plan step by step on screen? <a href="#builder">Use the free online builder</a> to work through the same topics.</p>
 
  <h2>The full template: what to cover section by section</h2>
 
@@ -993,7 +984,7 @@ build("parenting-plan-template",
  "Parenting Plan Template",
  "Build a parenting plan that <em>actually works</em>.",
  "Book a free initial consultation and let an accredited mediator help you create a complete, child-focused parenting plan.",
- tool_html=PPT_DOWNLOAD_BOX+PARENTING_BUILDER,tool_position='before')
+ tool_html=PARENTING_BUILDER,tool_position='before')
 
 # ---- BFA OR CONSENT ORDERS ----
 # bfa-or-consent-orders: moved to gen_blog_batch35.py (blog template, Nov 2026)
@@ -1130,19 +1121,24 @@ def _ppt_layout():
     p = os.path.join(OUT, "parenting-plan-template", "index.html")
     d = open(p).read()
     d = d.replace('<a href="/book-a-consultation/" class="btn btn-primary">Book a Free Consultation <span class="arr">→</span></a>',
-                  '<a href="#start" class="btn btn-primary">Get the template <span class="arr">↓</span></a>', 1)
+                  '<a href="#builder" class="btn btn-primary">Build my plan online, free <span class="arr">↓</span></a>', 1)
     d = d.replace('<a href="tel:0272277373" class="btn btn-ghost">Call (02) 7227 7373</a>',
-                  '<a href="/book-a-consultation/" class="btn btn-ghost">Book a free consultation</a>', 1)
+                  '<a href="#download" class="btn btn-ghost">Get the blank PDF or Word template</a>', 1)
     d = tool_page_layout(d, "hero-parenting-plan-mediation.jpg", "builder", [
-        ("Print a blank template", "Fill it in by hand or type into the Word version. No sign-up.",
-         '<a class="btn btn-primary" href="/downloads/parenting-plan-template.pdf">PDF (5 pages)</a>'
-         '<a class="btn btn-ghost" href="/downloads/parenting-plan-template.docx">Word</a>'),
-        ("Build it online", "Answer guided questions and download a ready-to-sign PDF. Nothing is stored on our servers.",
-         '<a class="btn btn-primary" href="#builder">Start the builder ↓</a>'),
+        ("Build it online", "Answer guided questions and download a finished plan as a PDF. Free, and nothing is stored on our servers.",
+         '<a class="btn btn-primary" href="#builder">Start my free plan ↓</a>'),
+        ("Use a blank copy", "Prefer paper or Word? Get the blank template and fill it in yourself. No sign-up.",
+         '<a class="btn btn-ghost" href="#download">PDF or Word template ↓</a>'),
         ("Read the guide first", "What to cover section by section, with examples and common mistakes.",
          '<a class="btn btn-ghost" href="#guide">Read the guide ↓</a>')],
         'A parenting plan is a discussion document, not a court order. '
         'Disagreeing on the details? <a href="/parenting-plan-mediation/">Parenting mediation</a> can help.')
+    d = d.replace("@@PLAN_CHECK_PRICE@@", PLAN_CHECK_PRICE)
+    d = d.replace("</body>", """<style>.ppt-dl{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.ppt-dl a.btn{text-decoration:none!important}.ppt-dl a.btn-ghost{color:var(--sage-deep)!important}#download,#builder{scroll-margin-top:96px}</style>
+<script>(function(){var after=document.getElementById('pptAfter');function t(n,p){try{if(typeof gtag!=='undefined')gtag('event',n,p);}catch(e){}}
+document.querySelectorAll('[data-template]').forEach(function(a){a.addEventListener('click',function(){after.hidden=false;t('template_download',{format:a.getAttribute('data-template')});});});
+after.addEventListener('click',function(e){if(e.target.closest('[data-offer]'))t('plan_offer_click',{offer:'plan_check_after_template'});});})();</script>
+</body>""", 1)
     import re as _re
     d = _re.sub(r'"datePublished": "[^"]+"', '"datePublished": "2026-11-22"', d, count=1)  # keep the real publish date
     open(p, "w").write(d)
@@ -1165,7 +1161,7 @@ def build_plan_check_thanks():
 <article class="body"><div class="wrap-narrow">
 <h2>What to do next</h2>
 <ol>
-<li>Find your plan. It&rsquo;s a PDF called <strong>parenting-plan-agreement.pdf</strong>. If you haven&rsquo;t downloaded it yet, go back to the tab with your plan and tap Download.</li>
+<li>Find your completed plan. A PDF, a Word file, or a clear scan or photo of every page is fine. If you used our online builder and haven&rsquo;t downloaded your plan yet, go back to that tab and tap Download.</li>
 <li>Email it to <a href="mailto:contact@mediationsaustralia.com.au?subject=Parenting%20plan%20check">contact@mediationsaustralia.com.au</a> with the subject &ldquo;Parenting plan check&rdquo;.</li>
 <li>Use the same email address you paid with, so we can match your plan to your payment.</li>
 </ol>
@@ -1180,4 +1176,63 @@ def build_plan_check_thanks():
     open(os.path.join(p, "index.html"), "w").write(d)
 
 build_plan_check_thanks()
+
+def build_plan_check_page():
+    """Landing page for the paid plan check. The template PDF and Word files link here."""
+    import re as _re
+    slug = "parenting-plan-check"
+    title = "Parenting Plan Check | Fixed Fee Review Before You Sign"
+    desc = "Have an accredited family mediator check your parenting plan before you both sign. Written notes on gaps and unclear wording for a fixed $295 including GST."
+    css = "\n".join(l for l in PARENTING_BUILDER.splitlines() if _re.match(r"\.ppb-(check|pay|eg|nudge)", l) or l.startswith("@media(max-width:640px){.ppb-check"))
+    i = PARENTING_BUILDER.index('<div class="ppb-check" id="ppbCheck">')
+    j = PARENTING_BUILDER.index('<h4 class="ppb-yourplan"', i)
+    panel = _re.sub(r'\s*<p class="ppb-skip">.*?</p>', "", PARENTING_BUILDER[i:j], flags=_re.S)
+    panel = panel.replace("<h4>", "<h2>").replace("</h4>", "</h2>").replace("Your plan stays open here, so you can download it afterwards and email it to us.", "Then we&rsquo;ll show you how to send us your plan.")
+    assert "ppb-skip" not in panel and "stays open here" not in panel
+    css = css.replace(".ppb-check h4", ".ppb-check h2")
+    qa = [("Do both parents need to agree to the check?", "No. Either parent can ask for one. The notes don&rsquo;t take sides, so you can share them with the other parent."),
+          ("Can you check a plan that wasn&rsquo;t made with your template?".replace("&rsquo;", "'"), "Yes, as long as it is a written parenting plan. Send a PDF, a Word file, or a clear scan or photo of every page."),
+          ("Does a plan check make my parenting plan legally binding?", 'No. A parenting plan can&rsquo;t be enforced like a court order. If you want that, ask about <a href="/consent-orders/">consent orders</a>.'),
+          ("Is this legal advice?", "No. It is a practical check by a mediator. For advice about your legal rights, speak to a family lawyer, Legal Aid or a community legal centre."),
+          ("What if we disagree about part of the plan?", 'The notes can help you talk it through. If you are still stuck, <a href="/parenting-plan-mediation/">parenting mediation</a> can help you settle it together.')]
+    d = head(title, desc, slug, extra_schema=[org_schema(), breadcrumb_schema([("Home",""),("Parenting plan template","parenting-plan-template"),("Parenting plan check",slug)]), faq_schema(qa)])
+    d += nav() + f"""<main id="main">
+{crumb_html([("Home",""),("Parenting plan template","parenting-plan-template"),("Parenting plan check",None)])}
+<style>{css}
+.ppb-check{{margin:0}}</style>
+<section class="phero"><div class="phero-blob"></div><div class="wrap">
+<h1>Parenting plan check <em>before you sign</em></h1>
+<p class="lede">You&rsquo;ve done the hard part and written it down. Have an accredited family mediator read it before you both sign.</p>
+</div></section>
+<div class="wrap-narrow" style="padding-top:clamp(28px,4vw,48px)">
+{panel}
+</div>
+<article class="body"><div class="wrap-narrow">
+<h2>How it works</h2>
+<ol>
+<li><strong>Pay the fixed fee.</strong> Payment is by card, through Stripe.</li>
+<li><strong>Email us your plan.</strong> A PDF, a Word file, or a clear scan or photo of every page is fine.</li>
+<li><strong>Get your written notes.</strong> Read them, share them with the other parent if you choose, and update the wording before you sign.</li>
+</ol>
+<h2>What we look at</h2>
+<ul>
+<li><strong>Time and changeovers:</strong> are the days, times and places clear?</li>
+<li><strong>Holidays and special days:</strong> is it clear who has which part, and when you swap?</li>
+<li><strong>Decisions:</strong> does the plan say how you&rsquo;ll decide about school and health?</li>
+<li><strong>Money:</strong> does it say who pays for what, and when?</li>
+<li><strong>Changes and disagreements:</strong> does it say what happens when life changes?</li>
+</ul>
+<p>A parenting plan needs to be in writing, dated and signed by both parents. See <a href="https://www.familyrelationships.gov.au/separation/family-mediation-dispute-res" target="_blank" rel="noopener">Family Relationships Online</a> and the <a href="https://www.ag.gov.au/families-and-marriage/families/children-and-family-law" target="_blank" rel="noopener">Attorney-General&rsquo;s Department</a> for more about parenting arrangements.</p>
+<h2>Haven&rsquo;t written your plan yet?</h2>
+<p><a href="/parenting-plan-template/#builder">Build one online for free</a>, or use the blank PDF or Word template on the same page.</p>
+</div></article>
+{faq_html(qa, heading="Parenting plan check: common questions")}
+</main>""" + page_end()
+    d = d.replace("</body>", """<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-offer]');if(a){try{gtag('event','plan_offer_click',{offer:a.getAttribute('data-offer'),location:'plan_check_page'});}catch(x){}}});</script>
+</body>""", 1)
+    p = os.path.join(OUT, slug); os.makedirs(p, exist_ok=True)
+    open(os.path.join(p, "index.html"), "w").write(d)
+    assert len(title) <= 60 and len(desc) <= 160, (len(title), len(desc))
+
+build_plan_check_page()
 print("Resource pages built.")
