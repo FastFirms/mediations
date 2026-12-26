@@ -221,7 +221,7 @@ def guided_form_html():
     <div style="font-size:2.5rem;margin-bottom:12px">&#10003;</div>
     <h2 id="enq-success-h" tabindex="-1" style="font-size:1.3rem;margin-bottom:8px;outline:none">Enquiry received</h2>
     <p id="enq-success-ref" style="font-size:.85rem;color:var(--ink-soft);margin-bottom:14px"></p>
-    <p style="font-size:.95rem;margin-bottom:20px">We&rsquo;ll be in touch to arrange your free 15-minute call with a mediator, using only the contact methods you ticked as safe.</p>
+    <p style="font-size:.95rem;margin-bottom:20px">We&rsquo;ll be in touch to arrange your free 15-minute call with a mediator.</p>
     <a href="/" class="btn btn-primary" style="justify-content:center">Return home</a>
   </div>
 </div>
@@ -311,13 +311,10 @@ var STEPS = [
     }
   },
   {
-    id:'contact', title:'How can we reach you safely?',
+    id:'contact', title:'Your details',
     render: function() {
       var a = _state.answers;
       return _input('enq-name','Your name','text','name',a.name)
-           + '<fieldset class="eg"><legend class="ef">Which of these are safe for us to use? <span class="eh">Tick all that apply</span></legend><div class="er">'
-           + _check('enq-ok-phone','Phone call',a.safe_phone) + _check('enq-ok-vm','Voicemail',a.safe_voicemail) + _check('enq-ok-email','Email',a.safe_email)
-           + '</div></fieldset>'
            + _input('enq-phone','Phone','tel','tel',a.phone)
            + _input('enq-email','Email','email','email',a.email)
            + _select('enq-state','Your state or territory',AU,a.state)
@@ -325,7 +322,10 @@ var STEPS = [
            + _radio('enq-safety','no','No',a.safety_flag) + _radio('enq-safety','yes','Yes',a.safety_flag)
            + '</div></fieldset>'
            + '<div id="enq-safety-notice" role="status"' + (a.safety_flag==='yes'?'':' hidden') + ' style="background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:12px 14px;margin-top:12px;font-size:.9rem">'
-           + '<strong>If you are in immediate danger in Australia, call <a href="tel:000">000</a>.</strong><br>For family violence support, call <strong>1800RESPECT on <a href="tel:1800737732">1800 737 732</a></strong>.<br>You don’t need to give details here. We will contact you carefully and in confidence.</div>';
+           + '<strong>If you are in immediate danger in Australia, call <a href="tel:000">000</a>.</strong><br>For family violence support, call <strong>1800RESPECT on <a href="tel:1800737732">1800 737 732</a></strong>.<br>You don’t need to give details here. We will contact you carefully and in confidence.'
+           + '<fieldset class="eg" style="margin:14px 0 0"><legend class="ef">How should we contact you? <span class="eh">Tick all that are safe</span></legend><div class="er">'
+           + _check('enq-ok-phone','Phone call',a.safe_phone) + _check('enq-ok-vm','Voicemail',a.safe_voicemail) + _check('enq-ok-email','Email',a.safe_email)
+           + '</div></fieldset></div>';
     },
     bind: function() {
       document.querySelectorAll('input[name="enq-safety"]').forEach(function(x) {
@@ -336,19 +336,24 @@ var STEPS = [
       var a = _state.answers, sf = document.querySelector('input[name="enq-safety"]:checked');
       a.name = _val('enq-name') || null; a.phone = _val('enq-phone') || null; a.email = _val('enq-email') || null;
       a.state = _val('enq-state') || null;
-      a.safe_phone = _on('enq-ok-phone'); a.safe_voicemail = _on('enq-ok-vm'); a.safe_email = _on('enq-ok-email');
       a.safety_flag = sf ? sf.value : null;
+      // Contact methods are only asked when someone answers Yes to the safety question
+      var ask = a.safety_flag === 'yes';
+      a.safe_phone = ask ? _on('enq-ok-phone') : null;
+      a.safe_voicemail = ask ? _on('enq-ok-vm') : null;
+      a.safe_email = ask ? _on('enq-ok-email') : null;
     },
     check: function() {
       var a = _state.answers;
       if (!a.name) return ['enq-name','Please enter your name.'];
-      if (!a.safe_phone && !a.safe_email) return ['enq-ok-phone','Please tick phone call or email, so we have a safe way to reach you. If neither is safe, call us on (02) 7227 7373 when you can.'];
-      if (a.safe_phone && !a.phone) return ['enq-phone','Please enter your phone number.'];
+      var ask = a.safety_flag === 'yes';
+      if (!a.phone && (!ask || a.safe_phone)) return ['enq-phone','Please enter your phone number.'];
       if (a.phone && a.phone.replace(/[^0-9]/g,'').length < 8) return ['enq-phone','That phone number looks too short. Please check it.'];
-      if (a.safe_email && !a.email) return ['enq-email','Please enter your email address.'];
+      if (!a.email && (!ask || a.safe_email)) return ['enq-email','Please enter your email address.'];
       if (a.email && !/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(a.email)) return ['enq-email','That email address doesn’t look right. Please check it.'];
       if (!a.state) return ['enq-state','Please choose your state or territory.'];
-      if (!a.safety_flag) return ['enq-safety-no','Please answer yes or no to the safety question.'];
+      if (!a.safety_flag) return ['enq-safety-no','Please answer yes or no to the last question.'];
+      if (ask && !a.safe_phone && !a.safe_email) return ['enq-ok-phone','Please tick phone call or email, so we have a safe way to reach you. If neither is safe, call us on (02) 7227 7373 when you can.'];
       return null;
     }
   },
@@ -463,9 +468,9 @@ function _submitGuided() {
     party_b_status:  a.party_b_status,
     state:           a.state,
     safety_flag:     a.safety_flag,
-    safe_email:      !!a.safe_email,
-    safe_phone:      !!a.safe_phone,
-    safe_voicemail:  !!a.safe_voicemail,
+    safe_email:      a.safety_flag === 'yes' ? !!a.safe_email : !!a.email,
+    safe_phone:      a.safety_flag === 'yes' ? !!a.safe_phone : !!a.phone,
+    safe_voicemail:  a.safety_flag === 'yes' ? !!a.safe_voicemail : null, // null = not asked
     preferred_contact_time: a.preferred_contact_time || null,
     name:            a.name,
     email:           a.email || null,
