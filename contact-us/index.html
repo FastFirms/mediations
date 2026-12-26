@@ -102,7 +102,7 @@
 <section class="phero"><div class="phero-blob"></div><div class="wrap">
 <span class="eyebrow"><span class="pulse"></span>Fixed-fee &middot; No obligation &middot; In person or online</span>
 <h1>Contact us &mdash; <em>we&rsquo;ll be in touch.</em></h1>
-<p class="lede">Tell us a little about your situation and we&rsquo;ll respond as soon as we can. There&rsquo;s no obligation &mdash; just an honest conversation about whether mediation can help.</p>
+<p class="lede">Tell us a little about your situation and we&rsquo;ll respond as soon as we can. There&rsquo;s no obligation &mdash; just a conversation about whether mediation can help.</p>
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:920px">
 <!-- ENQUIRY_FORM_V2=1 -->
@@ -536,7 +536,7 @@ document.getElementById('lf-submit').addEventListener('click', function() {
 // ── Success screen ────────────────────────────────────────────────────────────
 function _thanks(ref, kind) {
   // The thank-you page reads this once, then deletes it. No personal details are stored.
-  try { sessionStorage.setItem('ma_thanks', JSON.stringify({ref:ref, kind:kind, cat:kind==='booking' ? _state.answers.matter_category : null, care:kind==='booking' && _state.answers.safety_flag==='yes'})); } catch(e) {}
+  try { sessionStorage.setItem('ma_thanks', JSON.stringify({ref:ref, kind:kind, cat:kind==='booking' ? _state.answers.matter_category : null, other:kind==='booking' ? _state.answers.party_b_status : null, care:kind==='booking' && _state.answers.safety_flag==='yes'})); } catch(e) {}
   setTimeout(function() { window.location.href = '/thank-you/'; }, 400);
 }
 function _showSuccess(ref, queue) {

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a Free 15-Minute Mediator Call | Mediations Australia</title>
-<meta name="description" content="Tell us about your dispute and we&#x27;ll give you an honest view of whether mediation can help. No obligation. In person or online across Australia.">
+<meta name="description" content="Tell us about your dispute and we&#x27;ll talk you through whether mediation can help. No obligation. In person or online across Australia.">
 <link rel="canonical" href="https://www.mediationsaustralia.com.au/book-a-consultation/">
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/favicon.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Book a Free 15-Minute Mediator Call | Mediations Australia">
-<meta property="og:description" content="Tell us about your dispute and we&#x27;ll give you an honest view of whether mediation can help. No obligation. In person or online across Australia.">
+<meta property="og:description" content="Tell us about your dispute and we&#x27;ll talk you through whether mediation can help. No obligation. In person or online across Australia.">
 <meta property="og:url" content="https://www.mediationsaustralia.com.au/book-a-consultation/">
 <meta property="og:image" content="https://www.mediationsaustralia.com.au/assets/images/MA-social.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://www.mediationsaustralia.com.au/assets/images/MA-social.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Book a Free 15-Minute Mediator Call | Mediations Australia">
-<meta name="twitter:description" content="Tell us about your dispute and we&#x27;ll give you an honest view of whether mediation can help. No obligation. In person or online across Australia.">
+<meta name="twitter:description" content="Tell us about your dispute and we&#x27;ll talk you through whether mediation can help. No obligation. In person or online across Australia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -102,7 +102,7 @@
 <section class="phero"><div class="phero-blob"></div><div class="wrap">
 <span class="eyebrow"><span class="pulse"></span>Free 15-minute call &middot; No obligation</span>
 <h1>Book a free 15 min <em>with a mediator</em></h1>
-<p class="lede">Tell us about your dispute, then talk it through with a mediator for 15 minutes. You&rsquo;ll get an honest view of whether mediation can help, how it works and what it costs. The call is free and there&rsquo;s no obligation.</p>
+<p class="lede">Tell us about your dispute, then talk it through with a mediator for 15 minutes. You&rsquo;ll find out whether mediation can help, how it works and what it costs. The call is free and there&rsquo;s no obligation.</p>
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:920px">
 <!-- ENQUIRY_FORM_V2=1 -->
@@ -536,7 +536,7 @@ document.getElementById('lf-submit').addEventListener('click', function() {
 // ── Success screen ────────────────────────────────────────────────────────────
 function _thanks(ref, kind) {
   // The thank-you page reads this once, then deletes it. No personal details are stored.
-  try { sessionStorage.setItem('ma_thanks', JSON.stringify({ref:ref, kind:kind, cat:kind==='booking' ? _state.answers.matter_category : null, care:kind==='booking' && _state.answers.safety_flag==='yes'})); } catch(e) {}
+  try { sessionStorage.setItem('ma_thanks', JSON.stringify({ref:ref, kind:kind, cat:kind==='booking' ? _state.answers.matter_category : null, other:kind==='booking' ? _state.answers.party_b_status : null, care:kind==='booking' && _state.answers.safety_flag==='yes'})); } catch(e) {}
   setTimeout(function() { window.location.href = '/thank-you/'; }, 400);
 }
 function _showSuccess(ref, queue) {

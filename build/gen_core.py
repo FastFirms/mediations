@@ -360,7 +360,7 @@ TY_JS = r"""<script>
 (function(){
   var d = null;
   try { d = JSON.parse(sessionStorage.getItem('ma_thanks')); sessionStorage.removeItem('ma_thanks'); } catch(e) {}
-  if (!d || !d.kind) return;
+  d = d || {};
   function t(id, v) { document.getElementById(id).textContent = v; }
   if (d.ref) { t('ty-ref', 'Your reference: ' + d.ref); document.getElementById('ty-ref').hidden = false; }
   if (d.kind === 'referral') {
@@ -368,26 +368,47 @@ TY_JS = r"""<script>
     t('ty-p', 'We have your details and will be in touch about the matter.');
     t('ty-b1', 'We read the details you sent');
     t('ty-b2', 'We contact you to talk through the matter and next steps');
-    t('ty-b3', 'No obligation for you or your client');
     return;
   }
-  t('ty-h', 'Thanks. Your free call is requested.');
-  t('ty-p', d.care ? 'We will contact you carefully, using only the ways you told us are safe.' : 'We\u2019ll be in touch to arrange your free 15 minutes with a mediator.');
-  t('ty-b1', 'A mediator reads what you sent');
-  t('ty-b2', 'You talk for 15 minutes about whether mediation suits, how it works and what it costs');
-  t('ty-b3', 'You decide what to do next, with no obligation');
+  if (d.kind === 'booking') {
+    t('ty-h', 'Thanks. Your free call is requested.');
+    t('ty-p', d.care ? 'We will contact you carefully, using only the ways you told us are safe.' : 'We\u2019ll be in touch to arrange your free 15 minutes with a mediator.');
+    t('ty-b1', 'A mediator reads what you sent');
+    t('ty-b2', 'You talk for 15 minutes about your options and what they cost');
+  }
+  // Never sell to someone who has flagged a safety concern
   if (d.care) { document.getElementById('ty-care').hidden = false; return; }
-  var L = {
-    family_parenting: ['/parenting-plan-template/', 'Start a free parenting plan'],
-    family_combined: ['/parenting-plan-template/', 'Start a free parenting plan'],
-    family_property: ['/property-settlement-mediation/', 'How property mediation works'],
-    workplace_employment: ['/workplace-dispute-guide/', 'Read our workplace dispute guide'],
-    estate_inheritance: ['/estate-inheritance-dispute-mediation/', 'How estate mediation works']
-  }[d.cat];
-  var links = [['/how-mediation-works/', 'See how mediation works'], ['/our-fee-structure/', 'See what it costs']];
-  if (L) links.unshift(L);
-  var ul = document.getElementById('ty-links');
-  links.forEach(function(x) { var li = document.createElement('li'), a = document.createElement('a'); a.href = x[0]; a.textContent = x[1]; li.appendChild(a); ul.appendChild(li); });
+
+  var P = {
+    plan:   ['For separated parents', 'Parenting plan check', 'From $295', 'A mediator reviews your parenting plan and shows you what\u2019s missing or unclear before you both sign. We can also rewrite it, or meet with you both.', 'See plan options', '/parenting-plan-check/'],
+    invite: ['For separated couples', 'We\u2019ll invite your ex to mediation', '$440', 'You don\u2019t have to ask them yourself. We contact them, explain how it works and tell you their answer. We speak with you first.', 'See how it works', '/invitation-to-mediate/'],
+    draft:  ['Free tool', 'Start your parenting plan', 'Free', 'Answer some questions and build your plan online.', 'Start your plan', '/parenting-plan-template/'],
+    med:    ['For most disputes', 'Mediation with a fixed fee', '', 'You\u2019ll know the price before you commit. See what a session includes and what it costs.', 'See our fees', '/our-fee-structure/'],
+    work:   ['For employers and employees', 'Workplace mediation', '', 'Sort out a conflict at work privately, with a neutral mediator.', 'See workplace mediation', '/workplace-mediation/'],
+    estate: ['For families', 'Estate and inheritance mediation', '', 'Settle a dispute over a will or estate privately, without a court hearing.', 'See estate mediation', '/estate-inheritance-dispute-mediation/']
+  };
+  var c = d.cat, show;
+  var willing = d.other === 'agreed' || d.other === 'open_to_discussion' || d.other === 'not_applicable';
+  if (c === 'family_parenting' || c === 'family_combined') show = willing ? ['plan','med','draft'] : ['invite','plan','med'];
+  else if (c === 'family_property')      show = willing ? ['med'] : ['invite','med'];
+  else if (c === 'workplace_employment') show = ['work','med'];
+  else if (c === 'estate_inheritance')   show = ['estate','med'];
+  else if (c)                            show = ['med'];
+  else if (/workplace|belbin/.test(document.referrer)) show = ['work','med'];
+  else                                   show = ['invite','plan','med'];
+
+  var box = document.getElementById('ty-cards');
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = txt; return e; }
+  show.forEach(function(k, i) {
+    var x = P[k], card = el('div', 'ty-card', '');
+    card.appendChild(el('p', 'k', x[0]));
+    card.appendChild(el('h3', '', x[1]));
+    if (x[2]) card.appendChild(el('p', 'p', x[2] + (x[2] === 'Free' ? '' : ' including GST')));
+    card.appendChild(el('p', 'd', x[3]));
+    var a = el('a', 'btn ' + (i ? 'btn-ghost' : 'btn-primary'), x[4]); a.href = x[5];
+    a.addEventListener('click', function() { try { gtag('event', 'thank_you_offer_click', {offer:k}); } catch(e) {} });
+    card.appendChild(a); box.appendChild(card);
+  });
   document.getElementById('ty-more').hidden = false;
 })();
 </script>
@@ -402,7 +423,7 @@ doc += f"""<main id="main">
 {crumb_html([("Home",""),("Thank You",None)])}
 <section style="background:var(--sand);padding:80px 0 100px;min-height:60vh;display:flex;align-items:center">
   <div class="wrap">
-    <div class="ty-grid" style="display:grid;grid-template-columns:1fr 400px;gap:64px;align-items:center;max-width:960px;margin:0 auto">
+    <div class="ty-grid" style="display:grid;grid-template-columns:1fr 400px;gap:64px;align-items:start;max-width:960px;margin:0 auto">
 
       <div>
         <span style="display:inline-block;width:56px;height:56px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;margin-bottom:24px">
@@ -419,19 +440,16 @@ doc += f"""<main id="main">
           </div>
           <div style="display:flex;align-items:center;gap:12px;font-size:1rem">
             <span style="width:8px;height:8px;border-radius:50%;background:var(--sage-deep);flex-shrink:0"></span>
-            <span id="ty-b2">We'll give you an honest view of whether mediation can help</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;font-size:1rem">
-            <span style="width:8px;height:8px;border-radius:50%;background:var(--sage-deep);flex-shrink:0"></span>
-            <span id="ty-b3">No obligation — just a straightforward conversation</span>
+            <span id="ty-b2">We'll be in touch to talk through your options</span>
           </div>
         </div>
-        <div id="ty-more" hidden style="border-top:1px solid var(--line);padding-top:22px;margin-bottom:32px">
-          <h2 style="font-size:1.2rem;margin:0 0 10px">While you wait</h2>
-          <ul id="ty-links" style="margin:0;padding-left:20px;line-height:2"></ul>
+        <div id="ty-more" hidden style="margin-bottom:32px">
+          <h2 style="font-size:1.45rem;margin:0 0 6px">Ready to get started now?</h2>
+          <p style="font-size:1rem;color:var(--ink-soft);margin:0 0 16px">You don&rsquo;t have to wait for our call.</p>
+          <div id="ty-cards" style="display:grid;gap:14px"></div>
         </div>
         <div style="display:flex;gap:16px;flex-wrap:wrap">
-          <a href="/" class="btn btn-primary">Back to home <span class="arr">→</span></a>
+          <a href="/" class="btn btn-ghost">Back to home <span class="arr">→</span></a>
           <a href="{PHONE_HREF}" class="btn btn-ghost">{PHONE}</a>
         </div>
       </div>
@@ -451,6 +469,12 @@ doc += f"""<main id="main">
 </section>
 <style>
 #main [hidden]{{display:none!important}}
+.ty-card{{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}}
+.ty-card:first-child{{border:2px solid var(--sage-deep)}}
+.ty-card .k{{font-size:.85rem;font-weight:600;color:var(--sage-deep);margin:0 0 4px}}
+.ty-card h3{{font-size:1.15rem;line-height:1.3;margin:0 0 4px}}
+.ty-card .p{{font-weight:700;margin:0 0 6px;color:var(--ink)}}
+.ty-card .d{{font-size:.97rem;line-height:1.55;color:var(--ink-soft);margin:0 0 14px}}
 @media(max-width:700px){{
   .ty-grid{{grid-template-columns:1fr!important;gap:32px!important}}
   .ty-sidebar{{order:2}}

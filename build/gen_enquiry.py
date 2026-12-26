@@ -23,7 +23,7 @@ V2  = os.environ.get("ENQUIRY_FORM_V2", "0").strip() == "1"
 
 SLUG  = "book-a-consultation"
 TITLE = "Book a Free 15-Minute Mediator Call | Mediations Australia"
-DESC  = "Tell us about your dispute and we'll give you an honest view of whether mediation can help. No obligation. In person or online across Australia."
+DESC  = "Tell us about your dispute and we'll talk you through whether mediation can help. No obligation. In person or online across Australia."
 CANON = f"https://{DOMAIN}/book-a-consultation/"
 
 CONTACT_SLUG  = "contact-us"
@@ -582,7 +582,7 @@ document.getElementById('lf-submit').addEventListener('click', function() {
 // ── Success screen ────────────────────────────────────────────────────────────
 function _thanks(ref, kind) {
   // The thank-you page reads this once, then deletes it. No personal details are stored.
-  try { sessionStorage.setItem('ma_thanks', JSON.stringify({ref:ref, kind:kind, cat:kind==='booking' ? _state.answers.matter_category : null, care:kind==='booking' && _state.answers.safety_flag==='yes'})); } catch(e) {}
+  try { sessionStorage.setItem('ma_thanks', JSON.stringify({ref:ref, kind:kind, cat:kind==='booking' ? _state.answers.matter_category : null, other:kind==='booking' ? _state.answers.party_b_status : null, care:kind==='booking' && _state.answers.safety_flag==='yes'})); } catch(e) {}
   setTimeout(function() { window.location.href = '/thank-you/'; }, 400);
 }
 function _showSuccess(ref, queue) {
@@ -627,7 +627,7 @@ def build():
 <section class="phero"><div class="phero-blob"></div><div class="wrap">
 <span class="eyebrow"><span class="pulse"></span>Free 15-minute call &middot; No obligation</span>
 <h1>Book a free 15 min <em>with a mediator</em></h1>
-<p class="lede">Tell us about your dispute, then talk it through with a mediator for 15 minutes. You&rsquo;ll get an honest view of whether mediation can help, how it works and what it costs. The call is free and there&rsquo;s no obligation.</p>
+<p class="lede">Tell us about your dispute, then talk it through with a mediator for 15 minutes. You&rsquo;ll find out whether mediation can help, how it works and what it costs. The call is free and there&rsquo;s no obligation.</p>
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:920px">
 {mode_note}
@@ -654,7 +654,7 @@ def build_contact():
 <section class="phero"><div class="phero-blob"></div><div class="wrap">
 <span class="eyebrow"><span class="pulse"></span>Fixed-fee &middot; No obligation &middot; In person or online</span>
 <h1>Contact us &mdash; <em>we&rsquo;ll be in touch.</em></h1>
-<p class="lede">Tell us a little about your situation and we&rsquo;ll respond as soon as we can. There&rsquo;s no obligation &mdash; just an honest conversation about whether mediation can help.</p>
+<p class="lede">Tell us a little about your situation and we&rsquo;ll respond as soon as we can. There&rsquo;s no obligation &mdash; just a conversation about whether mediation can help.</p>
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:920px">
 <!-- ENQUIRY_FORM_V2=1 -->
