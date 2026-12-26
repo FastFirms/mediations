@@ -37,7 +37,7 @@ def build(slug,title,desc,eyebrow,h1,lede,ans,blocks,qa,crumb,cta_h,cta_p,is_art
 # While it is empty the button asks people to request a check instead, so nothing is broken.
 # In Stripe, set "After the payment" to redirect to
 # https://www.mediationsaustralia.com.au/parenting-plan-check/thank-you/
-PLAN_CHECK_LINK = ""
+PLAN_CHECK_LINK = "https://buy.stripe.com/test_fZudR950x3tx8q04lffIs00"  # TEST ONLY: do not merge this branch
 PLAN_CHECK_PRICE = "$295 including GST"   # must match the price on the Stripe link
 
 def plan_check_html(html):
