@@ -29,7 +29,6 @@ PAGES = {
  "travelling-overseas-with-children-after-separation": ("Agree on travel before anyone books", "Notice, passports, consent and contact while away all belong in your parenting plan. A mediator can check that yours covers them."),
  "relocation-with-children-after-separation": ("Both agree to the move? Update your plan first", "A move changes travel, school holidays and who pays for flights. A mediator can check that your new plan covers it all."),
  "long-distance-parenting-plan-australia": ("Long-distance plans need more detail", "Flights, handovers, video calls and holiday blocks leave more room for confusion. A mediator can check yours before you both sign."),
- "section-60i-certificate-guide": ("Both willing to agree? You may only need a plan", "If you can reach agreement, a clear parenting plan could save you from going further. A mediator can check it, or help you finish it."),
  "parenting-plans-guide": ("Written your plan? Get it checked before you sign", "An accredited family mediator will tell you what&rsquo;s missing, what&rsquo;s unclear and what often causes arguments. Or we&rsquo;ll rewrite it for you."),
  "parenting-plan-mediation": ("Mostly agreed? You may not need full mediation", "If you&rsquo;ve sorted out most of it, a mediator can check your plan, rewrite it, or help you settle the last few points in one hour."),
  "co-parenting-mediation": ("Already agree on most things?", "You may not need full mediation. A mediator can check your parenting plan, rewrite it, or help you settle the last few points."),
@@ -107,7 +106,7 @@ def apply():
             for m in re.finditer(r"<h2[^>]*>(.*?)</h2>", d[lo:hi], re.S):
                 i = lo + m.start(); before = d[max(lo, i - 700):i]
                 if re.search(r"<(nav|div|aside|section|article|header|figure|details)[^>]*>\s*$", before): continue
-                if "post-cta" in before: continue
+                if re.search(r"post-cta|btn btn-primary", before): continue
                 spots.append(i)
             if len(spots) < 3: problems.append(f"{slug}: only {len(spots)} places"); continue
             first, last = spots[1], spots[-1]

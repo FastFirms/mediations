@@ -4,7 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from templates import DOMAIN, SERVICES
 from location_data import LOCATION_DATA
-import plan_cta; plan_cta.apply()   # keep parenting plan panels in place after any rebuild
+import plan_cta, invite_cta; plan_cta.apply(); invite_cta.apply()   # keep parenting plan panels in place after any rebuild
 
 OUT = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

@@ -1650,7 +1650,7 @@ EXPANDED = {
 </ul>
 <p>There is no legal mechanism to compel a person to physically attend FDR. But the consequences of refusal — a certificate issued against you, costs exposure, and reputational damage to your case — are significant incentives to engage.</p>
 
-<div class="post-cta reveal"><div class="post-cta-inner"><p>Has the other person said no, or not replied? We can invite them for you and give you a written record of the outcome. $440 including GST.</p><a href="/invitation-to-mediate/" class="btn btn-primary">See how invitations work <span class="arr">→</span></a></div></div>
+<div class="post-cta reveal"><div class="post-cta-inner"><p>Engaging genuinely with FDR protects your legal position and often resolves the dispute entirely. Talk to us about how the process works.</p><a href="/book-a-consultation/" class="btn btn-primary">Get started — free consultation <span class="arr">→</span></a></div></div>
 
 <h2 id="not-genuine">What counts as a genuine effort at FDR?</h2>
 <p>Simply attending the FDR session is not enough. You must make a genuine effort to resolve the dispute — which means actively engaging in the process, listening to the other party's perspective, and genuinely considering options for resolution. Attending and then refusing to discuss anything, or attending solely to obtain a certificate quickly, does not constitute a genuine effort and will result in a Type 4 certificate.</p>
