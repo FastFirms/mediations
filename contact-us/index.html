@@ -450,6 +450,7 @@ function _submitGuided() {
   .then(function(d) {
     if (d.ok) {
       _showSuccess(d.reference, d.operational_queue);
+      _thanks(d.reference, 'booking');
       if (!d.duplicate && !_state.lead_sent) { _state.lead_sent = true; try { if(typeof gtag!=='undefined') { gtag('event','enquiry_submitted',{form_variant:'guided',form_version:'three_step',operational_queue:d.operational_queue}); gtag('event','generate_lead',{service_category:a.matter_category,form_id:'enquiry_guided',page_path:location.pathname}); } } catch(e){} }
     } else {
       btn.disabled = false; btn.textContent = 'Request my free call';
@@ -519,6 +520,7 @@ document.getElementById('lf-submit').addEventListener('click', function() {
       document.getElementById('lf-confirm').style.display='block';
       document.getElementById('lf-ref').textContent='Reference: '+d.reference;
       document.getElementById('enq-lf-form').style.display='none';
+      _thanks(d.reference, 'referral');
       if (!d.duplicate) { try { if(typeof gtag!=='undefined') { gtag('event','law_firm_referral_submitted'); gtag('event','generate_lead',{service_category:'law_firm_referral',form_id:'enquiry_law_firm',page_path:location.pathname}); } } catch(e){} }
     } else {
       btn.disabled = false; btn.textContent = 'Submit referral →';
@@ -532,6 +534,11 @@ document.getElementById('lf-submit').addEventListener('click', function() {
 });
 
 // ── Success screen ────────────────────────────────────────────────────────────
+function _thanks(ref, kind) {
+  // The thank-you page reads this once, then deletes it. No personal details are stored.
+  try { sessionStorage.setItem('ma_thanks', JSON.stringify({ref:ref, kind:kind, cat:kind==='booking' ? _state.answers.matter_category : null, care:kind==='booking' && _state.answers.safety_flag==='yes'})); } catch(e) {}
+  setTimeout(function() { window.location.href = '/thank-you/'; }, 400);
+}
 function _showSuccess(ref, queue) {
   document.getElementById('enq-app').querySelectorAll('#enq-lawfirm,#enq-guided').forEach(function(el){el.style.display='none';});
   var s = document.getElementById('enq-success');
