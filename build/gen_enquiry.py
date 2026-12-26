@@ -152,7 +152,7 @@ if(f){{f.addEventListener('submit',async function(e){{
 
 def guided_form_html():
     """Guided multi-step enquiry form (ENQUIRY_FORM_V2=1)."""
-    return """<style>[hidden]{display:none!important}</style>
+    return """<style>[hidden]{display:none!important}#enq-nav .btn{width:auto!important;min-width:0}#enq-nav #enq-back{white-space:nowrap}</style>
 <div id="enq-app" style="background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,36px)">
 
   <!-- Gateway: Are you a law firm? -->
