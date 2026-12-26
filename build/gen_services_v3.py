@@ -15,6 +15,7 @@ from authority_sources import cite
 from workplace_pricing import price_block as _wp_block, offers_schema, faq_answers
 WP_PRICE_BLOCK = _wp_block()
 WP_FAQ = faq_answers()
+OUT = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from gen_services_v2 import inline_cta, key_takeaway, callout, toc, related_grid, service_page
 
 # ====================================================================
@@ -157,12 +158,12 @@ service_page(
 # ====================================================================
 service_page(
     slug="consent-orders",
-    title="Consent Orders Service: Mediation and Drafting Help",
-    desc="Make your mediated agreement legally binding through consent orders. How they work, what they cost and how long they take.",
+    title="Consent Orders: Lawyer-Prepared From $2,750 Fixed Price",
+    desc="Already agreed? A family lawyer prepares and files your consent orders for a fixed price. Property or parenting $2,750, both $3,950, including GST.",
     breadcrumb_label="Consent Orders",
     eyebrow="Make your agreement stick \u2014 legally and permanently",
     h1_html='Consent Orders \u2014 <em>your agreement, with the force of law</em>.',
-    lede="Consent orders turn your mediated agreement into a binding court order \u2014 same effect as if a judge had ordered it, but without ever needing to fight one out in court. It's the standard, sensible final step for most separating couples who've reached agreement and want it to stick.",
+    lede="Consent orders turn your agreement into a binding court order, usually without anyone going to court. A family lawyer prepares and files yours for one fixed price: $2,750 for property or parenting, or $3,950 for both, including GST.",
     toc_items=[
         ("what-are","What are consent orders?"),
         ("when-needed","When you need them"),
@@ -178,7 +179,7 @@ service_page(
     ),
     body_html=f"""
 <h2 id="what-are">What are consent orders?</h2>
-<p>Consent orders are orders the {cite("fcfcoa")} makes based on an agreement the parties have already reached. You and your former partner agree the terms (typically through <a href=\"/family-law-mediation/\">mediation</a>), file the application with the court, and a registrar reviews and approves the orders. From that point on, the orders are legally binding \u2014 enforceable in exactly the same way as orders made after a contested hearing.</p>
+<p>Consent orders are orders the {cite("fcfcoa")} makes based on an agreement the parties have already reached. You and your former partner agree the terms (typically through <a href=\"/family-law-mediation/\">mediation</a>), file the application with the court, and a registrar reviews and approves the orders. From that point on, the orders are legally binding \u2014 enforceable in exactly the same way as orders made after a contested hearing. Reaching agreement first is quicker and cheaper; many couples <a href=\"/sydney-mediation/\">mediate in Sydney</a> before filing.</p>
 
 <p>The key distinction: there's no contest. You're not asking the court to decide between competing positions \u2014 you're asking it to formalise a position you've already agreed. The court's job is to make sure the orders are just and equitable (for property) or in the best interests of the children (for parenting), then sign them off.</p>
 """ + inline_cta("Reached agreement and want it locked in legally? Consent orders are the standard next step \u2014 talk to us.") + """
@@ -204,25 +205,26 @@ service_page(
 <ol>
   <li><strong>Reach agreement</strong> \u2014 through mediation, direct negotiation, or with lawyers.</li>
   <li><strong>Draft the orders</strong> \u2014 the agreement is translated into the precise legal language the court needs. This matters: vague orders cause problems later.</li>
-  <li><strong>Prepare the Application for Consent Orders (Form 11)</strong> \u2014 the supporting document covering financial disclosure, the asset pool, contributions, future needs.</li>
+  <li><strong>Prepare the Application for Consent Orders</strong> \u2014 the supporting document covering financial disclosure, the asset pool, contributions, future needs.</li>
   <li><strong>Both parties sign</strong> the application and the proposed orders.</li>
   <li><strong>File with the court</strong> \u2014 electronically through the Commonwealth Courts Portal.</li>
   <li><strong>The court reviews</strong> \u2014 a registrar checks the application against the legal tests. They may ask for clarification or amendments.</li>
-  <li><strong>Orders made</strong> \u2014 typically within four to eight weeks, depending on workload. You receive sealed orders.</li>
+  <li><strong>Orders made</strong> \u2014 often about 6\u20138 weeks after filing, though a complex application can take around 12. You receive sealed orders.</li>
 </ol>
 
 <p>You generally do not need to attend court. The process is paper-based (or, more accurately, screen-based). <a href=\"/consent-orders-explained/\">See the consent orders explainer \u2192</a></p>
-""" + inline_cta("The drafting is where consent orders go right or wrong. Get it done by people who do it weekly. Book a consultation.") + """
+""" + inline_cta("Already agreed on everything? <a href=\"#prices\">See the fixed prices</a>. Still working it out? Book a free call.") + """
 
 <h2 id="costs">Costs and timeframes</h2>
 <p>Consent orders are dramatically cheaper than a contested matter, and reasonably predictable in cost:</p>
 <ul>
-  <li><strong>Court filing fee</strong>: a few hundred dollars, payable when the application is lodged. Fee reductions may apply for eligible applicants.</li>
-  <li><strong>Drafting and supporting documents</strong>: typically $1,500\u2013$3,500 depending on complexity. Property matters with businesses or trusts are at the higher end.</li>
-  <li><strong>Time to orders being made</strong>: typically 4\u20138 weeks from filing.</li>
+  <li><strong>Lawyer-prepared documents</strong>: $2,750 for property or parenting, or $3,950 for both. These prices are for the couple and include GST. Splitting super is $495 for each fund. <a href=\"#prices\">See what\u2019s included</a>.</li>
+  <li><strong>Court filing fee</strong>: $215, paid when the application is lodged.</li>
+  <li><strong>Businesses, trusts and overseas property</strong>: these take more work, so we give you a fixed quote first.</li>
+  <li><strong>Time to orders being made</strong>: often about 6\u20138 weeks from filing, and around 12 for complex applications.</li>
 </ul>
 
-<p>That's the whole picture \u2014 no hourly billing, no surprises. Compare it to the $50,000\u2013$200,000+ per side that contested litigation can run.</p>
+<p>There\u2019s no hourly billing. If your matter doesn\u2019t suit the fixed price, we tell you before any work starts.</p>
 
 <h2 id="approved">How the court reviews them</h2>
 <p>The registrar isn't rubber-stamping. They look for specific things:</p>
@@ -244,7 +246,7 @@ service_page(
 <tr><td>Legal certainty</td><td>Very high</td><td>High, with caveats</td></tr>
 <tr><td>Independent legal advice required?</td><td>Recommended, not required</td><td>Required for both parties</td></tr>
 <tr><td>Court fee</td><td>Yes</td><td>No</td></tr>
-<tr><td>Time to finalise</td><td>4\u20138 weeks</td><td>Days, once advice is done</td></tr>
+<tr><td>Time to finalise</td><td>Often 6\u20138 weeks from filing</td><td>Days, once advice is done</td></tr>
 <tr><td>Can cover parenting?</td><td>Yes</td><td>No \u2014 financial only</td></tr>
 <tr><td>Risk of being set aside</td><td>Very low</td><td>Slightly higher</td></tr>
 </tbody></table></figure>
@@ -264,11 +266,13 @@ service_page(
         ("Do I have to go to court for consent orders?",
          "No. The process is paper-based (filed electronically through the Commonwealth Courts Portal). You generally don't need to attend court \u2014 the registrar reviews the application and either approves it or asks for clarification."),
         ("How long do consent orders take?",
-         "Typically 4\u20138 weeks from filing to orders being made, depending on the court's workload. The mediation step before that is usually a few weeks. So the full path from starting to mediate to having sealed orders is often 6\u201310 weeks."),
+         "Often about 6\u20138 weeks from filing to orders being made, though a complex application can take around 12. Allow extra time before that to gather your information and prepare the documents."),
         ("How much do consent orders cost?",
-         "A court filing fee (a few hundred dollars) plus drafting fees (typically $1,500\u2013$3,500 depending on complexity). That's the whole picture \u2014 dramatically cheaper than contested litigation."),
+         "With us, $2,750 for property or parenting orders, or $3,950 for both, including GST. That is one price for the couple. Splitting super is $495 for each fund, and the court filing fee is $215."),
+        ("What if the court asks questions about our application?",
+         "Our lawyer answers questions about the drafting as part of the fixed price. If the court has a concern about what you\u2019ve agreed, such as whether it is fair, we\u2019ll explain your options and any extra cost first."),
         ("Do we both need lawyers?",
-         "It's recommended but not legally required for consent orders (unlike BFAs, which do require independent legal advice for each party). For complex matters, getting advice protects both parties."),
+         "It isn't legally required, but we recommend you each get your own advice before you sign. Our price covers a lawyer preparing the documents. It doesn't include separate advice for each of you, because one lawyer can't advise you both."),
         ("Can consent orders cover both parenting and property?",
          "Yes \u2014 the same application can cover both, in one filing. Many separating couples do them together."),
         ("Can consent orders be changed later?",
@@ -289,6 +293,21 @@ service_page(
     bg_image="/assets/images/hero-consent-orders-mediation.jpg",
     bg_pos="center 50%",
 )
+
+def _consent_orders_prices():
+    """Put the fixed-price panel straight under the hero, and point the hero at it."""
+    import consent_orders_pricing as co
+    p = os.path.join(OUT, "consent-orders", "index.html")
+    d = open(p).read()
+    k = d.index("</section>", d.index('class="phero"')) + len("</section>")
+    d = d[:k] + co.panel(BOOK_URL) + d[k:]
+    m = d.index('class="phero-cta"'); e = d.index("</div>", m)
+    d = d[:m] + f'class="phero-cta"><a href="#prices" class="btn btn-primary">See fixed prices <span class="arr">\u2193</span></a> <a href="{BOOK_URL}" class="btn btn-ghost">Book a free call</a>' + d[e:]
+    d = d.replace("</body>", co.TRACK + "\n</body>", 1)
+    open(p, "w").write(d)
+    co.thank_you(OUT)
+
+_consent_orders_prices()
 
 
 # ====================================================================

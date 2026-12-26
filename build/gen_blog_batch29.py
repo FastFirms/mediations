@@ -179,7 +179,7 @@ post(
 <li>missing documents, such as the unsigned Word version of the orders.</li>
 </ul>
 """
-    + cta("Want to reach agreement first, then formalise it with your lawyers? Ask whether mediation is suitable for your situation.")
+    + cta("Already agreed? A family lawyer can turn your agreement into consent orders for a fixed price, from $2,750 including GST.", "See fixed prices").replace("/contact-us/", "/consent-orders/#prices")
     + f"""
 <h2 id="cannot-cover">What consent orders cannot do</h2>
 <p>Consent orders are not a catch-all. Child support for children covered by the Child Support (Assessment) Act is generally dealt with through the child support system rather than parenting orders, and orders cannot bind people who are not parties. Agreement also does not override the Court's legal tests. If something you want is unusual, ask a lawyer whether orders can achieve it.</p>

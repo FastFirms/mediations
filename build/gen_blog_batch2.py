@@ -143,14 +143,14 @@ post("consent-orders-explained",
 <thead><tr><th>Item</th><th>Cost</th></tr></thead>
 <tbody>
 <tr><td>Court filing fee</td><td>$215, for parenting, property or both</td></tr>
-<tr><td>Professional drafting</td><td>Often $1,500 to $3,500, depending on complexity</td></tr>
+<tr><td>Lawyer-prepared documents</td><td><a href="/consent-orders/#prices">$2,750 with us</a> for property or parenting, or $3,950 for both. Prices are for the couple and include GST</td></tr>
 <tr><td>Extra costs in some matters</td><td>Valuations, super information, conveyancing and lender fees</td></tr>
 </tbody></table></figure>
 <p>The filing fee is set by the {cite("fcfcoa_fees")} and usually rises each July. You may be able to get an exemption if you hold an eligible government concession card or can show financial hardship.</p>
 <p><strong>Do you need a lawyer?</strong> No. The court publishes a free do-it-yourself kit. It strongly recommends legal advice, though, and so do we. Property orders are very hard to undo, so a short review by a lawyer before you sign is money well spent.</p>
 <p>Property transfers made under court orders may also qualify for stamp duty and capital gains tax relief. The rules depend on your state and circumstances, so check with a lawyer or accountant first.</p>
 """
- + inline_cta("Agreement first, paperwork second. See what it could cost to resolve your matter with Mediations Australia.", "Ask about pricing")
+ + inline_cta("Already agreed? A family lawyer can prepare and file your consent orders for a fixed price.", "See fixed prices").replace("/book-a-consultation/", "/consent-orders/#prices")
  + f"""
 <h2 id="just-equitable">Can the court refuse consent orders?</h2>
 <p>Yes. The registrar is not a rubber stamp, even when you both agree. There are three possible results: the orders are made, the court emails you for more information or corrected documents, or the application is dismissed.</p>
