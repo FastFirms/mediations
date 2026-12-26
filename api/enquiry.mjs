@@ -85,13 +85,15 @@ function validateGuidedPayload(b) {
   if (!VALID_CATEGORIES.has(b.matter_category))   errs.push('invalid matter_category');
   if (!VALID_STAGES.has(b.stage))                  errs.push('invalid stage');
   if (!VALID_PARTY_B.has(b.party_b_status))        errs.push('invalid party_b_status');
-  if (!VALID_DELIVERY.has(b.delivery_preference))  errs.push('invalid delivery_preference');
-  if (!VALID_TIMING.has(b.timing))                 errs.push('invalid timing');
-  if (!VALID_FEE_PREF.has(b.fee_preference))       errs.push('invalid fee_preference');
+  // The three-step form leaves these for the first call; validate only if sent.
+  if (b.delivery_preference != null && !VALID_DELIVERY.has(b.delivery_preference))  errs.push('invalid delivery_preference');
+  if (b.timing != null && !VALID_TIMING.has(b.timing))                 errs.push('invalid timing');
+  if (b.fee_preference != null && !VALID_FEE_PREF.has(b.fee_preference))       errs.push('invalid fee_preference');
   if (!VALID_SAFETY.has(b.safety_flag))            errs.push('invalid safety_flag');
   if (b.safe_email !== true && b.safe_phone !== true) errs.push('at_least_one_safe_contact required');
   if (!isNonEmpty(b.name))                         errs.push('name required');
   if (b.safe_email && !isNonEmpty(b.email))        errs.push('email required when safe_email');
+  if (b.safe_phone && !isNonEmpty(b.phone))        errs.push('phone required when safe_phone');
   if (!isBool(b.privacy_consent) || !b.privacy_consent) errs.push('privacy_consent required');
   if (!isBool(b.accuracy_declaration) || !b.accuracy_declaration) errs.push('accuracy_declaration required');
   return errs;
@@ -172,7 +174,8 @@ function determineRoute(b) {
   // Priority 5: PRIORITY_INTAKE — both parties willing + ready + standard pathway
   const partyWilling = b.party_b_status === 'agreed' || b.party_b_status === 'open_to_discussion' || b.party_b_status === 'not_applicable';
   const stageReady   = b.stage === 'ready_to_arrange' || b.stage === 'discussing';
-  const standardFee  = b.fee_preference === 'standard_private' || b.fee_preference === 'want_fee_information';
+  // Fee not asked (three-step form) does not hold an enquiry back from priority
+  const standardFee  = b.fee_preference == null || b.fee_preference === 'standard_private' || b.fee_preference === 'want_fee_information';
   if (partyWilling && stageReady && standardFee) {
     // not_applicable goes here too (no other party to engage)
     return { operational_queue: 'PRIORITY_INTAKE', professional_review_required: false, review_reasons: [], tags };
@@ -241,12 +244,13 @@ async function sendFormspreeNotification(submissionId, route, b) {
       timing:                      b.timing ?? null,
       state:                       b.state ?? null,
       suburb_or_postcode:          b.city ?? null,
+      safe_phone:                  b.safe_phone ?? null,
       safe_email:                  b.safe_email ?? null,
       safe_voicemail:              b.safe_voicemail ?? null,
       preferred_contact_time:      b.preferred_contact_time ?? null,
       name:                        b.name ?? null,
       _subject:                    `[${route.operational_queue}] New enquiry — Mediations Australia`,
-      _replyto:                    (!isSafetyFlagged && b.email) ? b.email : undefined,
+      _replyto:                    (!isSafetyFlagged && b.safe_email !== false && b.email) ? b.email : undefined,
     };
   }
 

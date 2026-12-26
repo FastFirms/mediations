@@ -107,19 +107,24 @@
 <section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:920px">
 <!-- ENQUIRY_FORM_V2=1 -->
 <div class="booking-grid" style="display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start">
-<style>[hidden]{display:none!important}#enq-nav .btn{width:auto!important;min-width:0}#enq-nav #enq-back{white-space:nowrap}</style>
+<style>[hidden]{display:none!important}#enq-nav .btn{width:auto!important;min-width:0}#enq-nav #enq-back{white-space:nowrap}
+#enq-app .ef{display:block;font-size:.95rem;font-weight:600;color:var(--ink);margin:0 0 6px}
+#enq-app .eh{font-weight:400;color:var(--ink-soft);font-size:.85rem}
+#enq-app .ei{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid var(--line);border-radius:9px;font-family:var(--sans);font-size:16px;line-height:1.35;background:#fff;color:var(--ink)}
+#enq-app .ei:focus-visible,#enq-app .ec:focus-within{outline:3px solid rgba(41,75,142,.35);outline-offset:1px}
+#enq-app .ei[aria-invalid=true]{border-color:var(--terra-deep)}
+#enq-app .eg{border:0;padding:0;margin:0 0 18px;min-width:0}
+#enq-app .eg legend{padding:0}
+#enq-app .er{display:flex;gap:8px;flex-wrap:wrap}
+#enq-app .ec{display:flex;align-items:center;gap:9px;min-height:44px;box-sizing:border-box;padding:9px 14px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:.95rem;cursor:pointer}
+#enq-app .ec:has(input:checked){border-color:var(--sage-deep);background:#f0f5ff}
+#enq-app .ec input,#enq-app .ek input{width:18px;height:18px;flex-shrink:0;margin:0}
+#enq-app .ek{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;cursor:pointer}
+#enq-app .el{background:none;border:0;padding:8px 0;font-family:var(--sans);font-size:.9rem;color:var(--sage-deep);text-decoration:underline;cursor:pointer}
+#enq-title{font-size:1.3rem;margin:0 0 16px;outline:none}</style>
 <div id="enq-app" style="background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,36px)">
 
-  <!-- Gateway: Are you a law firm? -->
-  <div id="enq-gateway" style="border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px;background:var(--sand)">
-    <p style="font-size:1rem;font-weight:700;color:var(--ink);margin:0 0 16px">Are you a law firm?</p>
-    <div style="display:flex;gap:12px">
-      <button id="enq-gw-no" class="btn" style="flex:1;justify-content:center;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:.95rem;padding:12px 16px">No</button>
-      <button id="enq-gw-yes" class="btn btn-primary" style="flex:1;justify-content:center;font-size:.95rem;padding:12px 16px">Yes</button>
-    </div>
-  </div>
-
-  <!-- Law firm referral form (Yes selected) -->
+  <!-- Law firm referral form (opened from the link on step 1) -->
   <div id="enq-lawfirm" style="display:none;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:20px;background:var(--sand)">
     <p style="font-size:.85rem;font-weight:600;color:var(--sage-deep);margin:0 0 12px;text-transform:uppercase;letter-spacing:.04em">Law firm referral</p>
     <div id="enq-lf-form" style="display:flex;flex-direction:column;gap:12px">
@@ -136,47 +141,41 @@
       <p id="lf-note" role="status" aria-live="polite" style="font-size:.82rem;color:var(--ink-soft);margin:0;display:none"></p>
       <button id="lf-submit" class="btn btn-primary" style="justify-content:center;font-size:.95rem">Submit referral <span class="arr">&rarr;</span></button>
     </div>
+    <button type="button" id="lf-back" class="el">&larr; I&rsquo;m not a law firm</button>
     <div id="lf-confirm" style="display:none;text-align:center;padding:12px 0">
       <p style="color:var(--sage-deep);font-weight:600;margin:0 0 4px">Referral received</p>
       <p id="lf-ref" style="font-size:.82rem;color:var(--ink-soft);margin:0"></p>
     </div>
   </div>
 
-  <!-- Guided multi-step form -->
-  <div id="enq-guided" style="display:none">
-    <div id="enq-prog-wrap" aria-hidden="true" style="margin-bottom:18px">
-      <div style="height:4px;background:var(--line);border-radius:2px">
-        <div id="enq-prog" style="height:100%;background:var(--sage);border-radius:2px;transition:width .3s ease;width:8%"></div>
+  <!-- Guided three-step form -->
+  <div id="enq-guided">
+    <div id="enq-prog-wrap" style="margin-bottom:18px">
+      <div aria-hidden="true" style="height:5px;background:var(--line);border-radius:3px">
+        <div id="enq-prog" style="height:100%;background:var(--sage);border-radius:3px;transition:width .3s ease;width:33%"></div>
       </div>
-      <p id="enq-step-label" style="font-size:.78rem;color:var(--ink-soft);margin:6px 0 0;text-align:right"></p>
+      <p id="enq-step-label" style="font-size:.85rem;color:var(--ink-soft);margin:8px 0 0"></p>
     </div>
-
-    <!-- Safety notice (always present but hidden, shown when safety step reached) -->
-    <div id="enq-safety-notice" style="display:none;background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.85rem">
-      <strong>If you are in immediate danger in Australia, call 000.</strong><br>
-      For family violence support: <strong>1800RESPECT — 1800 737 732</strong>
-    </div>
+    <h2 id="enq-title" tabindex="-1"></h2>
 
     <div id="enq-steps"></div>
 
     <div id="enq-nav" style="display:flex;gap:10px;margin-top:18px">
-      <button id="enq-back" class="btn" style="background:none;border:1px solid var(--line);color:var(--ink);flex:0 0 auto;padding:11px 18px" hidden>&larr; Back</button>
-      <button id="enq-next" class="btn btn-primary" style="flex:1;justify-content:center" hidden>Next &rarr;</button>
-      <button id="enq-submit" class="btn btn-primary" style="flex:1;justify-content:center" hidden>Submit enquiry &rarr;</button>
+      <button type="button" id="enq-back" class="btn" style="background:none;border:1px solid var(--line);color:var(--ink);flex:0 0 auto;padding:11px 18px" hidden>&larr; Back</button>
+      <button type="button" id="enq-next" class="btn btn-primary" style="flex:1;justify-content:center" hidden>Next &rarr;</button>
+      <button type="button" id="enq-submit" class="btn btn-primary" style="flex:1;justify-content:center" hidden>Request my free call</button>
     </div>
-    <div id="enq-error" role="alert" style="display:none;color:var(--terra-deep);font-size:.85rem;margin-top:8px"></div>
+    <div id="enq-error" role="alert" style="display:none;color:var(--terra-deep);font-size:.95rem;font-weight:600;margin-top:12px"></div>
 
-    <button id="enq-cancel" style="display:block;width:100%;background:none;border:none;color:var(--ink-soft);font-size:.8rem;margin-top:12px;cursor:pointer;padding:8px">
-      &larr; Change my answer
-    </button>
+    <button type="button" id="enq-lf-open" class="el" style="margin-top:12px">Law firm? Refer a client here</button>
   </div>
 
   <!-- Confirmation screen -->
   <div id="enq-success" style="display:none;text-align:center;padding:20px 10px">
     <div style="font-size:2.5rem;margin-bottom:12px">&#10003;</div>
-    <h2 style="font-size:1.3rem;margin-bottom:8px">Enquiry received</h2>
+    <h2 id="enq-success-h" tabindex="-1" style="font-size:1.3rem;margin-bottom:8px;outline:none">Enquiry received</h2>
     <p id="enq-success-ref" style="font-size:.85rem;color:var(--ink-soft);margin-bottom:14px"></p>
-    <p style="font-size:.95rem;margin-bottom:20px">A member of our team will review your enquiry and be in touch.</p>
+    <p style="font-size:.95rem;margin-bottom:20px">We&rsquo;ll be in touch to arrange your free 15-minute call with a mediator, using only the contact methods you ticked as safe.</p>
     <a href="/" class="btn btn-primary" style="justify-content:center">Return home</a>
   </div>
 </div>
@@ -207,332 +206,201 @@ var CAT_MAP = {
   estate:'estate_inheritance', other:'other_unsure'
 };
 
-// ── Step definitions ─────────────────────────────────────────────────────────
+// ── Options ───────────────────────────────────────────────────────────────────
+var CATS = [
+  ['family_parenting','Parenting arrangements or children'],
+  ['family_property','Property or financial settlement'],
+  ['family_combined','Both parenting and property'],
+  ['workplace_employment','Workplace or employment'],
+  ['commercial_business','Business or commercial dispute'],
+  ['estate_inheritance','Estate or inheritance'],
+  ['elder_family','Elder care or family decision-making'],
+  ['neighbour_property','Neighbour, boundary or strata'],
+  ['construction_real_estate','Construction or real estate'],
+  ['other_unsure','Not sure / something else']
+];
+var STAGES = [
+  ['exploring','Just exploring options'],
+  ['discussing','Trying to discuss but stuck'],
+  ['ready_to_arrange','Ready to arrange mediation'],
+  ['lawyers_involved','Lawyers are involved'],
+  ['proceedings_started','Court proceedings have started'],
+  ['court_date','There is a court date'],
+  ['agreement_needs_formalisation','We have an agreement that needs formalising'],
+  ['unsure','Not sure']
+];
+var OTHER = [
+  ['agreed','Yes, and they are willing'],
+  ['open_to_discussion','Yes, and they seem open'],
+  ['not_asked','I haven’t raised it yet'],
+  ['declined','They have said no'],
+  ['unsure','Not sure'],
+  ['not_applicable','Not applicable'],
+  ['prefer_not_to_say','Prefer not to say']
+];
+var AU = [['NSW','NSW'],['VIC','VIC'],['QLD','QLD'],['WA','WA'],['SA','SA'],['TAS','TAS'],['ACT','ACT'],['NT','NT'],['OUTSIDE_AU','Outside Australia'],['UNSURE','Not sure']];
+var TIMES = [['morning','Morning'],['afternoon','Afternoon'],['evening','Evening'],['flexible','Any time']];
+var FAMILY = ['family_parenting','family_property','family_combined'];
+
+// ── Step definitions. Nothing re-renders while someone is typing. ─────────────
 var STEPS = [
-  // Step 0: Dispute type
   {
-    id:'category', label:'Step 1 — What needs to be resolved?', prog:'14%',
+    id:'matter', title:'What do you need help with?',
     render: function() {
-      var opts = [
-        {v:'family_parenting',  l:'Parenting arrangements or children'},
-        {v:'family_property',   l:'Property or financial settlement'},
-        {v:'family_combined',   l:'Both parenting and property'},
-        {v:'workplace_employment', l:'Workplace or employment'},
-        {v:'commercial_business',  l:'Business or commercial dispute'},
-        {v:'estate_inheritance',   l:'Estate or inheritance'},
-        {v:'elder_family',         l:'Elder care or family decision-making'},
-        {v:'neighbour_property',   l:'Neighbour, boundary or strata'},
-        {v:'construction_real_estate', l:'Construction or real estate'},
-        {v:'other_unsure',         l:'Not sure / something else'},
-      ];
-      return _radioStep('matter_category', opts, _state.answers.matter_category);
+      return _select('enq-category','What is it about?',CATS,_state.answers.matter_category)
+           + _select('enq-stage','Where are things at?',STAGES,_state.answers.stage)
+           + _select('enq-other','Does the other person know you want to mediate?',OTHER,_state.answers.party_b_status);
     },
-    validate: function() { return !!_state.answers.matter_category; },
-    next: function() { return 1; }
+    save: function() {
+      _state.answers.matter_category = _val('enq-category') || null;
+      _state.answers.stage = _val('enq-stage') || null;
+      _state.answers.party_b_status = _val('enq-other') || null;
+    },
+    check: function() {
+      var a = _state.answers;
+      if (!a.matter_category) return ['enq-category','Please choose what it is about.'];
+      if (!a.stage)           return ['enq-stage','Please choose where things are at.'];
+      if (!a.party_b_status)  return ['enq-other','Please tell us if the other person knows. “Not sure” is fine.'];
+      return null;
+    }
   },
-  // Step 1: Stage
   {
-    id:'stage', label:'Step 2 — Where are things at?', prog:'28%',
+    id:'contact', title:'How can we reach you safely?',
     render: function() {
-      var opts = [
-        {v:'exploring',                  l:'Just exploring options'},
-        {v:'discussing',                 l:'Trying to discuss but stuck'},
-        {v:'ready_to_arrange',           l:'Ready to arrange mediation'},
-        {v:'lawyers_involved',           l:'Lawyers are involved'},
-        {v:'proceedings_started',        l:'Court proceedings have started'},
-        {v:'court_date',                 l:'There is a court date'},
-        {v:'agreement_needs_formalisation', l:'We have an agreement that needs formalising'},
-        {v:'unsure',                     l:'Not sure'},
-      ];
-      return _radioStep('stage', opts, _state.answers.stage);
+      var a = _state.answers;
+      return _input('enq-name','Your name','text','name',a.name)
+           + '<fieldset class="eg"><legend class="ef">Which of these are safe for us to use? <span class="eh">Tick all that apply</span></legend><div class="er">'
+           + _check('enq-ok-phone','Phone call',a.safe_phone) + _check('enq-ok-vm','Voicemail',a.safe_voicemail) + _check('enq-ok-email','Email',a.safe_email)
+           + '</div></fieldset>'
+           + _input('enq-phone','Phone','tel','tel',a.phone)
+           + _input('enq-email','Email','email','email',a.email)
+           + _select('enq-state','Your state or territory',AU,a.state)
+           + '<fieldset class="eg" style="margin-bottom:0"><legend class="ef" style="margin-bottom:8px">Is there anything about safety, pressure or an urgent legal deadline that a mediator should know before we contact you?</legend><div class="er">'
+           + _radio('enq-safety','no','No',a.safety_flag) + _radio('enq-safety','yes','Yes',a.safety_flag)
+           + '</div></fieldset>'
+           + '<div id="enq-safety-notice" role="status"' + (a.safety_flag==='yes'?'':' hidden') + ' style="background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:12px 14px;margin-top:12px;font-size:.9rem">'
+           + '<strong>If you are in immediate danger in Australia, call <a href="tel:000">000</a>.</strong><br>For family violence support, call <strong>1800RESPECT on <a href="tel:1800737732">1800 737 732</a></strong>.<br>You don’t need to give details here. We will contact you carefully and in confidence.</div>';
     },
-    validate: function() { return !!_state.answers.stage; },
-    next: function() { return 2; }
+    bind: function() {
+      document.querySelectorAll('input[name="enq-safety"]').forEach(function(x) {
+        x.addEventListener('change', function() { document.getElementById('enq-safety-notice').hidden = (x.value !== 'yes'); });
+      });
+    },
+    save: function() {
+      var a = _state.answers, sf = document.querySelector('input[name="enq-safety"]:checked');
+      a.name = _val('enq-name') || null; a.phone = _val('enq-phone') || null; a.email = _val('enq-email') || null;
+      a.state = _val('enq-state') || null;
+      a.safe_phone = _on('enq-ok-phone'); a.safe_voicemail = _on('enq-ok-vm'); a.safe_email = _on('enq-ok-email');
+      a.safety_flag = sf ? sf.value : null;
+    },
+    check: function() {
+      var a = _state.answers;
+      if (!a.name) return ['enq-name','Please enter your name.'];
+      if (!a.safe_phone && !a.safe_email) return ['enq-ok-phone','Please tick phone call or email, so we have a safe way to reach you. If neither is safe, call us on (02) 7227 7373 when you can.'];
+      if (a.safe_phone && !a.phone) return ['enq-phone','Please enter your phone number.'];
+      if (a.phone && a.phone.replace(/[^0-9]/g,'').length < 8) return ['enq-phone','That phone number looks too short. Please check it.'];
+      if (a.safe_email && !a.email) return ['enq-email','Please enter your email address.'];
+      if (a.email && !/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(a.email)) return ['enq-email','That email address doesn’t look right. Please check it.'];
+      if (!a.state) return ['enq-state','Please choose your state or territory.'];
+      if (!a.safety_flag) return ['enq-safety-no','Please answer yes or no to the safety question.'];
+      return null;
+    }
   },
-  // Step 2: Other-party awareness
   {
-    id:'other_party', label:'Step 3 — Does the other party know?', prog:'42%',
+    id:'finish', title:'Anything else before we call?',
     render: function() {
-      var opts = [
-        {v:'agreed',               l:'Yes, and they are willing'},
-        {v:'open_to_discussion',   l:'Yes, and they seem open'},
-        {v:'unsure',               l:'Not sure'},
-        {v:'not_asked',            l:"I haven't raised it yet"},
-        {v:'declined',             l:'They have said no'},
-        {v:'not_applicable',       l:'Not applicable'},
-        {v:'prefer_not_to_say',    l:'Prefer not to say'},
-      ];
-      return _radioStep('party_b_status', opts, _state.answers.party_b_status);
+      var a = _state.answers;
+      return '<div style="margin-bottom:18px"><label class="ef" for="enq-msg">Tell us a little more <span class="eh">(optional)</span></label>'
+           + '<textarea class="ei" id="enq-msg" rows="3" maxlength="500" placeholder="A few words about your situation" style="resize:vertical">' + esc(a.message) + '</textarea></div>'
+           + '<fieldset class="eg"><legend class="ef" style="margin-bottom:8px">Best time to reach you <span class="eh">(optional)</span></legend><div class="er">'
+           + TIMES.map(function(t){ return _radio('enq-time',t[0],t[1],a.preferred_contact_time); }).join('') + '</div></fieldset>'
+           + (FAMILY.indexOf(a.matter_category) > -1 ? '<p style="font-size:.9rem;color:var(--ink-soft);margin:0 0 18px">Worried about cost? Mention it here or on the call. You can also read about <a href="/access-mediation/" target="_blank" rel="noopener" style="color:var(--sage-deep)">reduced-fee Access Mediation</a>.</p>' : '')
+           + '<label class="ek"><input id="enq-consent" type="checkbox"' + (a.agreed?' checked':'') + '><span>I agree to the <a href="/privacy-policy/" target="_blank" rel="noopener" style="color:var(--sage-deep)">privacy policy</a>, and what I’ve told you is accurate to the best of my knowledge.</span></label>';
     },
-    validate: function() { return !!_state.answers.party_b_status; },
-    next: function() { return 3; }
-  },
-  // Step 3: Delivery
-  {
-    id:'delivery', label:'Step 4 — How would you prefer to attend?', prog:'56%',
-    render: function() {
-      var cat = _state.answers.matter_category || '';
-      var delivOpts = [
-        {v:'online',        l:'Online (video)'},
-        {v:'face_to_face',  l:'In person'},
-        {v:'either',        l:'Either — flexible'},
-        {v:'unsure',        l:'Not sure'},
-      ];
-      var timingOpts = [
-        {v:'urgent',        l:'As soon as possible'},
-        {v:'within_2_weeks',l:'Within 2 weeks'},
-        {v:'within_month',  l:'Within a month'},
-        {v:'flexible',      l:'Flexible'},
-      ];
-      var html = '<p style="font-size:.92rem;font-weight:600;margin:0 0 10px">How would you prefer to attend?</p>'
-               + _radioStep('delivery_preference', delivOpts, _state.answers.delivery_preference, true)
-               + '<p style="font-size:.92rem;font-weight:600;margin:18px 0 10px">Timing</p>'
-               + _radioStep('timing', timingOpts, _state.answers.timing, true);
-      html += '<label for="enq-state" style="display:block;font-size:.92rem;font-weight:600;margin:18px 0 10px">Your state or territory <span style="color:var(--sage-deep)">*</span></label>'
-            + '<select id="enq-state" required aria-required="true" style="width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font-family:var(--sans);font-size:.95rem;background:#fff">'
-            + '<option value="">Select&hellip;</option>'
-            + [['NSW','NSW'],['VIC','VIC'],['QLD','QLD'],['WA','WA'],['SA','SA'],['TAS','TAS'],['ACT','ACT'],['NT','NT'],['OUTSIDE_AU','Outside Australia'],['UNSURE','Not sure']].map(function(s){return '<option value="'+s[0]+'"'+(s[0]===_state.answers.state?' selected':'')+'>'+s[1]+'</option>';}).join('')
-            + '</select>'
-            + '<label for="enq-city" style="display:block;font-size:.92rem;font-weight:600;margin:14px 0 10px">Suburb or postcode (optional)</label>'
-            + '<input id="enq-city" type="text" maxlength="80" autocomplete="address-level2" value="'+(_state.answers.city||'').replace(/"/g,'&quot;')+'" style="width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font-family:var(--sans);font-size:.95rem;background:#fff">';
-      return html;
+    save: function() {
+      var a = _state.answers, t = document.querySelector('input[name="enq-time"]:checked');
+      a.message = _val('enq-msg').slice(0,500) || null;
+      a.preferred_contact_time = t ? t.value : null;
+      a.agreed = _on('enq-consent');
     },
-    validate: function() { var st=document.getElementById('enq-state'); if (st) _state.answers.state = st.value || null; return !!_state.answers.delivery_preference && !!_state.answers.timing && !!_state.answers.state; },
-    onLeave: function() {
-      var sel = document.getElementById('enq-state');
-      if (sel) _state.answers.state = sel.value || null;
-      var city = document.getElementById('enq-city');
-      if (city) _state.answers.city = (city.value||'').trim().slice(0,80) || null;
-    },
-    next: function() { return 4; }
-  },
-  // Step 4: Fee preference
-  {
-    id:'fees', label:'Step 5 — Fees and pathway', prog:'70%',
-    render: function() {
-      var isFamily = ['family_parenting','family_property','family_combined'].indexOf(_state.answers.matter_category) > -1;
-      var opts = [
-        {v:'standard_private',     l:'I will pay standard fees'},
-        {v:'want_fee_information', l:"I'd like to understand what it costs first"},
-        {v:'standard_fee_hardship',l:'Standard fee would be a genuine hardship'},
-        {v:'need_free_service',    l:'I need a free or community service'},
-        {v:'unsure',               l:'Not sure'},
-      ];
-      var html = _radioStep('fee_preference', opts, _state.answers.fee_preference);
-      if (isFamily && _state.answers.fee_preference === 'standard_fee_hardship') {
-        html += '<div style="margin-top:14px;padding:12px 14px;background:#f0f8f0;border:1px solid #d6e4fb;border-radius:8px;font-size:.85rem">'
-             + '<strong>Access Mediation</strong> provides reduced-fee family mediation for eligible participants. '
-             + 'Eligibility and capacity are assessed separately. '
-             + '<a href="/access-mediation/" target="_blank" style="color:var(--sage-deep)">Learn more &rarr;</a>'
-             + '</div>';
-      }
-      if (_state.answers.fee_preference === 'need_free_service') {
-        html += '<div style="margin-top:14px;padding:12px 14px;background:#fff8e1;border:1px solid #ffe082;border-radius:8px;font-size:.85rem">'
-             + 'Community mediation services may be available through Legal Aid or the Family Relationships Centres network. '
-             + 'We can point you toward the right service.'
-             + '</div>';
-      }
-      return html;
-    },
-    validate: function() { return !!_state.answers.fee_preference; },
-    next: function() { return 5; }
-  },
-  // Step 5: Safety and contact guardrail
-  {
-    id:'safety', label:'Step 6 — Safety and contact', prog:'84%',
-    render: function() {
-      var safetyOpts = [
-        {v:'no',  l:'No'},
-        {v:'yes', l:'Yes'},
-      ];
-      var html = '<div style="margin-bottom:14px;padding:10px 12px;background:#f0f8f0;border-left:3px solid var(--sage);border-radius:0 6px 6px 0;font-size:.85rem">'
-               + 'Is there anything about safety, pressure, how we contact you, or an urgent legal deadline that you want a mediator to know before we get in touch?'
-               + '</div>'
-               + _radioStep('safety_flag', safetyOpts, _state.answers.safety_flag);
-      if (_state.answers.safety_flag === 'yes') {
-        document.getElementById('enq-safety-notice').style.display = 'block';
-        html += '<p style="font-size:.85rem;color:var(--ink-soft);margin-top:12px">You do not need to provide further details. Our team will contact you carefully and in confidence.</p>';
-      } else {
-        document.getElementById('enq-safety-notice').style.display = 'none';
-      }
-      html += '<p style="font-size:.92rem;font-weight:600;margin:20px 0 10px">Is email safe for us to use to contact you?</p>'
-            + '<div style="display:flex;gap:10px;flex-wrap:wrap">'
-            + _inlineRadio('safe_email_pref', 'yes', 'Yes', _state.answers.safe_email_pref)
-            + _inlineRadio('safe_email_pref', 'sometimes', 'Sometimes', _state.answers.safe_email_pref)
-            + _inlineRadio('safe_email_pref', 'no_phone', 'No — phone only', _state.answers.safe_email_pref)
-            + '</div>'
-            + '<p style="font-size:.92rem;font-weight:600;margin:14px 0 10px">Is voicemail safe?</p>'
-            + '<div style="display:flex;gap:10px;flex-wrap:wrap">'
-            + _inlineRadio('safe_voicemail', 'true', 'Yes', _state.answers.safe_voicemail)
-            + _inlineRadio('safe_voicemail', 'false', 'No', _state.answers.safe_voicemail)
-            + '</div>'
-            + '<p style="font-size:.92rem;font-weight:600;margin:14px 0 10px">Best time to call?</p>'
-            + '<div style="display:flex;gap:10px;flex-wrap:wrap">'
-            + _inlineRadio('preferred_contact_time', 'morning', 'Morning', _state.answers.preferred_contact_time)
-            + _inlineRadio('preferred_contact_time', 'afternoon', 'Afternoon', _state.answers.preferred_contact_time)
-            + _inlineRadio('preferred_contact_time', 'evening', 'Evening', _state.answers.preferred_contact_time)
-            + _inlineRadio('preferred_contact_time', 'flexible', 'Flexible', _state.answers.preferred_contact_time)
-            + '</div>';
-      return html;
-    },
-    validate: function() { return !!_state.answers.safety_flag; },
-    next: function() { return 6; }
-  },
-  // Step 6: Contact and consent
-  {
-    id:'contact', label:'Step 7 — Your details', prog:'100%',
-    render: function() {
-      return '<div style="display:flex;flex-direction:column;gap:14px">'
-           + '<div><label for="enq-name" style="font-size:.9rem;font-weight:600;display:block;margin-bottom:5px">Name <span style="color:var(--terra)">*</span></label>'
-           + '<input id="enq-name" type="text" autocomplete="name" placeholder="Your full name" value="'+(escAttr(_state.answers.name))+'" style="width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;font-family:var(--sans);font-size:.95rem;background:#fff"></div>'
-           + '<div><label for="enq-email" style="font-size:.9rem;font-weight:600;display:block;margin-bottom:5px">Email <span style="color:var(--terra)">*</span></label>'
-           + '<input id="enq-email" type="email" autocomplete="email" required placeholder="you@example.com" value="'+(escAttr(_state.answers.email))+'" style="width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;font-family:var(--sans);font-size:.95rem;background:#fff"></div>'
-           + '<div><label for="enq-phone" style="font-size:.9rem;font-weight:600;display:block;margin-bottom:5px">Phone <span style="color:var(--terra)">*</span></label>'
-           + '<input id="enq-phone" type="tel" autocomplete="tel" required placeholder="0400 000 000" value="'+(escAttr(_state.answers.phone))+'" style="width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;font-family:var(--sans);font-size:.95rem;background:#fff"></div>'
-           + '<div><label for="enq-msg" style="font-size:.9rem;font-weight:600;display:block;margin-bottom:5px">Anything else? <span style="font-weight:400;color:var(--ink-soft)">(optional, max 500 characters)</span></label>'
-           + '<textarea id="enq-msg" rows="3" maxlength="500" placeholder="A few words about your situation…" style="width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;font-family:var(--sans);font-size:.95rem;background:#fff;resize:vertical">'+(esc(_state.answers.message||''))+'</textarea></div>'
-           + '<label style="display:flex;gap:10px;align-items:flex-start;font-size:.85rem;cursor:pointer">'
-           + '<input id="enq-consent" type="checkbox"'+((_state.answers.privacy_consent)?' checked':'')+' style="margin-top:2px;flex-shrink:0">'
-           + 'I have read and agree to the <a href="/privacy-policy/" target="_blank" style="color:var(--sage-deep)">privacy policy</a> <span style="color:var(--terra)">*</span></label>'
-           + '<label style="display:flex;gap:10px;align-items:flex-start;font-size:.85rem;cursor:pointer">'
-           + '<input id="enq-accuracy" type="checkbox"'+((_state.answers.accuracy_declaration)?' checked':'')+' style="margin-top:2px;flex-shrink:0">'
-           + 'The information I have provided is accurate to the best of my knowledge <span style="color:var(--terra)">*</span></label>'
-           + '</div>';
-    },
-    validate: function() {
-      var name    = (document.getElementById('enq-name')?.value||'').trim();
-      var email   = (document.getElementById('enq-email')?.value||'').trim();
-      var phone   = (document.getElementById('enq-phone')?.value||'').trim();
-      var consent = document.getElementById('enq-consent')?.checked;
-      var accuracy= document.getElementById('enq-accuracy')?.checked;
-      if (!name)           { _showError('Please enter your name.'); return false; }
-      if (!email)           { _showError('Please enter your email address.'); return false; }
-      if (!phone)           { _showError('Please enter your phone number.'); return false; }
-      if (!consent)        { _showError('Please confirm you have read the privacy policy.'); return false; }
-      if (!accuracy)       { _showError('Please confirm the information is accurate.'); return false; }
-      _state.answers.name              = name;
-      _state.answers.email             = email || null;
-      _state.answers.phone             = phone || null;
-      _state.answers.message           = (document.getElementById('enq-msg')?.value||'').trim().slice(0,500) || null;
-      _state.answers.privacy_consent   = true;
-      _state.answers.accuracy_declaration = true;
-      // safe contact flags
-      _state.answers.safe_email = email ? (_state.answers.safe_email_pref !== 'no_phone') : false;
-      _state.answers.safe_phone = !!phone;
-      return true;
-    },
-    next: function() { return -1; } // submit
-  },
+    check: function() { return _state.answers.agreed ? null : ['enq-consent','Please tick the box to agree before you send this.']; }
+  }
 ];
 
 // ── HTML helpers ──────────────────────────────────────────────────────────────
 function esc(s) {
   return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
-function escAttr(s) { return esc(s); }
-
-function _radioStep(field, opts, current, inline) {
-  var wrap = inline ? 'display:flex;flex-wrap:wrap;gap:8px' : 'display:flex;flex-direction:column;gap:8px';
-  return '<div style="'+wrap+'" id="enq-rg-'+field+'">'
-    + opts.map(function(o){
-        var sel = current === o.v;
-        return '<label style="display:flex;align-items:center;gap:9px;border:1.5px solid '+(sel?'var(--sage-deep)':'var(--line)')+';border-radius:9px;padding:10px 14px;cursor:pointer;font-size:.88rem;background:'+(sel?'#f0f8f0':'#fff')+';flex:'+(inline?'0 0 auto':'1 1 auto')+'">'
-             + '<input type="radio" name="enq-'+field+'" value="'+o.v+'"'+(sel?' checked':'')+' style="flex-shrink:0">'
-             + esc(o.l)
-             + '</label>';
-      }).join('')
-    + '</div>';
+function _val(id) { var e = document.getElementById(id); return e ? (e.value||'').trim() : ''; }
+function _on(id)  { var e = document.getElementById(id); return !!(e && e.checked); }
+function _select(id, label, opts, cur) {
+  return '<div style="margin-bottom:18px"><label class="ef" for="'+id+'">'+esc(label)+'</label><select class="ei" id="'+id+'"><option value="">Choose one&hellip;</option>'
+    + opts.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+esc(o[1])+'</option>'; }).join('') + '</select></div>';
 }
-function _inlineRadio(field, val, label, current) {
-  var sel = current === val;
-  return '<label style="display:flex;align-items:center;gap:8px;border:1.5px solid '+(sel?'var(--sage-deep)':'var(--line)')+';border-radius:8px;padding:8px 13px;cursor:pointer;font-size:.85rem;background:'+(sel?'#f0f8f0':'#fff')+'">'
-       + '<input type="radio" name="enq-'+field+'" value="'+val+'"'+(sel?' checked':'')+' style="flex-shrink:0">'
-       + esc(label)+'</label>';
+function _input(id, label, type, ac, cur) {
+  return '<div style="margin-bottom:18px"><label class="ef" for="'+id+'">'+esc(label)+'</label><input class="ei" id="'+id+'" type="'+type+'" autocomplete="'+ac+'" maxlength="160" value="'+esc(cur)+'"></div>';
 }
+function _check(id, label, cur) { return '<label class="ec"><input type="checkbox" id="'+id+'"'+(cur?' checked':'')+'>'+esc(label)+'</label>'; }
+function _radio(name, val, label, cur) { return '<label class="ec"><input type="radio" name="'+name+'" id="'+name+'-'+val+'" value="'+val+'"'+(val===cur?' checked':'')+'>'+esc(label)+'</label>'; }
 
 // ── Step rendering ────────────────────────────────────────────────────────────
-function _renderStep(idx) {
-  var step = STEPS[idx];
-  var container = document.getElementById('enq-steps');
-  var label     = document.getElementById('enq-step-label');
-  var prog      = document.getElementById('enq-prog');
-  var backBtn   = document.getElementById('enq-back');
-  var nextBtn   = document.getElementById('enq-next');
-  var submitBtn = document.getElementById('enq-submit');
-
-  container.innerHTML = '<div style="animation:qfade .2s ease both">' + step.render() + '</div>';
-  label.textContent = step.label;
-  prog.style.width  = step.prog;
-
-  backBtn.hidden   = (idx === 0);
-  nextBtn.hidden   = (step.next() < 0);
-  submitBtn.hidden = (step.next() >= 0);
-
-  if (step.id === 'safety') {
-    document.getElementById('enq-safety-notice').style.display = 'none';
-  }
-
-  // Bind radio change events
-  var radios = container.querySelectorAll('input[type=radio]');
-  radios.forEach(function(r) {
-    r.addEventListener('change', function() { _onRadioChange(r); });
-  });
-
+function _track(name, extra) {
+  try { if (typeof gtag !== 'undefined') { extra = extra || {}; extra.form_variant = 'guided'; extra.form_version = 'three_step'; gtag('event', name, extra); } } catch(e) {}
+}
+function _renderStep(idx, moved) {
+  var step = STEPS[idx], last = idx === STEPS.length - 1;
+  document.getElementById('enq-steps').innerHTML = step.render();
+  if (step.bind) step.bind();
+  document.getElementById('enq-title').textContent = step.title;
+  document.getElementById('enq-step-label').textContent = 'Step ' + (idx+1) + ' of ' + STEPS.length;
+  document.getElementById('enq-prog').style.width = Math.round((idx+1) / STEPS.length * 100) + '%';
+  document.getElementById('enq-back').hidden   = idx === 0;
+  document.getElementById('enq-next').hidden   = last;
+  document.getElementById('enq-submit').hidden = !last;
+  document.getElementById('enq-lf-open').hidden = idx !== 0;
   _clearError();
   _state.step = idx;
-  try { if(typeof gtag!=='undefined') gtag('event','step_completed',{step_index:idx}); } catch(e){}
+  if (moved) _toTop('enq-title');
 }
-
-function _onRadioChange(r) {
-  var name  = r.name.replace('enq-','');
-  var value = r.value;
-  if (['matter_category','stage','party_b_status','delivery_preference','timing',
-       'fee_preference','safety_flag','safe_email_pref','safe_voicemail','preferred_contact_time'].indexOf(name) > -1) {
-    _state.answers[name] = value;
-  }
-  // Re-render step to update conditional UI (fees note, safety notice, etc.)
-  var curStep = STEPS[_state.step];
-  var container = document.getElementById('enq-steps');
-  container.innerHTML = '<div style="animation:qfade .2s ease both">' + curStep.render() + '</div>';
-  var radios2 = container.querySelectorAll('input[type=radio]');
-  radios2.forEach(function(r2) {
-    r2.addEventListener('change', function() { _onRadioChange(r2); });
-  });
+function _toTop(focusId) {
+  var y = document.getElementById('enq-app').getBoundingClientRect().top + window.pageYOffset - 90;
+  document.getElementById(focusId).focus({preventScroll:true});
+  window.scrollTo({top: Math.max(0, y), behavior: 'instant'});
 }
-
-function _showError(msg) {
-  var el = document.getElementById('enq-error');
+function _showError(msg, id) {
+  var el = document.getElementById('enq-error'), f = id && document.getElementById(id);
   el.textContent = msg; el.style.display = 'block';
+  if (f) { f.setAttribute('aria-invalid','true'); f.setAttribute('aria-describedby','enq-error'); f.focus(); }
 }
 function _clearError() {
   var el = document.getElementById('enq-error');
   el.textContent = ''; el.style.display = 'none';
+  document.querySelectorAll('#enq-steps [aria-invalid]').forEach(function(x){ x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
+}
+function _passes() {
+  _clearError();
+  var step = STEPS[_state.step]; step.save();
+  var bad = step.check();
+  if (bad) { _showError(bad[1], bad[0]); return false; }
+  return true;
 }
 
 // ── Navigation ────────────────────────────────────────────────────────────────
 document.getElementById('enq-next').addEventListener('click', function() {
-  _clearError();
-  var step = STEPS[_state.step];
-  if (step.onLeave) step.onLeave();
-  if (!step.validate()) { _showError('Please make a selection to continue.'); return; }
-  _renderStep(step.next());
+  if (!_passes()) return;
+  _track('step_completed', {step_index:_state.step});
+  _renderStep(_state.step + 1, true);
 });
-
 document.getElementById('enq-back').addEventListener('click', function() {
-  if (_state.step > 0) _renderStep(_state.step - 1);
+  STEPS[_state.step].save();
+  if (_state.step > 0) _renderStep(_state.step - 1, true);
 });
+document.getElementById('enq-submit').addEventListener('click', function() { if (_passes()) _submitGuided(); });
 
-document.getElementById('enq-submit').addEventListener('click', function() {
-  _clearError();
-  var step = STEPS[_state.step];
-  if (!step.validate()) return;
-  _submitGuided();
-});
-
-document.getElementById('enq-cancel').addEventListener('click', function() {
-  document.getElementById('enq-guided').style.display = 'none';
-  document.getElementById('enq-lawfirm').style.display = 'none';
-  document.getElementById('enq-gateway').style.display = 'block';
+// "Started" = the first answer someone gives, not a page view
+document.getElementById('enq-steps').addEventListener('change', function() {
+  if (_state.started) return;
+  _state.started = true; _track('enquiry_started');
 });
 
 // ── Submission (guided) ───────────────────────────────────────────────────────
@@ -547,15 +415,11 @@ function _submitGuided() {
     matter_category: a.matter_category,
     stage:           a.stage,
     party_b_status:  a.party_b_status,
-    delivery_preference: a.delivery_preference,
-    state:           a.state || null,
-    city:            a.city || null,
-    timing:          a.timing,
-    fee_preference:  a.fee_preference,
+    state:           a.state,
     safety_flag:     a.safety_flag,
     safe_email:      !!a.safe_email,
     safe_phone:      !!a.safe_phone,
-    safe_voicemail:  a.safe_voicemail === 'true',
+    safe_voicemail:  !!a.safe_voicemail,
     preferred_contact_time: a.preferred_contact_time || null,
     name:            a.name,
     email:           a.email || null,
@@ -581,28 +445,26 @@ function _submitGuided() {
   .then(function(d) {
     if (d.ok) {
       _showSuccess(d.reference, d.operational_queue);
-      if (!d.duplicate && !_state.lead_sent) { _state.lead_sent = true; try { if(typeof gtag!=='undefined') { gtag('event','enquiry_submitted',{form_variant:'guided',operational_queue:d.operational_queue}); gtag('event','generate_lead',{service_category:a.matter_category,form_id:'enquiry_guided',page_path:location.pathname}); } } catch(e){} }
+      if (!d.duplicate && !_state.lead_sent) { _state.lead_sent = true; try { if(typeof gtag!=='undefined') { gtag('event','enquiry_submitted',{form_variant:'guided',form_version:'three_step',operational_queue:d.operational_queue}); gtag('event','generate_lead',{service_category:a.matter_category,form_id:'enquiry_guided',page_path:location.pathname}); } } catch(e){} }
     } else {
-      btn.disabled = false; btn.textContent = 'Submit enquiry →';
+      btn.disabled = false; btn.textContent = 'Request my free call';
       _showError(d.error || 'Something went wrong. Please try again or call us on (02) 7227 7373.');
     }
   })
   .catch(function() {
-    btn.disabled = false; btn.textContent = 'Submit enquiry →';
+    btn.disabled = false; btn.textContent = 'Request my free call';
     _showError('Network error. Please try again or call us on (02) 7227 7373.');
   });
 }
 
-// ── Gateway: Are you a law firm? ─────────────────────────────────────────────
-document.getElementById('enq-gw-no').addEventListener('click', function() {
-  document.getElementById('enq-gateway').style.display = 'none';
-  document.getElementById('enq-guided').style.display = 'block';
-  try { if(typeof gtag!=='undefined') gtag('event','enquiry_started',{form_variant:'guided'}); } catch(e){}
-});
-document.getElementById('enq-gw-yes').addEventListener('click', function() {
-  document.getElementById('enq-gateway').style.display = 'none';
-  document.getElementById('enq-lawfirm').style.display = 'block';
-});
+// ── Law firm referral: opened from the link on step 1 ─────────────────────────
+function _lawFirm(open) {
+  document.getElementById('enq-guided').style.display = open ? 'none' : 'block';
+  document.getElementById('enq-lawfirm').style.display = open ? 'block' : 'none';
+  _toTop(open ? 'lf-name' : 'enq-title');
+}
+document.getElementById('enq-lf-open').addEventListener('click', function() { STEPS[_state.step].save(); _lawFirm(true); });
+document.getElementById('lf-back').addEventListener('click', function() { _lawFirm(false); });
 
 // ── Submission (law firm referral) ────────────────────────────────────────────
 document.getElementById('lf-submit').addEventListener('click', function() {
@@ -639,7 +501,7 @@ document.getElementById('lf-submit').addEventListener('click', function() {
       law_firm:     firm,
       email:        email,
       phone:        phone,
-      message:      msg || null,
+      message:      'Law firm: ' + firm + (msg ? '. ' + msg : ''),
       safe_email:   true,
       safe_phone:   true,
       privacy_consent: true,
@@ -666,10 +528,11 @@ document.getElementById('lf-submit').addEventListener('click', function() {
 
 // ── Success screen ────────────────────────────────────────────────────────────
 function _showSuccess(ref, queue) {
-  document.getElementById('enq-app').querySelectorAll('#enq-gateway,#enq-lawfirm,#enq-guided').forEach(function(el){el.style.display='none';});
+  document.getElementById('enq-app').querySelectorAll('#enq-lawfirm,#enq-guided').forEach(function(el){el.style.display='none';});
   var s = document.getElementById('enq-success');
   s.style.display = 'block';
   document.getElementById('enq-success-ref').textContent = 'Reference: ' + ref;
+  _toTop('enq-success-h');
 }
 
 // ── Utility ───────────────────────────────────────────────────────────────────
@@ -689,7 +552,7 @@ if (_prefill && CAT_MAP[_prefill]) {
 }
 
 // Render first step
-_renderStep(0);
+_renderStep(0, false);
 
 })();
 </script>
