@@ -642,7 +642,7 @@ build("our-fee-structure",
     <tr><td><strong>Room hire</strong></td><td>Where a suitable private venue is required for in-person sessions.</td><td>Approx. $200&#8211;$400 + GST</td></tr>
     <tr><td><strong>Additional session time</strong></td><td>Where both parties agree to continue beyond the booked session length.</td><td>$400 + GST / hour</td></tr>
     <tr><td><strong>Interstate / regional travel</strong></td><td>Where the mediator travels outside the standard service area for an in-person session.</td><td>At cost, confirmed beforehand</td></tr>
-    <tr><td><strong>Invitation to Mediate</strong></td><td>A formal written approach to a party who has not yet agreed to participate. Includes follow-up and documentation of their response.</td><td>$400 + GST</td></tr>
+    <tr><td><a href="/invitation-to-mediate/"><strong>Invitation to Mediate</strong></a></td><td>A formal written approach to a party who has not yet agreed to participate. Includes follow-up and documentation of their response.</td><td>$400 + GST</td></tr>
   </tbody>
 </table>
 </div>
