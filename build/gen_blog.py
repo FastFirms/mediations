@@ -215,7 +215,7 @@ def _hero_art(h1_raw, slug=""):
 
 EXPERT_BIO = """<aside style="margin-top:3rem;padding:1.5rem;background:var(--surf,#f7f8fa);border-radius:10px;border:1px solid var(--border,#e5e7eb)"><p style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted,#6b7280);margin:0 0 1rem">About the expert</p><div style="display:flex;gap:1.25rem;align-items:flex-start"><img src="/assets/images/Dan-Bio.png" alt="Dan Toombs — Founder, Mediations Australia" width="80" height="80" loading="lazy" style="border-radius:50%;flex-shrink:0;object-fit:cover;width:80px;height:80px"><div><p style="font-weight:700;margin:0 0 .15rem;font-size:1rem">Dan Toombs</p><p style="margin:0 0 .75rem;color:var(--muted,#6b7280);font-size:.875rem">Founder, Mediations Australia</p><p style="margin:0 0 .75rem;font-size:.9rem;line-height:1.6"><a href="/our-team/dan-toombs/">Dan Toombs</a> is an Australian lawyer, accredited mediator, published author and founder of Mediations Australia. A recipient of the National Human Rights Law Award and a Winston Churchill Fellowship, Dan has more than 20 years of experience across law, law reform and the legal services industry. He publishes his broader professional research and commentary at <a href="https://lawbydan.com/about/">Law By Dan</a>.</p><a href="/our-team/dan-toombs/" style="font-size:.875rem;font-weight:600">View Dan Toombs&#x2019; profile &rarr;</a></div></div></aside>"""
 
-def post(slug, title, desc, category, h1, dek, toc, body, qa, related, read_min=7,
+def post(slug, title, desc, category, h1, dek, toc, body, qa, related, read_min=7, published=None,
          closing=("Ready to resolve it <em>without court</em>?",
                   "Book a free initial consultation and get honest, expert advice on your situation — with no obligation.")):
     """related = list of (slug, label). body already includes inline CTAs.
@@ -224,7 +224,7 @@ def post(slug, title, desc, category, h1, dek, toc, body, qa, related, read_min=
     _h1_plain = _re.sub(r'<[^>]+>', '', h1)
     schema = [org_schema(),
               breadcrumb_schema([("Home",""),("Guides","guides"),(_h1_plain[:60],slug)]),
-              article_schema(title.split(" | ")[0], desc)]
+              article_schema(title.split(" | ")[0], desc, published)]
     if qa: schema.append(faq_schema(qa))
     d = head(title, desc, slug, og_type="article", extra_schema=schema)
     d = d.replace("</head>", POST_CSS + "</head>")

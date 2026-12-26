@@ -715,6 +715,11 @@
       "permanent": true
     },
     {
+      "source": "/separation-under-one-roof-australia/",
+      "destination": "/separation-under-one-roof/",
+      "permanent": true
+    },
+    {
       "source": "/separated-under-one-roof/",
       "destination": "/separation-under-one-roof/",
       "permanent": true

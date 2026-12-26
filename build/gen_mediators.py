@@ -144,9 +144,8 @@ idx_schema = [
     faq_schema([(q, a) for q, a in TEAM_FAQ]),
 ]
 
-d = head("Our Team — Experienced Dispute Resolution | Mediations Australia",
-         "Meet the core team at Mediations Australia — Dan Toombs, Farley Tolpen, and Prav Singh-Pillay — "
-         "accredited mediators and lawyers handling family, workplace, commercial, estate and property disputes across Australia.",
+d = head("Our Team — Experienced Dispute Resolution",
+         "Meet the Mediations Australia team: accredited mediators and lawyers handling family, workplace, commercial, estate and property disputes.",
          "our-team", extra_schema=idx_schema)
 d = d.replace("</head>", PAGE_CSS + "</head>")
 d += nav()
@@ -439,7 +438,7 @@ dan_schema = [
 ]
 
 d = head("Dan Toombs — Mediator & Founder | Mediations Australia",
-         "Dan Toombs — AMDRAS-accredited mediator, award-winning lawyer, Winston Churchill Fellow and former Member of the Guardianship &amp; Administration Tribunal Qld (now QCAT). Founder of Mediations Australia.",
+         "Dan Toombs is an AMDRAS-accredited mediator, award-winning lawyer, Winston Churchill Fellow and founder of Mediations Australia.",
          "our-team/dan-toombs", extra_schema=dan_schema)
 d = d.replace("</head>", PAGE_CSS + "</head>")
 d += nav()
@@ -574,8 +573,8 @@ farley_schema = [
     }
 ]
 
-d = head("Farley Tolpen — Accredited Mediator, FDRP &amp; Lawyer | Mediations Australia",
-         "Meet Farley Tolpen — Nationally Accredited Mediator (AMDRAS), certified FDRP, and Family Law Arbitrator with 40+ years experience and approximately 4,500+ matters mediated.",
+d = head("Farley Tolpen — Accredited Mediator, FDRP &amp; Lawyer",
+         "Meet Farley Tolpen: nationally accredited mediator (AMDRAS), certified FDRP and family law arbitrator with 40+ years of experience.",
          "our-team/farley-tolpen", extra_schema=farley_schema)
 d = d.replace("</head>", PAGE_CSS + "</head>")
 d += nav()
@@ -745,8 +744,8 @@ prav_schema = [
     }
 ]
 
-d = head("Prav Singh-Pillay — Lawyer, Mediator &amp; FDRP | Mediations Australia",
-         "Meet Prav Singh-Pillay — family lawyer, accredited mediator and registered FDRP with 25+ years of experience across family law, civil litigation, wills and estates.",
+d = head("Prav Singh-Pillay — Lawyer, Mediator &amp; FDRP",
+         "Meet Prav Singh-Pillay: family lawyer, accredited mediator and registered FDRP with 25+ years across family law, civil litigation, wills and estates.",
          "our-team/prav-singh-pillay", extra_schema=prav_schema)
 d = d.replace("</head>", PAGE_CSS + "</head>")
 d += nav()

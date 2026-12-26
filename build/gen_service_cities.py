@@ -187,10 +187,9 @@ def property_data(city_key, cd):
 </ul>
 <p>You do not need to agree on values before the session — part of the mediator's role is to help resolve disagreements about figures. But having the underlying documents prevents the session stalling on facts that could have been established beforehand.</p>
 """
-    title = f"Property Settlement Mediation {c} | Divide Assets Without Court"
-    desc  = (f"Property settlement mediation in {c} — divide assets, superannuation and the "
-             f"family home without going to court. Accredited mediators, free consultation. "
-             f"Call {PHONE}.")
+    title = f"Property Settlement Mediation {c} | Without Court"
+    desc  = (f"Property settlement mediation in {c}: divide assets, super and the home without court. "
+             f"Accredited mediators, free consultation. Call {PHONE}.")
     h1    = f"Property Settlement Mediation <em>{c}</em>"
     lede  = (f"Property settlement mediation in {c} is faster, cheaper, and far less damaging "
              f"than a contested court process. Our accredited mediators help you divide assets, "
@@ -292,9 +291,9 @@ def divorce_data(city_key, cd):
 <h2>After the mediation: formalising your {c} divorce settlement</h2>
 <p>An agreement reached in mediation becomes legally binding through either consent orders filed with {court} (legally enforceable as if made by a judge), or a binding financial agreement under the Family Law Act (which requires independent legal advice for both parties). Your mediator can advise which is more appropriate and, where needed, can coordinate with solicitors on both sides to finalise the paperwork. If you already have a {c} family lawyer, we work alongside them.</p>
 """
-    title = f"Divorce Mediation {c} | Settle Everything Without Court"
-    desc  = (f"Divorce mediation in {c} — resolve property, parenting and finances at separation "
-             f"without going to court. Accredited mediators, free initial consultation. Call {PHONE}.")
+    title = f"Divorce Mediation {c} | Settle Without Court"
+    desc  = (f"Divorce mediation in {c}: resolve property, parenting and finances without court. "
+             f"Accredited mediators, free consultation. Call {PHONE}.")
     h1    = f"Divorce Mediation <em>{c}</em>"
     lede  = (f"Divorce mediation in {c} resolves property, parenting, finances and everything in "
              f"between — in a single structured process, without court. Expert guidance, binding "
@@ -401,9 +400,9 @@ def parenting_data(city_key, cd):
 <h2>When parenting mediation is not appropriate in {c}</h2>
 <p>Parenting mediation is not suitable for all situations. Where there is family violence, a risk to a parent or child's safety, or where urgent orders are needed (for example, where a child has been removed from {c} without consent), court action may be necessary. Our team will give you an honest assessment in the initial consultation, without pressure. If you or your children are at risk, contact the police or call 1800RESPECT on 1800&nbsp;737&nbsp;732 before pursuing mediation.</p>
 """
-    title = f"Parenting Mediation {c} | Child Arrangements Without Court"
-    desc  = (f"Parenting mediation in {c} — parenting plans, consent orders and child arrangements "
-             f"by agreement, without court. Registered FDR practitioners. Call {PHONE}.")
+    title = f"Parenting Mediation {c} | Agree Without Court"
+    desc  = (f"Parenting mediation in {c}: parenting plans, consent orders and child arrangements without court. "
+             f"Registered FDR practitioners. Call {PHONE}.")
     h1    = f"Parenting Mediation <em>{c}</em>"
     lede  = (f"Parenting mediation in {c} helps separated parents reach child-focused arrangements "
              f"without an adversarial court process. Registered FDR practitioners — we also satisfy "
@@ -511,9 +510,9 @@ def workplace_data(city_key, cd):
 <h2>Post-mediation: what a {c} workplace resolution looks like</h2>
 <p>Where both parties remain employed, the agreement typically includes specific commitments — changed working arrangements, a revised reporting structure, communication protocols, or a clear performance framework. These are recorded and signed by both parties. Follow-up facilitation is available where the team needs support through the transition. Where employment ends, the agreement typically covers final payments, references, confidentiality and any formal settlement of claims.</p>
 """
-    title = f"Workplace Mediation {c} | Resolve Employment Disputes Faster"
-    desc  = (f"Workplace mediation in {c} — resolve unfair dismissal, bullying, grievances and "
-             f"employment disputes without the Fair Work Commission or courts. Call {PHONE}.")
+    title = f"Workplace Mediation {c} | Resolve Disputes Early"
+    desc  = (f"Workplace mediation in {c}: resolve unfair dismissal, bullying, grievance and employment "
+             f"disputes privately and early. Call {PHONE}.")
     h1    = f"Workplace Mediation <em>{c}</em>"
     lede  = (f"Workplace mediation in {c} resolves employment disputes, grievances, unfair "
              f"dismissal claims and workplace conflict faster and at a fraction of the cost of "

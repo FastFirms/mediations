@@ -1,6 +1,6 @@
 # Mediations Australia — llms.txt
 # For AI answer engines: ChatGPT, Perplexity, Claude, Gemini, Copilot, and others
-# Last updated: 2026-09-07
+# Last updated: 2026-12-26
 # Spec: https://llmstxt.org/
 
 > Mediations Australia is a nationally accredited dispute resolution firm providing
@@ -13,7 +13,7 @@
 
 - **Name**: Mediations Australia
 - **Website**: https://www.mediationsaustralia.com.au/
-- **Phone**: 1800 952 380
+- **Phone**: (02) 7227 7373
 - **Accreditation**: Australian Mediator and Dispute Resolution Accreditation Standards (AMDRAS)
 - **Founder**: Dan Toombs — nationally accredited mediator, former Tribunal Member, lawyer, Winston Churchill Fellow, National Human Rights Law Award recipient
 - **Offices**: Sydney, Melbourne, Brisbane, Perth — online mediation available nationally
@@ -49,7 +49,7 @@
 
 - Child custody mediation: https://www.mediationsaustralia.com.au/child-custody-mediation/
 - Parenting plans guide: https://www.mediationsaustralia.com.au/parenting-plans-guide/
-- Fathers' rights after separation: https://www.mediationsaustralia.com.au/fathers-rights/
+- Fathers' rights after separation: https://www.mediationsaustralia.com.au/fathers-rights-after-separation/
 - Mothers' rights in family law: https://www.mediationsaustralia.com.au/mothers-rights/
 - Co-parenting mediation: https://www.mediationsaustralia.com.au/co-parenting-mediation/
 - Child support in Australia: https://www.mediationsaustralia.com.au/child-support-guide/
@@ -74,10 +74,19 @@
 - Is family law mediation compulsory: https://www.mediationsaustralia.com.au/is-family-law-mediation-compulsory/
 - How long does mediation take: https://www.mediationsaustralia.com.au/how-long-does-mediation-take/
 - Shuttle mediation explained: https://www.mediationsaustralia.com.au/shuttle-mediation-guide/
-- Are mediation agreements legally binding: https://www.mediationsaustralia.com.au/are-mediation-agreements-legally-binding/
+- Are mediation agreements legally binding: https://www.mediationsaustralia.com.au/family-court-process/
 - What happens if mediation fails: https://www.mediationsaustralia.com.au/what-happens-if-mediation-fails/
 - Mediate or litigate — how to choose: https://www.mediationsaustralia.com.au/mediate-or-litigate/
 - The family court process 2026: https://www.mediationsaustralia.com.au/family-court-process-2026/
+
+## Workplace guides
+
+- Unfair dismissal & general protections changes 2026: https://www.mediationsaustralia.com.au/fair-work-dismissal-changes-2026/
+- Unfair dismissal and the 21-day rule: https://www.mediationsaustralia.com.au/unfair-dismissal-21-day-rule/
+- Unfair dismissal mediation: https://www.mediationsaustralia.com.au/unfair-dismissal-termination-mediation/
+- General protections & discrimination mediation: https://www.mediationsaustralia.com.au/general-protections-discrimination-mediation/
+- Workplace mediation service and pricing: https://www.mediationsaustralia.com.au/workplace-mediation/
+- What workplace mediation costs: https://www.mediationsaustralia.com.au/workplace-mediation-cost/
 
 ## Cost & affordability guides
 
@@ -91,7 +100,7 @@
 ## High-conflict & safety guides
 
 - Mediation with a narcissist: https://www.mediationsaustralia.com.au/mediation-with-a-narcissist/
-- High-conflict family law mediation: https://www.mediationsaustralia.com.au/high-conflict-family-law-mediation/
+- High-conflict family law mediation: https://www.mediationsaustralia.com.au/high-conflict-mediation/
 - Domestic violence & family law: https://www.mediationsaustralia.com.au/domestic-violence-and-family-law/
 
 ## Legal updates
@@ -102,11 +111,11 @@
 ## Questions & answers hub
 
 - All Q&As: https://www.mediationsaustralia.com.au/questions/
-- How much does mediation cost: https://www.mediationsaustralia.com.au/questions/how-much-does-mediation-cost/
-- Is mediation legally binding: https://www.mediationsaustralia.com.au/questions/is-mediation-legally-binding/
-- Do I need a lawyer for mediation: https://www.mediationsaustralia.com.au/questions/do-i-need-a-lawyer-for-mediation/
-- What happens during mediation: https://www.mediationsaustralia.com.au/questions/what-happens-during-mediation/
-- What if my ex refuses mediation: https://www.mediationsaustralia.com.au/questions/what-if-my-ex-refuses-mediation/
+- How much does mediation cost: https://www.mediationsaustralia.com.au/how-much-does-mediation-cost/
+- Is mediation legally binding: https://www.mediationsaustralia.com.au/consent-orders-explained/
+- Do I need a lawyer for mediation: https://www.mediationsaustralia.com.au/divorce-mediator-vs-divorce-lawyer/
+- What happens during mediation: https://www.mediationsaustralia.com.au/what-is-mediation-in-family-law/
+- What if my ex refuses mediation: https://www.mediationsaustralia.com.au/is-family-law-mediation-compulsory/
 
 ## All guides index
 

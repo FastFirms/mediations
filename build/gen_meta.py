@@ -6,7 +6,6 @@ from templates import DOMAIN, SERVICES
 from location_data import LOCATION_DATA
 
 OUT = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATE = "2026-05-28"
 
 urls = [("", "1.0", "weekly")]
 core = ["family-law-mediation","how-mediation-works","about-mediations-australia",
@@ -188,7 +187,6 @@ core = ["family-law-mediation","how-mediation-works","about-mediations-australia
         "family-violence-property-settlement-australia",
         "changing-childs-surname-after-separation-australia",
         # Batch 47
-        "separation-under-one-roof-australia",
         "how-to-prepare-for-family-mediation-australia",
         # Batch 48
         "child-support-care-percentage-australia",
@@ -205,37 +203,71 @@ for s, _, _ in SERVICES:
 for row in LOCATION_DATA:
     urls.append((row[0], "0.8", "monthly"))
 
-# Slugs that 308-redirect in vercel.json — never list a redirecting URL.
-REDIRECTED = {"fathers-rights",
-              "who-pays-bills-during-separation",
-              "are-mediation-agreements-legally-binding",
-              "high-conflict-family-law-mediation"}
+# Slugs that redirect in vercel.json: never list a redirecting URL.
+import glob as _glob, hashlib as _hashlib, json as _json, re as _re
+REDIRECTED = {r["source"].strip("/") for r in
+              _json.load(open(os.path.join(OUT, "vercel.json"), encoding="utf-8"))["redirects"]}
+# Built pages that should not be offered to search engines, or near-duplicates.
+EXCLUDE = {"thank-you", "how-are-contributions-assessed-in-family-law-matters-2"}
+
+# Auto-discover every built page, so new pages can never be left out of the sitemap.
+_listed = {u[0] for u in urls}
+for _f in sorted(_glob.glob(os.path.join(OUT, "**", "index.html"), recursive=True)):
+    _slug = os.path.relpath(os.path.dirname(_f), OUT).replace(os.sep, "/")
+    if _slug != "." and _slug not in _listed:
+        urls.append((_slug, "0.7", "monthly"))
+
 # Keep the first occurrence of each slug (core lists overlap with SERVICES).
 seen = set()
 urls = [u for u in urls
-        if u[0] not in REDIRECTED and not (u[0] in seen or seen.add(u[0]))]
+        if u[0] not in REDIRECTED | EXCLUDE and not (u[0] in seen or seen.add(u[0]))]
 
-# Never list a URL whose built page canonicalises elsewhere (sitemap = canonical URLs only).
-import re as _re
-def _self_canonical(slug):
-    f = os.path.join(OUT, slug, "index.html") if slug else os.path.join(OUT, "index.html")
+# Only list pages that exist, are indexable and canonicalise to themselves.
+def _page(slug):
     try:
-        m = _re.search(r'rel="canonical" href="([^"]+)"', open(f, encoding="utf-8").read())
+        return open(os.path.join(OUT, slug, "index.html"), encoding="utf-8").read()
     except OSError:
-        return True
+        return None
+def _listable(slug):
+    h = _page(slug)
+    if h is None:
+        return False
+    head = h[:h.find("</head>")]
+    if _re.search(r'name="robots" content="[^"]*noindex', head):
+        return False
+    m = _re.search(r'rel="canonical" href="([^"]+)"', head)
     want = f"{DOMAIN}/" if slug == "" else f"{DOMAIN}/{slug}/"
-    return (not m) or m.group(1) == want
-_dropped = [u[0] for u in urls if not _self_canonical(u[0])]
+    return bool(m) and m.group(1) == want
+_dropped = [u[0] for u in urls if not _listable(u[0])]
 urls = [u for u in urls if u[0] not in _dropped]
 if _dropped:
-    print(f"excluded {len(_dropped)} non-self-canonical URLs")
+    print(f"excluded {len(_dropped)} missing, noindex or non-self-canonical URLs")
+
+# Real <lastmod> dates. lastmod.json stores a fingerprint of each page's main text and
+# the date it last changed; the date only moves when that text changes.
+def content_hash(h):
+    i = h.find("<main")
+    t = h[i:h.find("</main>", i)] if i >= 0 else h[h.find("<body"):]
+    t = _re.sub(r"<(script|style)\b.*?</\1>", " ", t, flags=_re.S)
+    t = _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", t)).strip()
+    return _hashlib.sha1(t.encode("utf-8")).hexdigest()[:16]
+from templates import BUILD_DATE
+_LM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
+_old = _json.load(open(_LM)) if os.path.exists(_LM) else {}
+_new = {}
+for _slug, _, _ in urls:
+    _h = content_hash(_page(_slug))
+    _prev = _old.get(_slug)
+    _new[_slug] = _prev if _prev and _prev[0] == _h else [_h, BUILD_DATE]
+with open(_LM, "w") as _f:
+    _json.dump(_new, _f, indent=0, sort_keys=True)
 
 entries = ""
 for slug, pri, freq in urls:
     loc = f"{DOMAIN}/" if slug == "" else f"{DOMAIN}/{slug}/"
     entries += f"""  <url>
     <loc>{loc}</loc>
-    <lastmod>{DATE}</lastmod>
+    <lastmod>{_new[slug][1]}</lastmod>
     <changefreq>{freq}</changefreq>
     <priority>{pri}</priority>
   </url>

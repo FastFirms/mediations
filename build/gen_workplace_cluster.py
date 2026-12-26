@@ -27,7 +27,7 @@ DAN_LINE = ('<p><strong>About the mediator.</strong> Dan Toombs is an AMDRAS-acc
 # ─────────────────────────────────────────────────────────────────────────────
 service_page(
     slug="employment-dispute-mediation",
-    title="Employment Dispute Mediation in Australia | Mediations Australia",
+    title="Employment Dispute Mediation in Australia",
     desc="Explore independent mediation for employment disputes, how it differs from Fair Work processes and what to clarify before choosing a pathway.",
     breadcrumb_label="Employment Dispute Mediation",
     eyebrow="Employment disputes",

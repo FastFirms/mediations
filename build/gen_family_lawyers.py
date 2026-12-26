@@ -293,9 +293,8 @@ def build_tier1(slug, city, state, nearest_office, court_ref, local_context, cit
 
     title = city + " Family Lawyers | Should You Mediate First?"
     desc = (
-        "Most people searching for family lawyers in " + city + " need a mediator first. "
-        "Our nationally accredited mediators resolve 90% of matters without court — "
-        "faster, cheaper, and more private. Call " + PHONE + "."
+        "Looking for family lawyers in " + city + "? See how accredited mediation can resolve "
+        "property and parenting matters without court. Call " + PHONE + "."
     )
 
     h1 = ec + " Family Lawyers"
@@ -632,11 +631,10 @@ def build_tier2(slug, city, state, nearest_office, court_ref, local_context):
     ecr = esc(court_ref)
     elc = esc(local_context)
 
-    title = city + " Family Lawyers | Mediation First — Mediations Australia"
+    title = city + " Family Lawyers | Mediation First"
     desc = (
-        "Searching for family lawyers in " + city + "? Our nationally accredited "
-        "mediators resolve 90% of family matters without court. Faster, cheaper, "
-        "more private. Call " + PHONE + "."
+        "Looking for family lawyers in " + city + "? See how accredited mediation can resolve "
+        "property and parenting matters without court. Call " + PHONE + "."
     )
 
     h1 = ec + " Family Lawyers"

@@ -513,7 +513,7 @@ hwh_styles = """<style>
 
 doc = head(
     "How We Help | Mediation Services — Mediations Australia",
-    "Mediation services for family law, property, parenting, workplace, estate and de facto disputes. Accredited mediators, fixed fees, Australia-wide. Free consultation.",
+    "Mediation for family law, property, parenting, workplace, estate and de facto disputes. Accredited mediators, Australia-wide. Free consultation.",
     "how-we-help",
     extra_schema=[
         org_schema(),

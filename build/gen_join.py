@@ -14,8 +14,7 @@ OUT = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.
 SLUG = "join-our-mediator-network"
 
 TITLE = "Join Our Mediator Network | Mediations Australia"
-DESC = ("Interested in joining Mediations Australia's national mediator network? Register your "
-        "expression of interest and tell us about your experience, specialisations and locations.")
+DESC = ("Join Mediations Australia's national mediator network. Register your interest and tell us about your experience, specialisations and locations.")
 
 QA = [
     ("Do I need to be based in a capital city?",

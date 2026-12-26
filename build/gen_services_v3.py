@@ -23,7 +23,7 @@ from gen_services_v2 import inline_cta, key_takeaway, callout, toc, related_grid
 service_page(
     slug="parenting-plan-mediation",
     title="Parenting Plan Mediation in Australia | Mediations Australia",
-    desc="Build a workable parenting plan through accredited mediation. Child-focused arrangements, faster than court, with the option to make it legally binding via consent orders.",
+    desc="Build a workable parenting plan through accredited mediation. Child-focused arrangements, with the option to make them binding by consent orders.",
     breadcrumb_label="Parenting Plan Mediation",
     eyebrow="Your kids need stability — we can help create it",
     h1_html='Parenting Plan Mediation \u2014 <em>arrangements built around your kids</em>.',
@@ -158,7 +158,7 @@ service_page(
 service_page(
     slug="consent-orders",
     title="Consent Orders in Australia | Mediations Australia",
-    desc="Make your mediated agreement legally binding through consent orders. How they work, what they cost, how long they take \u2014 with accredited support through the full process.",
+    desc="Make your mediated agreement legally binding through consent orders. How they work, what they cost and how long they take.",
     breadcrumb_label="Consent Orders",
     eyebrow="Make your agreement stick \u2014 legally and permanently",
     h1_html='Consent Orders \u2014 <em>your agreement, with the force of law</em>.',
@@ -436,7 +436,7 @@ service_page(
 service_page(
     slug="section-60i-certificates",
     title="Section 60I Certificates in Australia | Mediations Australia",
-    desc="Get a Section 60I certificate from an accredited Family Dispute Resolution Practitioner. Required before parenting court applications under the Family Law Act. Free consultation.",
+    desc="Section 60I certificates from an accredited Family Dispute Resolution Practitioner. Required before most parenting court applications.",
     breadcrumb_label="Section 60I Certificates",
     eyebrow="Required before court — we can issue yours",
     h1_html='Section 60I Certificates \u2014 <em>the document the court requires</em>.',
@@ -648,7 +648,7 @@ service_page(
 <p>The full breakdown, including examples with additional parties, is on our <a href="/workplace-mediation-cost/">workplace mediation cost</a> page. These are Mediations Australia's fees, not an industry average.</p>
 
 <h2 id="vs-fwc">Mediation and the Fair Work Commission</h2>
-<p>The Fair Work Commission deals with certain formal claims, such as unfair dismissal and general protections disputes, and has its own conciliation processes. Private mediation is different: it is arranged by agreement, usually earlier, and is not a substitute for the Commission where a formal claim is needed.</p>
+<p>The Fair Work Commission deals with certain formal claims, such as unfair dismissal and general protections disputes, and has its own conciliation processes. Private mediation is different: it is arranged by agreement, usually earlier, and is not a substitute for the Commission where a formal claim is needed. Dismissal claims now run differently: see our guide to the <a href="/fair-work-dismissal-changes-2026/">2026 unfair dismissal changes</a>.</p>
 <figure class="tbl"><table><caption>Private workplace mediation and Fair Work Commission processes</caption>
 <thead><tr><th></th><th>Private workplace mediation</th><th>Fair Work Commission</th></tr></thead>
 <tbody>
@@ -708,8 +708,8 @@ service_page(
 # ====================================================================
 service_page(
     slug="online-divorce",
-    title="Online Divorce & Online Mediation in Australia | Mediations Australia",
-    desc="Resolve your separation by secure video from anywhere in Australia. Online mediation works just as effectively as in-person \u2014 and removes distance, scheduling, and travel as obstacles.",
+    title="Online Divorce & Online Mediation in Australia",
+    desc="Resolve your separation by secure video from anywhere in Australia. Online mediation removes distance, scheduling and travel as obstacles.",
     breadcrumb_label="Online Divorce",
     eyebrow="End it cleanly, from wherever you are",
     h1_html='Online Divorce &amp; Mediation \u2014 <em>resolve it from anywhere</em>.',

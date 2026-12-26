@@ -260,8 +260,8 @@ service_page(
 # =====================================================================
 service_page(
     slug="property-settlement-mediation",
-    title="Property Settlement Mediation in Australia | Mediations Australia",
-    desc="Resolve your property settlement through accredited mediation \u2014 divide assets, super and debts fairly without court. Fixed-fee consultations, nationally available.",
+    title="Property Settlement Mediation in Australia",
+    desc="Resolve your property settlement through accredited mediation. Divide assets, super and debts fairly without court, anywhere in Australia.",
     breadcrumb_label="Property Settlement Mediation",
     eyebrow="Keep more of what you've both built",
     h1_html='Property Settlement Mediation \u2014 <em>divide it fairly, finally</em>.',

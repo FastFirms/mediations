@@ -9,7 +9,7 @@ OUT = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.
 
 slug  = "belbin-team-roles-training"
 title = "Belbin Team Roles Training Australia | Mediations Australia"
-desc  = "Accredited Belbin Team Roles training with Dan Toombs. Prevent workplace conflict by building balanced teams and giving everyone a shared language for difference."
+desc  = "Accredited Belbin Team Roles training with Dan Toombs. Prevent workplace conflict with balanced teams and a shared language for difference."
 crumb = "Belbin Team Roles Training"
 eyebrow = "Team development &amp; conflict prevention"
 h1    = "Belbin Team Roles Training"

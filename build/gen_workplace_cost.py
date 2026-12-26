@@ -16,7 +16,7 @@ SLUG = "workplace-mediation-cost"
 
 service_page(
     slug=SLUG,
-    title="How Much Does Workplace Mediation Cost? | Mediations Australia",
+    title="How Much Does Workplace Mediation Cost?",
     desc=f"Workplace mediation is {money(H)} + GST for a half day or {money(F)} + GST for a full day for two parties, with intake included. See extra-party and travel costs.",
     breadcrumb_label="Workplace Mediation Cost",
     eyebrow="Workplace mediation pricing",

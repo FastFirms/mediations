@@ -440,9 +440,9 @@ def person_schema():
     """Return the DAN_TOOMBS Person node as a standalone schema block."""
     return DAN_TOOMBS
 
-def article_schema(headline, desc):
+def article_schema(headline, desc, published=None):
     return {"@type": "Article", "headline": headline, "description": desc,
-            "datePublished": BUILD_DATE, "dateModified": BUILD_DATE,
+            "datePublished": published or BUILD_DATE, "dateModified": BUILD_DATE,
             "image": f"{DOMAIN}/assets/images/MA-social.png",
             "author": DAN_TOOMBS,
             "publisher": {"@id": f"{DOMAIN}/#organization"}}

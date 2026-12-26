@@ -40,7 +40,7 @@ body1 = (
     <tr><td>21 days, instead of 7, to respond to a general protections or unlawful termination application</td><td>Draft only</td><td>Employers</td></tr>
   </tbody>
 </table></figure>
-<p>The legislative changes are in Schedule 1, Parts 5 to 8 of the {cite('bcw_act_2026')}. For the wider system, see our guide to <a href="/the-role-of-fair-work-australia-and-workplace-mediation/">the Fair Work system and workplace mediation</a>.</p>
+<p>The legislative changes are in Schedule 1, Parts 5 to 8 of the {cite('bcw_act_2026')}. For the wider system, see our guide to <a href="/workplace-mediation-guide/">workplace mediation in Australia</a>.</p>
 """
   + promo_panel("In a dismissal dispute? Talk to Mediations Australia first.",
       "We help employers and employees across Australia resolve workplace disputes privately, before or alongside a Fair Work claim.",
@@ -180,10 +180,10 @@ qa1 = [
 
 post(
   "fair-work-dismissal-changes-2026",
-  "Fair Work Dismissal Changes 2026: What to Know",
+  "Unfair Dismissal Changes 2026: What You Need to Know",
   "How 2026 Fair Work changes affect unfair dismissal and general protections claims: early conferences, paper decisions, AI disclosure and the 21-day limit.",
   "Workplace",
-  "Fair Work dismissal changes <em>made clear</em>",
+  "Unfair dismissal changes in 2026 <em>made clear</em>",
   "Dismissal disputes now run differently at the Fair Work Commission. Here is what changed in 2026, what stayed the same, and how employers and employees can resolve matters early.",
   [("what-changed", "What changed in 2026"),
    ("general-protections", "General protections claims"),
@@ -201,6 +201,7 @@ post(
    ("workplace-mediation-guide", "Workplace Mediation in Australia"),
    ("workplace-mediation-cost", "What Workplace Mediation Costs")],
   read_min=10,
+  published="2026-12-24",
   closing=("Dismissal dispute? <em>Let's resolve it.</em>",
            "Book a free, confidential consultation with Mediations Australia, or call (02) 7227 7373. No obligation, just a clear view of your options."),
 )

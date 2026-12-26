@@ -79,9 +79,7 @@ _QR = {
 def build():
     slug  = "questions"
     title = "Mediation Questions & Answers | Mediations Australia"
-    desc  = ("Clear answers to common questions about mediation, family dispute "
-             "resolution, workplace disputes and commercial mediation in Australia. "
-             "Written by accredited Australian mediators.")
+    desc  = ("Clear answers to common questions about mediation, family dispute resolution, workplace and commercial disputes, written by accredited mediators.")
 
     by_cat = {cat: [] for cat, _, _ in CATEGORIES}
     for q in QUESTION_REGISTRY:

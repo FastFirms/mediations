@@ -20,7 +20,7 @@ from gen_services_v2 import inline_cta, key_takeaway, callout, toc, related_grid
 # ====================================================================
 service_page(
     slug="spousal-support-mediation",
-    title="Spousal Support Mediation in Australia | Mediations Australia",
+    title="Spousal Support Mediation in Australia",
     desc="Resolve spousal maintenance through accredited mediation \u2014 fair financial support after separation, agreed privately without court. Free consultation.",
     breadcrumb_label="Spousal Support Mediation",
     eyebrow="Fair support, agreed \u2014 not imposed by a court",
@@ -125,7 +125,7 @@ service_page(
 service_page(
     slug="child-support-mediation",
     title="Child Support Mediation in Australia | Mediations Australia",
-    desc="Resolve child support disputes privately through mediation \u2014 special expenses, care arrangements, and private agreements outside the standard formula. Free consultation.",
+    desc="Resolve child support disputes privately through mediation: special expenses, care arrangements and private agreements. Free consultation.",
     breadcrumb_label="Child Support Mediation",
     eyebrow="Your children deserve financial certainty",
     h1_html='Child Support Mediation \u2014 <em>resolve it privately, fairly</em>.',
@@ -418,7 +418,7 @@ service_page(
 service_page(
     slug="family-law-arbitration",
     title="Family Law Arbitration in Australia | Mediations Australia",
-    desc="Get a binding decision on property and financial matters \u2014 privately, fast \u2014 through accredited family law arbitration. The alternative to court. Free consultation.",
+    desc="Get a binding decision on property and financial matters, privately, through accredited family law arbitration. Free consultation.",
     breadcrumb_label="Family Law Arbitration",
     eyebrow="A binding decision \u2014 without years in court",
     h1_html='Family Law Arbitration \u2014 <em>a binding decision, privately</em>.',
@@ -717,8 +717,8 @@ service_page(
 # ====================================================================
 service_page(
     slug="collaborative-family-lawyers",
-    title="Collaborative Family Lawyers in Australia | Mediations Australia",
-    desc="Collaborative family law combines lawyer advice with a structured, non-court process. How it works, when it suits, and how it compares to mediation. Free consultation.",
+    title="Collaborative Family Lawyers in Australia",
+    desc="Collaborative family law combines lawyer advice with a structured, non-court process. See how it works and compares to mediation. Free consultation.",
     breadcrumb_label="Collaborative Family Lawyers",
     eyebrow="A less adversarial way to separate",
     h1_html='Collaborative Family Lawyers \u2014 <em>legal advice without the court fight</em>.',
@@ -828,7 +828,7 @@ service_page(
 service_page(
     slug="divorce-counselling",
     title="Divorce Counselling in Australia | Mediations Australia",
-    desc="Emotional and psychological support through separation \u2014 counselling that runs alongside the legal process. Confidential, professional, evidence-based. Free consultation.",
+    desc="Emotional support through separation: confidential, professional counselling that runs alongside the legal process. Free consultation.",
     breadcrumb_label="Divorce Counselling",
     eyebrow="You don't have to go through this alone",
     h1_html='Divorce Counselling \u2014 <em>the other side of separation</em>.',

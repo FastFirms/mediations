@@ -451,7 +451,7 @@ Australia</a> for a fuller explanation of all available pathways.</p>
 post(
     "low-cost-family-mediation-australia",
     "Low-Cost Family Mediation in Australia: A Complete Guide",
-    "Find low-cost family mediation options in Australia — FRCs, community FDR, Legal Aid, and reduced-fee private mediation compared honestly on cost, wait times, and suitability.",
+    "Low-cost family mediation in Australia: FRCs, community FDR, Legal Aid and reduced-fee private mediation compared on cost, wait times and suitability.",
     "Costs &amp; fees",
     "Low-Cost Family Mediation <em>in Australia</em>",
     ("Not everyone can comfortably pay standard private mediation fees. Australia has several "
@@ -675,7 +675,7 @@ calculator on the <a href="/access-mediation/">Access Mediation page</a>.</p>
 post(
     "who-pays-mediation-one-person-earns-more",
     "Who Pays for Mediation When One Person Earns More?",
-    "Do mediation fees have to be split 50/50 when incomes are unequal? How fee arrangements work in private and reduced-fee mediation — and what happens under Access Mediation.",
+    "Do mediation fees have to be split 50/50 when incomes are unequal? How private, reduced-fee and Access Mediation arrangements work.",
     "Costs &amp; fees",
     "Who Pays for Mediation When <em>One Person Earns More?</em>",
     ("When incomes are unequal after separation, the question of who pays for mediation "
@@ -836,7 +836,7 @@ Australia</a> for a full overview of available pathways.</p>
 post(
     "does-mediation-have-to-be-paid-50-50",
     "Does Mediation Have to Be Paid 50/50?",
-    "Does mediation have to be paid 50/50? No — here's how fee arrangements actually work in Australian family mediation, including reduced-fee and unequal-contribution options.",
+    "Does mediation have to be paid 50/50? No. How fee arrangements work in Australian family mediation, including reduced-fee and unequal options.",
     "Costs &amp; fees",
     "Does Mediation Have to <em>Be Paid 50/50</em>?",
     ("Mediation fees do not have to be divided equally. How costs are allocated depends "
@@ -1002,7 +1002,7 @@ Australia</a> for a full guide to available pathways.</p>
 post(
     "asset-rich-cash-poor-mediation",
     "Asset Rich but Cash Poor: Can I Get Reduced-Fee Mediation?",
-    "Own a home but can't afford mediation? Being asset-rich doesn't mean cash is available. How reduced-fee mediation assesses financial capacity — not just what you own.",
+    "Own a home but short on cash? How reduced-fee mediation assesses your financial capacity, not just what you own.",
     "Costs &amp; fees",
     "Asset Rich but Cash Poor <em>Mediation Options</em>",
     ("Owning a home or having superannuation does not mean you have accessible cash. "
@@ -1184,7 +1184,7 @@ examples above as guidance about your specific eligibility.</em></p>
 post(
     "family-relationship-centre-vs-private-mediation",
     "Family Relationship Centre vs Private Mediation",
-    "FRC vs private mediation in Australia — an honest comparison of cost, wait times, complexity, and who each option suits. Includes when reduced-fee private may be the better fit.",
+    "FRC vs private mediation in Australia: an honest comparison of cost, wait times, complexity and who each option suits.",
     "Family Mediation",
     "Family Relationship Centre <em>vs Private Mediation</em>",
     ("Family Relationship Centres and private mediation are both legitimate pathways "
@@ -1365,7 +1365,7 @@ for current FRC availability in your area.</em></p>
 post(
     "legal-aid-vs-private-mediation",
     "Legal Aid vs Private Mediation: Which Is Right for You?",
-    "Legal Aid vs private mediation in Australia — what Legal Aid covers for family mediation, how it compares with private options, and what to do if you don't qualify.",
+    "Legal Aid vs private mediation in Australia: what Legal Aid covers, how it compares with private options, and what to do if you don't qualify.",
     "Family Mediation",
     "Legal Aid vs <em>Private Mediation</em>",
     ("Legal Aid and private mediation are not the same thing — and understanding the "

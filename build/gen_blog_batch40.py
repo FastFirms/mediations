@@ -137,7 +137,7 @@ csa_qa = [
 post(
   "child-support-arrears-australia",
   "Child Support Arrears Australia: Enforcement Guide",
-  "What to do when your ex won't pay child support. Enforcement powers, departure prohibition orders, switching to agency collect, and how mediation resolves disputes.",
+  "What to do when your ex won't pay child support: enforcement powers, departure prohibition orders, agency collection and how mediation can help.",
   "Parenting",
   "Child support <em>arrears</em>",
   "Services Australia has broad powers to enforce unpaid child support, from employer withholding to departure prohibition orders. Here is how enforcement works, what you can recover, and when mediation resolves the underlying dispute faster.",

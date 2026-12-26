@@ -264,7 +264,7 @@ PROCESS = [
     ("enforcing-consent-orders-australia", "Enforcing Consent Orders in Australia", "What to do when consent orders are breached — contravention, penalties and mediation options."),
     ("family-violence-property-settlement-australia", "Family Violence and Property Settlement", "How family violence and economic abuse affect property settlement after the 2025 Family Law Act changes."),
     ("changing-childs-surname-after-separation-australia", "Changing a Child's Surname After Separation", "Consent rules, state registries, how courts decide and how mediation resolves surname disputes."),
-    ("separation-under-one-roof-australia", "Separation Under One Roof in Australia", "Can you be separated while living together? How to prove it for divorce, property and parenting."),
+    ("separation-under-one-roof", "Separation Under One Roof in Australia", "Can you be separated while living together? How to prove it for divorce, property and parenting."),
     ("how-to-prepare-for-family-mediation-australia", "How to Prepare for Family Mediation", "Practical steps to prepare for family mediation — documents, priorities, what to expect and how to get the best outcome."),
     ("family-law-time-limits-australia", "Family Law Time Limits in Australia", "The 12-month and 2-year deadlines, appeals, child support objections and what to do if you miss one."),
     ("why-arbitration-might-be-the-best-way-to-resolve-your-complex-family-law-dispute", "Why Arbitration Might Be the Best Way to Resolve Your…", "Why Arbitration Might Be the Best Way to Resolve Your…"),
@@ -302,7 +302,7 @@ HIGH_CONFLICT = [
 ]
 
 WORKPLACE = [
-    ("fair-work-dismissal-changes-2026", "Fair Work Dismissal Changes 2026", "What changed for unfair dismissal and general protections claims, what stayed the same, and how to resolve a dispute early."),
+    ("fair-work-dismissal-changes-2026", "Unfair Dismissal Changes 2026", "What changed for unfair dismissal and general protections claims, what stayed the same, and how to resolve a dispute early."),
     ("flexible-work-request-refused", "Flexible Work Request Refused?", "What the Fair Work Act requires, how disputes reach the Commission, and how mediation resolves them."),
     ("ngo-not-for-profit-mediation",   "Workplace Mediation for Not-for-Profits (NGOs)",     "Independent mediation for NGOs, charities and not-for-profits — executive conflict, board disputes, post-investigation breakdown."),
     ("workplace-mediation-guide",      "Workplace Mediation in Australia",                  "How it resolves workplace conflict, the Fair Work process, and the benefits."),
@@ -386,7 +386,7 @@ RECENT_SLUGS = [
     "property-valuation-family-law-australia",
     "child-support-care-percentage-australia",
     "family-law-time-limits-australia",
-    "separation-under-one-roof-australia",
+    "separation-under-one-roof",
     "how-to-prepare-for-family-mediation-australia",
     "changing-childs-surname-after-separation-australia",
     "family-violence-property-settlement-australia",
@@ -439,7 +439,7 @@ schema=[org_schema(),breadcrumb_schema([("Home",""),("Guides","guides")]),
          "url":f"{DOMAIN}/guides/","isPartOf":{"@id":f"{DOMAIN}/#website"}}]
 
 d = head("Mediation &amp; Dispute Resolution Guides | Mediations Australia",
-    "Practical, expert guides on mediation, separation, workplace disputes, estate matters and more — written by accredited mediators to help you resolve disputes without court.",
+    "Expert guides on mediation, separation, workplace disputes and estate matters, written by accredited mediators to help you resolve disputes without court.",
     "guides", extra_schema=schema) + nav()
 
 # ── TOPIC NAV ICONS (inline SVGs) ─────────────────────────────────────────────

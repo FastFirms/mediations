@@ -244,7 +244,7 @@ build("commercial-mediation",
 # ---- REAL ESTATE & CONSTRUCTION MEDIATION ----
 build("real-estate-mediation",
  "Real Estate & Construction Mediation Australia",
- "Resolve property and construction disputes through mediation. Lease conflicts, building disputes, easement claims and development disagreements resolved privately.",
+ "Resolve property and construction disputes through mediation: lease conflicts, building disputes, easements and development disagreements.",
  "Property &amp; construction disputes",
  "Real Estate & Construction Mediation",
  "Property and construction disputes can freeze transactions, stall developments, and trap parties in costly litigation for years. Mediation resolves lease conflicts, building disputes, boundary disagreements and development stalemates in a single session — privately, without court.",
@@ -306,7 +306,7 @@ build("real-estate-mediation",
 # ---- ELDER MEDIATION ----
 build("elder-mediation",
  "Elder Mediation | Family Care Arrangements Australia",
- "Resolve family decisions about ageing parents through mediation. Care arrangements, living situations and financial agreements — decided together, before they fracture the family.",
+ "Resolve family decisions about ageing parents through mediation: care arrangements, living situations and finances, before they fracture the family.",
  "Elder &amp; family care",
  "Elder Mediation",
  "Decisions about where an ageing parent lives, who provides care, how costs are shared, and questions about granny flats or early inheritance can quietly divide siblings at the hardest time. Elder mediation brings the family together to make these decisions respectfully — before they fracture.",
@@ -896,15 +896,15 @@ build("costs-of-going-to-court",
 
 build(
  "unfair-dismissal-termination-mediation",
- "Unfair Dismissal & Termination Mediation | Mediations Australia",
- "Resolve unfair dismissal and termination disputes through mediation. 21-day deadline — act fast. Faster, private and cheaper than a Fair Work Commission hearing.",
+ "Unfair Dismissal & Termination Mediation",
+ "Resolve unfair dismissal and termination disputes through private mediation. How it works, what it can settle, and the 21-day Fair Work deadline.",
  "Unfair dismissal &amp; termination disputes",
  "Unfair Dismissal &amp; Termination Dispute Mediation",
  "Losing a job is one of the most stressful things that can happen. When a termination is challenged, both sides face a formal claim, legal costs and months of uncertainty. Mediation offers a faster, private and less adversarial path to a resolution that everyone can live with — but the 21-day deadline cannot be missed.",
  "An unfair dismissal dispute arises when a former employee believes their dismissal was harsh, unjust or unreasonable, and seeks a remedy such as compensation or reinstatement. In the national system, these claims are made to the Fair Work Commission, which then offers the parties a chance to resolve the matter by conciliation before it ever reaches a formal hearing.",
  """
  <div class="callout" style="border-left:4px solid var(--terra)">
-   <p><strong>The 21-day deadline you cannot miss.</strong> An unfair dismissal application must be lodged with the <a href="https://www.fwc.gov.au/" target="_blank" rel="noopener">Fair Work Commission</a> within 21 days after the dismissal takes effect. Extensions are only granted in exceptional circumstances. Do not let the clock run while you decide what to do.</p>
+   <p><strong>The 21-day deadline you cannot miss.</strong> An unfair dismissal application must be lodged with the <a href="https://www.fwc.gov.au/" target="_blank" rel="noopener">Fair Work Commission</a> within 21 days after the dismissal takes effect. Extensions are only granted in exceptional circumstances. Do not let the clock run while you decide what to do. See <a href="/fair-work-dismissal-changes-2026/">what changed for unfair dismissal claims in 2026</a>.</p>
  </div>
 
  <h2>Who can bring an unfair dismissal claim?</h2>
@@ -970,8 +970,8 @@ build(
 
 build(
  "workplace-bullying-harassment-mediation",
- "Workplace Bullying & Harassment Mediation | Mediations Australia",
- "Mediation for workplace bullying and harassment — resolve complaints early, confidentially and constructively. Honest about when mediation is and isn't appropriate.",
+ "Workplace Bullying & Harassment Mediation",
+ "Mediation for workplace bullying and harassment: resolve complaints early and confidentially, and know when mediation isn't appropriate.",
  "Workplace bullying &amp; harassment disputes",
  "Workplace Bullying &amp; Harassment Mediation",
  "Being bullied or harassed at work takes a real toll — on your health, your confidence and your ability to do your job. Handled early and well, many of these situations can be resolved through mediation. Handled badly, or where the conduct is serious, they can escalate into tribunal applications, safety regulator involvement and lasting harm. This guide explains where mediation helps, and where it does not.",
@@ -1047,15 +1047,15 @@ build(
 
 build(
  "general-protections-discrimination-mediation",
- "General Protections & Discrimination Claim Mediation | Mediations Australia",
- "Mediation for general protections and discrimination claims — adverse action, workplace rights, protected attributes. 21-day deadline applies where dismissal is involved.",
+ "General Protections & Discrimination Claim Mediation",
+ "Mediation for general protections and discrimination claims: adverse action, workplace rights and the 21-day deadline where dismissal is involved.",
  "General protections &amp; discrimination disputes",
  "General Protections &amp; Discrimination Claim Mediation",
  "Some of the most serious workplace disputes are not about performance or redundancy, but about whether someone was treated badly because of who they are, or because they exercised a right at work. Mediation and conciliation resolve the large majority of these matters — faster, more privately and less painfully than a contested court case.",
  "A general protections claim alleges that an employer took adverse action against a person because that person had, or exercised, a workplace right or a protected attribute. Adverse action includes things like dismissing someone, refusing to employ them, or altering their position to their disadvantage. The protections are set out in the Fair Work Act 2009 (Cth) and enforced through the Fair Work Commission.",
  """
  <div class="callout" style="border-left:4px solid var(--terra)">
-   <p><strong>Time limits are strict and short.</strong> Where the adverse action involved a dismissal, a general protections application must generally be lodged with the <a href="https://www.fwc.gov.au/" target="_blank" rel="noopener">Fair Work Commission</a> within <strong>21 days</strong> of the dismissal taking effect. Act immediately to protect your rights.</p>
+   <p><strong>Time limits are strict and short.</strong> Where the adverse action involved a dismissal, a general protections application must generally be lodged with the <a href="https://www.fwc.gov.au/" target="_blank" rel="noopener">Fair Work Commission</a> within <strong>21 days</strong> of the dismissal taking effect. Act immediately to protect your rights. See <a href="/fair-work-dismissal-changes-2026/">how general protections dismissal claims changed in 2026</a>.</p>
  </div>
 
  <h2>What are general protections and discrimination claims?</h2>
@@ -1119,8 +1119,8 @@ build(
 
 build(
  "partnership-executive-exit-mediation",
- "Partnership & Executive Exit Dispute Mediation | Mediations Australia",
- "Mediation for business partnership breakdowns and executive exit disputes. Private, fast and commercially focused — resolves ownership, entitlements, restraints and reputation in one process.",
+ "Partnership & Executive Exit Dispute Mediation",
+ "Mediation for business partnership breakdowns and executive exits. Private and commercially focused: ownership, entitlements and restraints.",
  "Partnership &amp; executive exit disputes",
  "Partnership &amp; Executive Exit Dispute Mediation",
  "When a business partnership breaks down, or a senior executive's departure turns sour, the stakes are unusually high. These disputes threaten not just individual careers but the business itself — its clients, its staff, its value and its reputation. Mediation is frequently the smartest way through: private, fast and focused on preserving value rather than destroying it.",
@@ -1197,8 +1197,8 @@ build(
 
 build(
  "redundancy-restructure-mediation",
- "Redundancy & Restructure Dispute Mediation | Mediations Australia",
- "When a restructure is challenged as unfair — the genuine redundancy test, consultation obligations, and how mediation resolves these disputes without a Fair Work hearing.",
+ "Redundancy & Restructure Dispute Mediation",
+ "When a restructure is challenged as unfair: the genuine redundancy test, consultation obligations and how mediation can resolve the dispute.",
  "Redundancy &amp; restructure disputes",
  "Redundancy &amp; Restructure Dispute Mediation",
  "A restructure can be a legitimate business decision. It can also be challenged — and increasingly is. When an employee believes a redundancy was not genuine, or that the consultation process fell short of what the law requires, a formal claim can follow quickly. Mediation offers both sides a faster, private path to resolution before the dispute reaches a hearing.",
@@ -1270,7 +1270,7 @@ build(
 
 build(
  "workplace-investigations-grievance-mediation",
- "Workplace Investigations & Grievance Mediation | Mediations Australia",
+ "Workplace Investigations & Grievance Mediation",
  "When to investigate, when to mediate, and how to resolve workplace grievances and repair a team without a drawn-out formal process.",
  "Workplace investigations &amp; grievances",
  "Workplace Investigations &amp; Grievance Resolution",

@@ -9,7 +9,7 @@ from authority_sources import cite
 
 post(
     "consent-orders-2026-update",
-    "Consent Orders 2026: Key Changes, Process & What You Need to Know",
+    "Consent Orders 2026: Key Changes & Process",
     "Updated 2026 guide to consent orders in Australia — what changed, how to apply, "
     "how long it takes, and what mediation has to do with it.",
     "Consent orders",
@@ -240,8 +240,7 @@ have 2 years from separation. Missing these limits requires leave of the court.<
 post(
     "family-court-process-2026",
     "The Family Court Process in Australia (2026 Guide)",
-    "Step-by-step guide to the FCFCOA family court process in 2026 — from filing to "
-    "hearing, how long it takes, what it costs, and when to consider mediation instead.",
+    "Step-by-step guide to the FCFCOA family court process in 2026: filing to hearing, timeframes, costs, and when to consider mediation instead.",
     "Family court",
     "The Family Court Process <em>in 2026</em>"    ("Most separating couples in Australia will never need to go to court. But understanding "
      "the family court process — what happens, in what order, and at what cost — is the "

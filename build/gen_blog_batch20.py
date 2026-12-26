@@ -12,7 +12,7 @@ from authority_sources import cite
 
 post(
     "executor-dispute-mediation",
-    "Executor Disputes in Australia — When Mediation Is the Smarter First Step",
+    "Executor Disputes in Australia: When to Mediate",
     "Beneficiary vs executor dispute in Australia? Mediation resolves most in weeks. "
     "Learn your rights, the process, and how to avoid expensive litigation.",
     "Estate disputes",
@@ -263,7 +263,7 @@ position. The facts matter greatly in estate law.</li>
 
 post(
     "property-settlement-timeline",
-    "Property Settlement Timeline in Australia — How Long Does It Really Take?",
+    "Property Settlement Timeline: How Long Does It Take?",
     "How long does property settlement take after separation in Australia? From weeks "
     "via mediation to years in court — here's what to expect at every stage.",
     "Property settlement",

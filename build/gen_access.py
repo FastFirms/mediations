@@ -18,7 +18,7 @@ OUT = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.
 SLUG = "access-mediation"
 
 # ── Page content ──────────────────────────────────────────────────────────────
-TITLE   = "Access Mediation | Reduced-Fee Family Mediation for Eligible Participants"
+TITLE   = "Access Mediation | Reduced-Fee Family Mediation"
 DESC    = ("Access Mediation is a reduced-contribution family mediation pathway for eligible "
            "participants. Check your indicative contribution and apply in minutes.")
 H1      = "Access Mediation — Reduced Contributions for Eligible Participants"
