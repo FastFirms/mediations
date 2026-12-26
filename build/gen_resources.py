@@ -54,7 +54,7 @@ PLAN_TIERS = [
                 "One round of changes",
                 "A final version, ready for you both to sign"],
          cta="Check and rewrite my plan",
-         live="",
+         live="https://buy.stripe.com/5kQ28rakR4xB0Xy6tnfIs07",
          test="https://buy.stripe.com/test_7sYeVdfFb0hl7lW5pjfIs01"),
     dict(id="plan_session", name="Plan session", price="$1,250", best=False,
          line="Settle the last few points together, with a mediator.",
@@ -64,7 +64,7 @@ PLAN_TIERS = [
                 "Two rounds of changes"],
          small="You both need to agree to take part. If a joint session isn&rsquo;t suitable, we&rsquo;ll offer another option or a refund.",
          cta="Book a plan session",
-         live="",
+         live="https://buy.stripe.com/3cI8wPfFb9RVfSs8BvfIs08",
          test="https://buy.stripe.com/test_eVq28r3Wt9RV5dO6tnfIs02"),
 ]
 
