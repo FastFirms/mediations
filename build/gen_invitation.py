@@ -11,7 +11,7 @@ from templates import (head, nav, page_end, crumb_html, faq_html, org_schema, fa
                        breadcrumb_schema, service_schema, BOOK_URL, PHONE, PHONE_HREF)
 OUT = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG, PRICE = "invitation-to-mediate", "$440"
-LIVE = ""
+LIVE = "https://buy.stripe.com/00wbJ1akR6FJ8q0g3XfIs09"
 TEST = "https://buy.stripe.com/test_6oU28rfFb6FJgWw4lffIs06"
 _t = bool(os.environ.get("STRIPE_TEST"))
 LINK = TEST if _t else LIVE
