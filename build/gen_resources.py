@@ -46,7 +46,7 @@ def plan_check_html(html):
         assert "/test_" not in PLAN_CHECK_LINK or os.environ.get("ALLOW_TEST_LINK"), "That is a Stripe TEST link"
         btn = (f'<a class="ppb-pay" data-offer="plan_check" href="{PLAN_CHECK_LINK}" target="_blank" rel="noopener">'
                'Get my plan checked &rarr;</a>')
-        note = "Download your plan first. You&rsquo;ll pay securely through Stripe in a new tab, then we&rsquo;ll show you where to send it."
+        note = "You&rsquo;ll pay securely through Stripe in a new tab. Your plan stays open here, so you can download it afterwards and email it to us."
     else:
         btn = '<a class="ppb-pay" data-offer="plan_check_request" href="#ppbFollow">Get my plan checked &rarr;</a>'
         note = "Leave your details below and we&rsquo;ll email you to arrange it."
@@ -182,7 +182,7 @@ PARENTING_BUILDER = """
 .ppb-pay{display:inline-block;padding:17px 30px;border-radius:12px;background:#c2500c;color:#fff!important;font-family:var(--sans);font-weight:700;font-size:1.05rem;text-decoration:none;text-align:center}
 .ppb-pay:hover{background:#a34208}
 .ppb-pay:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.ppb-check{margin-top:32px;padding:36px 36px 30px;border-radius:18px;background:var(--sage-deep);color:#fff;scroll-margin-top:90px}
+.ppb-check{margin-top:4px;padding:36px 36px 30px;border-radius:18px;background:var(--sage-deep);color:#fff;scroll-margin-top:90px}
 .ppb-check .ppb-check-tag{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#f5c347;margin:0 0 10px}
 .ppb-check h4{font-family:var(--serif);font-weight:500;font-size:1.75rem;line-height:1.22;color:#fff;margin:0 0 14px}
 .ppb-check p{color:#e4eaf6;font-size:1rem;line-height:1.65;margin:0 0 18px}
@@ -196,6 +196,8 @@ PARENTING_BUILDER = """
 .ppb-check-price strong{display:block;font-size:1.6rem;line-height:1.3;color:#fff;margin-bottom:2px}
 .ppb-check .ppb-offer-note{font-size:.84rem;margin:16px 0 0;color:#d3dcee}
 .ppb-check .ppb-offer-note a{color:#fff;text-decoration:underline}
+.ppb-check .ppb-skip{margin:18px 0 0;font-family:var(--sans);font-size:.95rem}.ppb-check .ppb-skip a{color:#fff;text-decoration:underline;display:inline-block;padding:8px 0}
+.ppb-yourplan{font-family:var(--serif);font-weight:500;font-size:1.35rem;color:var(--ink);margin:40px 0 14px;scroll-margin-top:90px}
 .ppb-nudge{margin:0 0 20px;padding:14px 18px;border-left:4px solid #c2500c;background:#fff6ef;border-radius:0 10px 10px 0;font-family:var(--sans);font-size:.93rem;line-height:1.55;color:var(--ink)}
 .ppb-nudge a{color:var(--sage-deep);font-weight:700}
 @media(max-width:640px){.ppb-check{padding:28px 22px 24px}.ppb-check h4{font-size:1.45rem}}
@@ -441,21 +443,9 @@ PARENTING_BUILDER = """
     <!-- Step 10: Review -->
     <div class="ppb-section" data-section="10">
       <div class="ppb-section-header">
-        <h3 class="ppb-section-title">Review &amp; Download</h3>
-        <p class="ppb-section-subtitle">Check your answers, then download a ready-to-sign PDF.</p>
+        <h3 class="ppb-section-title">Your plan is ready</h3>
+        <p class="ppb-section-subtitle">Before you both sign it, take a minute to read this.</p>
       </div>
-      <div class="ppb-nudge">Nearly done. Review and download your plan, then <a href="#ppbCheck">see how a mediator can check it before you sign</a>.</div>
-      <div class="ppb-summary" id="ppbPlanSummary"></div>
-      <div class="ppb-disclaimer">
-        <strong>Important:</strong> A parenting plan is a written agreement but is not directly enforceable by a court. To make your arrangements legally enforceable, you must apply for <a href="/consent-orders/">consent orders</a>. Independent legal advice is recommended before signing. This builder is a free tool only — it does not create a lawyer-client relationship with Mediations Australia.
-      </div>
-      <div class="ppb-actions">
-        <button type="button" class="ppb-btn-dl" id="ppbDownloadBtn">Download PDF Agreement →</button>
-        <button type="button" class="ppb-btn-reset" id="ppbShareBtn" hidden>Share or email my PDF</button>
-        <button type="button" class="ppb-btn-reset" id="ppbRestartBtn">Start Over</button>
-      </div>
-      <div class="ppb-nudge" id="ppbSaved" role="status" aria-live="polite" style="margin:20px 0 0" hidden><strong>Your plan has been downloaded.</strong> Before you both sign it, <a href="#ppbCheck">have it checked by a family mediator</a>.</div>
-      <div id="ppbOffers">
       <div class="ppb-check" id="ppbCheck">
         <p class="ppb-check-tag">Before you both sign</p>
         <h4>Find the gaps now, not in the middle of an argument</h4>
@@ -475,7 +465,19 @@ PARENTING_BUILDER = """
         @@PLAN_CHECK_BUTTON@@
         <p class="ppb-offer-note">@@PLAN_CHECK_NOTE@@</p>
         <p class="ppb-offer-note">This is a practical check, not legal advice, and it doesn&rsquo;t make your plan legally binding. If there is family violence, or you feel pressured to agree, please don&rsquo;t rely on a plan check. Call <a href="tel:1800737732">1800RESPECT (1800 737 732)</a>, or 000 in an emergency.</p>
+        <p class="ppb-skip"><a href="#ppbYourPlan">Or go to your free plan &darr;</a></p>
       </div>
+      <h4 class="ppb-yourplan" id="ppbYourPlan">Your free plan</h4>
+      <div class="ppb-summary" id="ppbPlanSummary"></div>
+      <div class="ppb-disclaimer">
+        <strong>Important:</strong> A parenting plan is a written agreement but is not directly enforceable by a court. To make your arrangements legally enforceable, you must apply for <a href="/consent-orders/">consent orders</a>. Independent legal advice is recommended before signing. This builder is a free tool only — it does not create a lawyer-client relationship with Mediations Australia.
+      </div>
+      <div class="ppb-actions">
+        <button type="button" class="ppb-btn-dl" id="ppbDownloadBtn">Download PDF Agreement →</button>
+        <button type="button" class="ppb-btn-reset" id="ppbShareBtn" hidden>Share or email my PDF</button>
+        <button type="button" class="ppb-btn-reset" id="ppbRestartBtn">Start Over</button>
+      </div>
+      <div class="ppb-nudge" id="ppbSaved" role="status" aria-live="polite" style="margin:20px 0 0" hidden><strong>Your plan has been downloaded.</strong> Before you both sign it, <a href="#ppbCheck">have it checked by a family mediator</a>.</div>
       <div class="ppb-offers">
         <h4>Need something different?</h4>
         <p class="ppb-offers-lede">Your plan is yours to keep and use for free. If a check isn&rsquo;t the right fit, we can help in other ways.</p>
@@ -499,7 +501,6 @@ PARENTING_BUILDER = """
           <button type="button" class="ppb-btn-reset" id="ppbFollowBtn" style="width:100%;margin-top:14px">Ask us to contact you</button>
           <p class="ppb-follow-status" id="ppbFollowStatus" role="status" aria-live="polite"></p>
         </div>
-      </div>
       </div>
       <div style="margin-top:32px;padding:24px 28px;background:var(--sand);border:1px solid var(--line);border-radius:14px;text-align:center">
         <p style="font-family:var(--sans);font-size:.95rem;color:var(--ink);margin:0 0 14px;line-height:1.6">We hope this parenting plan builder has been useful. If it has, spreading the word helps other separated parents find it — we'd be grateful for a quick Google review.</p>
@@ -751,7 +752,7 @@ PARENTING_BUILDER = """
 
   /* Offers */
   var wantsCheck=false;
-  document.getElementById('ppbOffers').addEventListener('click',function(e){
+  form.querySelector('[data-section="10"]').addEventListener('click',function(e){
     var a=e.target.closest('[data-offer]');if(!a)return;var o=a.getAttribute('data-offer');track('plan_offer_click',{offer:o});if(o==='plan_check_request')wantsCheck=true;
   });
 
@@ -1164,7 +1165,7 @@ def build_plan_check_thanks():
 <article class="body"><div class="wrap-narrow">
 <h2>What to do next</h2>
 <ol>
-<li>Find the PDF you downloaded, called <strong>parenting-plan-agreement.pdf</strong>. If you haven&rsquo;t saved it yet, go back to the tab with your plan and choose Download.</li>
+<li>Find your plan. It&rsquo;s a PDF called <strong>parenting-plan-agreement.pdf</strong>. If you haven&rsquo;t downloaded it yet, go back to the tab with your plan and tap Download.</li>
 <li>Email it to <a href="mailto:contact@mediationsaustralia.com.au?subject=Parenting%20plan%20check">contact@mediationsaustralia.com.au</a> with the subject &ldquo;Parenting plan check&rdquo;.</li>
 <li>Use the same email address you paid with, so we can match your plan to your payment.</li>
 </ol>
