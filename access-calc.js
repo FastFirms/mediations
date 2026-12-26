@@ -348,7 +348,7 @@
       sb.appendChild(el('p', { text: 'Based on your answers, your income is above the Access Mediation threshold. The standard individual contribution for a 3-hour session is ' + fmt(r.standard_contribution_ex_gst) + '.' }));
       sb.appendChild(el('p', { class: 'acc-res-disclaimer',
         text: 'If you believe your circumstances should be reviewed, please call us to discuss.' }));
-      sb.appendChild(el('a', { href: '/book-a-consultation/', class: 'acc-apply-btn', html: 'Book a Free Consultation →' }));
+      sb.appendChild(el('a', { href: '/book-a-consultation/', class: 'acc-apply-btn', html: 'Book a Free 15 Min with a Mediator →' }));
       wrap.appendChild(sb);
       return;
     }

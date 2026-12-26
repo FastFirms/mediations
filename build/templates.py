@@ -253,7 +253,7 @@ def nav():
       </span>
       <a class="lnk" href="/join-our-mediator-network/">Join Us</a>
       <a class="lnk" href="/contact-us/">Contact Us</a>
-      <a class="btn btn-primary" href="{BOOK_URL}" style="padding:11px 22px;font-size:.92rem">Book a Free Consultation</a>
+      <a class="btn btn-primary" href="{BOOK_URL}" style="padding:11px 22px;font-size:.92rem">Book a Free 15 Min with a Mediator</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -308,7 +308,7 @@ def footer():
           <li><a href="/join-our-mediator-network/">Join our mediator network</a></li>
           <li><a href="/memberships/">Memberships</a></li>
           <li><a href="/contact-us/">Contact</a></li>
-          <li><a href="{BOOK_URL}">Book a consultation</a></li>
+          <li><a href="{BOOK_URL}">Book a Free 15 Min with a Mediator</a></li>
         </ul>
       </div>
       <div class="foot-offices">
@@ -375,7 +375,7 @@ def org_schema():
         "name": "Mediations Australia",
         "description": "Nationally accredited mediators resolving family, business, workplace, property and estate disputes across Australia without court.",
         "url": f"{DOMAIN}/", "telephone": PHONE, "areaServed": "AU",
-        "priceRange": "Free initial consultation",
+        "priceRange": "Free 15-minute first call",
         "address": [{"@type": "PostalAddress", "addressLocality": c.split(",")[0],
                      "streetAddress": a, "addressCountry": "AU"} for c, a in OFFICES],
         # VERIFY before launch: confirm these match the real/live social profile URLs
@@ -483,7 +483,7 @@ def cta_band(h, p, note=True):
     <div class="reveal">
       <h2>{h}</h2>
       <p>{p}</p>
-      <a href="{BOOK_URL}" class="btn btn-primary" style="font-size:1.1rem;padding:18px 38px">Book a Free Consultation <span class="arr">→</span></a>
+      <a href="{BOOK_URL}" class="btn btn-primary" style="font-size:1.1rem;padding:18px 38px">Book a Free 15 Min with a Mediator <span class="arr">→</span></a>
       {notes}
     </div>
   </div>
@@ -504,7 +504,7 @@ MEDIATION_TYPES = [
 # prefix: short unique prefix for label `for`/input `id` pairs (avoid id clashes).
 # subject: value for hidden _subject field.
 # btn_label: submit button text.
-def contact_form_fields(prefix="f", field_style="", subject="Consultation request — Mediations Australia", btn_label='Book a Free Consultation <span class="arr">→</span>'):
+def contact_form_fields(prefix="f", field_style="", subject="Consultation request — Mediations Australia", btn_label='Book a Free 15 Min with a Mediator <span class="arr">→</span>'):
     fs = f' style="{field_style}"' if field_style else ''
     opts = "".join(f'<option value="{v}">{v}</option>' for v, _ in MEDIATION_TYPES)
     return f"""
@@ -744,7 +744,7 @@ def quiz_card():
       <p id="qverdict" style="font-family:var(--body-serif);font-size:1.15rem;line-height:1.35;margin:0 0 10px;color:var(--ink)"></p>
       <p id="qnote" style="font-size:.86rem;line-height:1.65;color:rgba(27,49,94,.72);margin:0 0 16px"></p>
       <div id="qbullets" style="display:grid;gap:9px;padding:15px 17px;background:rgba(143,179,239,.08);border:1px solid rgba(143,179,239,.18);border-radius:12px;margin-bottom:20px"></div>
-      <a href="/contact-us/" class="btn btn-primary" style="width:100%;text-align:center;justify-content:center;display:flex;padding:14px 20px;font-size:.95rem">Book a free consultation <span class="arr">&#8594;</span></a>
+      <a href="/contact-us/" class="btn btn-primary" style="width:100%;text-align:center;justify-content:center;display:flex;padding:14px 20px;font-size:.95rem">Book a Free 15 Min with a Mediator <span class="arr">&#8594;</span></a>
       <button class="qback" onclick="qReset()" style="width:100%;text-align:center;margin-top:10px">&#8592; Start again</button>
       <p style="font-size:.72rem;color:rgba(27,49,94,.42);margin:12px 0 0;line-height:1.5;text-align:center">General guidance only &mdash; not legal advice. If safety is a concern, call 1800RESPECT (1800 737 732).</p>
     </div>
@@ -899,7 +899,7 @@ function _qShowResult(){
     _qbadge(_BR,_IS,'A conversation first is advisable');
     vt='Your situation calls for a careful first step.';
     nt='Some of what you\\'ve described suggests it would help to speak with one of our mediators before committing to any process. We can assess what approach will work best for you, in complete confidence.';
-    bl=['Free and completely confidential initial consultation.','We screen for safety concerns before any joint process begins.','Shuttle or online mediation (via Zoom, no direct contact) available where needed.','If mediation isn\\'t appropriate, we\\'ll tell you honestly and point you toward better options.'];
+    bl=['Free, completely confidential 15-minute call with a mediator.','We screen for safety concerns before any joint process begins.','Shuttle or online mediation (via Zoom, no direct contact) available where needed.','If mediation isn\\'t appropriate, we\\'ll tell you honestly and point you toward better options.'];
   }else if(cat==='urgent_or_specialist'){
     _qbadge(_BY,_IW,'Act quickly — time limits may apply');
     vt='Fair Work time limits are strict — early advice matters.';
@@ -908,13 +908,13 @@ function _qShowResult(){
   }else if(cat==='promising_with_challenges'){
     _qbadge(_BG,_IH,'Mediation is worth exploring');
     vt='Mediation can work here — the dynamics are worth discussing first.';
-    nt='Some of what you\\'ve described suggests mediation may face challenges, but that doesn\\'t mean it can\\'t work. Our mediators are trained to manage power imbalances, entrenched positions, and reluctant parties. A brief consultation will help us assess the best approach.';
+    nt='Some of what you\\'ve described suggests mediation may face challenges, but that doesn\\'t mean it can\\'t work. Our mediators are trained to manage power imbalances, entrenched positions, and reluctant parties. A free 15-minute call with a mediator will help us assess the best approach.';
     if(_qd.type==='property'||_qd.type==='both'){
       bl=['Even difficult negotiations usually settle before reaching court.','Shuttle or online mediation (via Zoom) available if face-to-face isn\\'t workable.','Your solicitor can review any agreement before you sign.','Fixed fee — no billing surprises.'];
     }else if(_qd.type==='parenting'){
       bl=['Shuttle or online mediation (via Zoom) available — no direct contact required.','Safety screening completed before any joint process begins.','Section 60I certificate issued — required for consent order applications.','Child-focused process with full confidentiality protections.'];
     }else{
-      bl=['Our mediators manage high-conflict and reluctant-party situations regularly.','Completely confidential — nothing leaves the mediation room.','A free consultation helps us design the right approach for your situation.','If mediation isn\\'t right, we\\'ll say so honestly.'];
+      bl=['Our mediators manage high-conflict and reluctant-party situations regularly.','Completely confidential — nothing leaves the mediation room.','A free 15-minute call with a mediator helps us design the right approach for your situation.','If mediation isn\\'t right, we\\'ll say so honestly.'];
     }
   }else{
     _qbadge(_BG,_IC,'Mediation looks well suited to your situation');
@@ -933,7 +933,7 @@ function _qShowResult(){
     }else if(_qd.type==='estate'){
       bl=['Suitable for contested wills, Family Provision claims and executor disputes.','Agreement reached before legal costs deplete the estate.','Family matters stay within the family — fully confidential.','Typically resolved in one to two sessions.'];
     }else{
-      bl=['Free confidential consultation — no obligation.','Wide range of dispute types within our scope.','If mediation isn\\'t the right fit, we\\'ll say so honestly and point you toward better options.'];
+      bl=['Free confidential 15-minute call with a mediator — no obligation.','Wide range of dispute types within our scope.','If mediation isn\\'t the right fit, we\\'ll say so honestly and point you toward better options.'];
     }
   }
   _qset(vt,nt,bl);
@@ -968,7 +968,7 @@ def service_hero_with_quiz(eyebrow, h1, lede, crumb_items):
       <h1>{h1}</h1>
       <p class="lede">{lede}</p>
       <div class="phero-cta">
-        <a href="{BOOK_URL}" class="btn btn-primary">Book a Free Consultation <span class="arr">&#8594;</span></a>
+        <a href="{BOOK_URL}" class="btn btn-primary">Book a Free 15 Min with a Mediator <span class="arr">&#8594;</span></a>
         <a href="{PHONE_HREF}" class="btn btn-ghost">Call {PHONE}</a>
       </div>
     </div>

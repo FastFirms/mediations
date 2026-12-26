@@ -22,13 +22,13 @@ OUT = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.
 V2  = os.environ.get("ENQUIRY_FORM_V2", "0").strip() == "1"
 
 SLUG  = "book-a-consultation"
-TITLE = "Book a Mediation Consultation | Mediations Australia"
+TITLE = "Book a Free 15-Minute Mediator Call | Mediations Australia"
 DESC  = "Tell us about your dispute and we'll give you an honest view of whether mediation can help. No obligation. In person or online across Australia."
 CANON = f"https://{DOMAIN}/book-a-consultation/"
 
 CONTACT_SLUG  = "contact-us"
 CONTACT_TITLE = "Contact Mediations Australia | (02) 7227 7373"
-CONTACT_DESC  = "Book a free initial consultation with Mediations Australia. Offices in Sydney, Melbourne, Brisbane and Perth, plus online mediation nationwide."
+CONTACT_DESC  = "Book a free 15-minute call with a mediator. Offices in Sydney, Melbourne, Brisbane and Perth, plus online mediation nationwide."
 CONTACT_CANON = f"https://{DOMAIN}/contact-us/"
 
 SCHEMA = """{
@@ -42,7 +42,7 @@ SCHEMA = """{
       "url": "https://mediationsaustralia.com.au/",
       "telephone": "(02) 7227 7373",
       "areaServed": "AU",
-      "priceRange": "Fixed-fee consultations",
+      "priceRange": "Free 15-minute first call",
       "address": [
         {"@type":"PostalAddress","addressLocality":"Sydney","streetAddress":"Suite 523/41/464\\u2013480 Kent St, NSW 2000","addressCountry":"AU"},
         {"@type":"PostalAddress","addressLocality":"Melbourne","streetAddress":"Level 23, 727 Collins St, VIC 3008","addressCountry":"AU"},
@@ -54,7 +54,7 @@ SCHEMA = """{
       "@type": "BreadcrumbList",
       "itemListElement": [
         {"@type":"ListItem","position":1,"name":"Home","item":"https://mediationsaustralia.com.au/"},
-        {"@type":"ListItem","position":2,"name":"Book a Consultation","item":"https://mediationsaustralia.com.au/book-a-consultation/"}
+        {"@type":"ListItem","position":2,"name":"Book a Free 15 Min with a Mediator","item":"https://mediationsaustralia.com.au/book-a-consultation/"}
       ]
     }
   ]
@@ -71,7 +71,7 @@ CONTACT_SCHEMA = """{
       "url": "https://mediationsaustralia.com.au/",
       "telephone": "(02) 7227 7373",
       "areaServed": "AU",
-      "priceRange": "Fixed-fee consultations",
+      "priceRange": "Free 15-minute first call",
       "address": [
         {"@type":"PostalAddress","addressLocality":"Sydney","streetAddress":"Suite 523/41/464\\u2013480 Kent St, NSW 2000","addressCountry":"AU"},
         {"@type":"PostalAddress","addressLocality":"Melbourne","streetAddress":"Level 23, 727 Collins St, VIC 3008","addressCountry":"AU"},
@@ -115,7 +115,7 @@ def fallback_form_html():
   <div class="form-row"><label for="b-matter">Type of Mediation</label><select id="b-matter" name="matter" required style="width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--sans);font-size:1rem;background:var(--sand)"><option value="" disabled selected>Select&hellip;</option><option value="Property Settlement">Property Settlement</option><option value="Parenting">Parenting</option><option value="Property &amp; Parenting">Property &amp; Parenting</option><option value="Other Family Law">Other Family Law</option><option value="Workplace">Workplace</option><option value="Estate">Estate</option><option value="Something else">Something else</option></select></div>
   <div class="form-row"><label for="b-location">Your Location</label><input id="b-location" name="location" type="text" placeholder="e.g. Sydney, Melbourne, or Online" style="width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--sans);font-size:1rem;background:var(--sand)"></div>
   <div class="form-row"><label for="b-message">Brief Explanation</label><textarea id="b-message" name="message" rows="4" placeholder="A few sentences about your situation&hellip;" style="width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--sans);font-size:1rem;background:var(--sand);resize:vertical"></textarea></div>
-  <button type="submit" class="btn btn-primary" style="justify-content:center;font-size:1.05rem;padding:15px 20px">Book a Consultation <span class="arr">&rarr;</span></button>
+  <button type="submit" class="btn btn-primary" style="justify-content:center;font-size:1.05rem;padding:15px 20px">Book a Free 15 Min with a Mediator <span class="arr">&rarr;</span></button>
   <p id="formnote" role="status" aria-live="polite" style="font-size:.88rem;color:var(--ink-soft);margin:0">We'll be in touch as soon as we can. Your details are kept private and confidential.</p>
 </form>
 <script>
@@ -141,11 +141,11 @@ if(f){{f.addEventListener('submit',async function(e){{
     else{{
       const data=await res.json().catch(()=>({{}}));
       const msg=(data.errors&&data.errors.map(x=>x.message).join(', '))||'Sorry, something went wrong. Please try again, or call us on {phone}.';
-      note.textContent=msg;note.style.color='var(--terra-deep)';btn.disabled=false;btn.textContent='Book a Consultation';
+      note.textContent=msg;note.style.color='var(--terra-deep)';btn.disabled=false;btn.textContent='Book a Free 15 Min with a Mediator';
     }}
   }}catch(err){{
     note.textContent='Network error — please try again, or call us on {phone}.';
-    note.style.color='var(--terra-deep)';btn.disabled=false;btn.textContent='Book a Consultation';
+    note.style.color='var(--terra-deep)';btn.disabled=false;btn.textContent='Book a Free 15 Min with a Mediator';
   }}
 }})}}</script>""".format(phone=PHONE)
 
@@ -747,11 +747,11 @@ def build():
     doc = f"""{head(TITLE, DESC, SLUG, extra_schema=[SCHEMA])}
 {nav()}
 <main id="main">
-<div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>&rsaquo;</span>Book a Consultation</nav></div>
+<div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>&rsaquo;</span>Book a Free 15 Min with a Mediator</nav></div>
 <section class="phero"><div class="phero-blob"></div><div class="wrap">
-<span class="eyebrow"><span class="pulse"></span>Fixed-fee &middot; No obligation &middot; In person or online</span>
-<h1>Book a Consultation &mdash; <em>take the first step</em>.</h1>
-<p class="lede">Tell us about your dispute and we&rsquo;ll give you an honest view of whether mediation can help, how it works, and what it costs. There&rsquo;s no obligation, and the first conversation costs nothing but a few minutes.</p>
+<span class="eyebrow"><span class="pulse"></span>Free 15-minute call &middot; No obligation</span>
+<h1>Book a free 15 min <em>with a mediator</em></h1>
+<p class="lede">Tell us about your dispute, then talk it through with a mediator for 15 minutes. You&rsquo;ll get an honest view of whether mediation can help, how it works and what it costs. The call is free and there&rsquo;s no obligation.</p>
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:920px">
 {mode_note}

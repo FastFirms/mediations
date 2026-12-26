@@ -432,3 +432,7 @@ figure.tbl tbody tr:nth-child(even) td{background:rgba(41,75,142,.05)}
 @media(min-width:901px){.svc-layout aside{position:sticky;top:96px;align-self:start}}
 /* Resource/guide pages: never hide the whole article behind the scroll reveal */
 article.body .wrap-narrow.reveal,.wrap-narrow>.answer.reveal{opacity:1!important;transform:none!important}
+
+/* Longer "Book a Free 15 Min with a Mediator" button: protect the logo on desktop, one line on phones */
+@media(min-width:1181px){header.nav .logo{flex:none}header.nav .nav-links{gap:clamp(12px,1.35vw,22px)}header.nav .nav-links>a.btn{padding:11px 14px!important}}
+@media(max-width:540px){.btn{padding-left:16px;padding-right:16px;text-align:center}}
