@@ -582,7 +582,7 @@ document.getElementById('lf-submit').addEventListener('click', function() {
 // ── Success screen ────────────────────────────────────────────────────────────
 function _thanks(ref, kind) {
   // The thank-you page reads this once, then deletes it. No personal details are stored.
-  try { sessionStorage.setItem('ma_thanks', JSON.stringify({ref:ref, kind:kind, cat:kind==='booking' ? _state.answers.matter_category : null, other:kind==='booking' ? _state.answers.party_b_status : null, care:kind==='booking' && _state.answers.safety_flag==='yes'})); } catch(e) {}
+  try { sessionStorage.setItem('ma_thanks', JSON.stringify({ref:ref, kind:kind, cat:kind==='booking' ? _state.answers.matter_category : null, other:kind==='booking' ? _state.answers.party_b_status : null, formal:kind==='booking' && _state.answers.stage==='agreement_needs_formalisation', care:kind==='booking' && _state.answers.safety_flag==='yes'})); } catch(e) {}
   setTimeout(function() { window.location.href = '/thank-you/'; }, 400);
 }
 function _showSuccess(ref, queue) {

@@ -240,13 +240,15 @@
     plan:   ['For separated parents', 'Parenting plan check', 'From $295', 'A mediator reviews your parenting plan and shows you what\u2019s missing or unclear before you both sign. We can also rewrite it, or meet with you both.', 'See plan options', '/parenting-plan-check/'],
     invite: ['For separated couples', 'We\u2019ll invite your ex to mediation', '$440', 'You don\u2019t have to ask them yourself. We contact them, explain how it works and tell you their answer. We speak with you first.', 'See how it works', '/invitation-to-mediate/'],
     draft:  ['Free tool', 'Start your parenting plan', 'Free', 'Answer some questions and build your plan online.', 'Start your plan', '/parenting-plan-template/'],
+    orders: ['For couples who\u2019ve agreed', 'Make your agreement official', '', 'Build a free consent orders template, then have a family lawyer prepare the court documents. Fixed prices from $2,900 including GST.', 'Build my free template', '/consent-orders-template/'],
     med:    ['For most disputes', 'Mediation with a fixed fee', '', 'You\u2019ll know the price before you commit. See what a session includes and what it costs.', 'See our fees', '/our-fee-structure/'],
     work:   ['For employers and employees', 'Workplace mediation', '', 'Sort out a conflict at work privately, with a neutral mediator.', 'See workplace mediation', '/workplace-mediation/'],
     estate: ['For families', 'Estate and inheritance mediation', '', 'Settle a dispute over a will or estate privately, without a court hearing.', 'See estate mediation', '/estate-inheritance-dispute-mediation/']
   };
   var c = d.cat, show;
   var willing = d.other === 'agreed' || d.other === 'open_to_discussion' || d.other === 'not_applicable';
-  if (c === 'family_parenting' || c === 'family_combined') show = willing ? ['plan','med','draft'] : ['invite','plan','med'];
+  if (d.formal && /^family_/.test(c || '')) show = c === 'family_property' ? ['orders','med'] : ['orders','plan'];
+  else if (c === 'family_parenting' || c === 'family_combined') show = willing ? ['plan','med','draft'] : ['invite','plan','med'];
   else if (c === 'family_property')      show = willing ? ['med'] : ['invite','med'];
   else if (c === 'workplace_employment') show = ['work','med'];
   else if (c === 'estate_inheritance')   show = ['estate','med'];
