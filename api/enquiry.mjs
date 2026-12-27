@@ -221,6 +221,7 @@ async function checkRateLimit(ip) {
 async function sendFormspreeNotification(submissionId, route, b) {
   const isHumanReview = route.operational_queue === 'HUMAN_REVIEW';
   const isSafetyFlagged = b.safety_flag === 'yes';
+  const isLawyerRequest = !isSafetyFlagged && String(b.message ?? '').startsWith('CONSENT ORDERS LAWYER REQUEST');
 
   let payload;
   if (isHumanReview) {
@@ -249,7 +250,10 @@ async function sendFormspreeNotification(submissionId, route, b) {
       safe_voicemail:              b.safe_voicemail ?? null,
       preferred_contact_time:      b.preferred_contact_time ?? null,
       name:                        b.name ?? null,
-      _subject:                    `[${route.operational_queue}] New enquiry — Mediations Australia`,
+      // Label only: the message itself is never sent to Formspree.
+      _subject:                    isLawyerRequest
+        ? 'LAWYER REQUEST: consent orders — Mediations Australia'
+        : `[${route.operational_queue}] New enquiry — Mediations Australia`,
       _replyto:                    (!isSafetyFlagged && b.safe_email !== false && b.email) ? b.email : undefined,
     };
   }
