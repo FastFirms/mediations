@@ -49,15 +49,14 @@ NOTICE = ('<div class="answer" style="border-left-color:var(--sage-deep)"><p><st
 # ─────────────────────────────────────────────────────────────────────────────
 post(
     "consent-orders-example",
-    "Consent Orders Template & Example (Australia, 2026)",
-    "A free fill-in outline for property and parenting consent orders, the Court's official Word template, worked examples, and how to draft yours step by step.",
+    "Consent Orders Example: Australian Property & Parenting",
+    "See annotated property and parenting consent orders examples, learn how to draft your own step by step, and check what the Court needs before you file.",
     "Consent orders",
-    "Consent orders template <em>and examples</em>",
+    "Consent orders examples <em>in Australia</em>",
     ("Consent orders are court orders made after parties agree on proposed arrangements and the Court approves them. "
-     "Start with our free outline to work out what you agree on, then see how it becomes proposed orders in the examples below. "
-     "You'll also find the Court's own Word template, which is the one to file."),
-    [("template", "Free consent orders template"),
-     ("draft-steps", "How to draft consent orders"),
+     "See how proposed orders are set out, with property and parenting examples, then learn how to draft your own. "
+     "Want something to fill in? Use our free template builder."),
+    [("draft-steps", "How to draft consent orders"),
      ("what-examples-show", "What an example can and cannot show"),
      ("annotated", "An annotated example of proposed orders"),
      ("worked", "Two worked property scenarios"),
@@ -73,66 +72,16 @@ post(
                  "It cannot tell you which orders suit your family. Property orders must be just and equitable, parenting "
                  "orders must be in the child's best interests, and the Court decides whether to make them.")
     + f"""
-<h2 id="template">Free consent orders template</h2>
-<p>There are two parts to this. The outline below helps you both write down what you agree on, in plain English. The Court's own template is the document you type your orders into and file.</p>
-<ul>
-<li><a href="https://www.fcfcoa.gov.au/fl/forms/app-consent-orders-template" target="_blank" rel="noopener">FCFCOA: proposed orders template (Word)</a>, for the orders themselves</li>
-<li><a href="https://www.fcfcoa.gov.au/fl/forms" target="_blank" rel="noopener">FCFCOA: family law forms</a>, where you'll find the do-it-yourself Application for Consent Orders kit</li>
-</ul>
-<p>Both are free. Western Australia has its own Family Court and forms.</p>
 <div class="post-cta reveal">
   <div class="post-cta-inner">
-    <p><strong>Rather do it online?</strong> Our free builder asks you these questions one at a time, then gives you a finished draft to download.</p>
-    <a href="/consent-orders-template/" class="btn btn-primary">Build my template online <span class="arr">→</span></a>
-  </div>
-</div>
-<h3 id="outline">Fill-in outline: what to agree on first</h3>
-<p>Copy this into a document and fill in the right-hand column together. If a line doesn't apply, write "not applicable" so it's clear you haven't missed it.</p>
-<div style="overflow-x:auto">
-<table>
-<thead><tr><th>Property and money</th><th>What to write down</th></tr></thead>
-<tbody>
-<tr><td>Home and other real estate</td><td>Address, who is on the title, value, mortgage owing. Keep, transfer or sell? By what date?</td></tr>
-<tr><td>If it's being transferred</td><td>Who refinances, by when, and what happens if the bank says no</td></tr>
-<tr><td>If it's being sold</td><td>Who chooses the agent, how the price is set, who pays the mortgage until then, how the money is divided</td></tr>
-<tr><td>Bank accounts and savings</td><td>Bank, last four digits, balance, who keeps it or how it's split</td></tr>
-<tr><td>Superannuation</td><td>Fund name, balance and date, whether it's split and by how much</td></tr>
-<tr><td>Vehicles</td><td>Make, registration, any loan, who keeps it</td></tr>
-<tr><td>Business, shares or trusts</td><td>Name, value and how you worked it out. Get legal and accounting advice on these</td></tr>
-<tr><td>Debts</td><td>Lender, amount, whose name it's in, who will pay it</td></tr>
-<tr><td>Payments between you</td><td>Amount, due date, account to be paid into, what happens if it's late</td></tr>
-<tr><td>Spousal maintenance</td><td>Whether any is payable, how much and until when</td></tr>
-</tbody>
-</table>
-</div>
-<div style="overflow-x:auto;margin-top:28px;margin-bottom:22px">
-<table>
-<thead><tr><th>Parenting</th><th>What to write down</th></tr></thead>
-<tbody>
-<tr><td>Children</td><td>Full names and dates of birth</td></tr>
-<tr><td>Big decisions</td><td>How you'll decide on schooling, health and religion</td></tr>
-<tr><td>Living arrangements</td><td>Who the children live with</td></tr>
-<tr><td>Time with each parent</td><td>Exact days, start and finish times, and the first date</td></tr>
-<tr><td>School holidays</td><td>How each break is shared, and who has which half in odd and even years</td></tr>
-<tr><td>Special days</td><td>Christmas, Easter or other cultural days, birthdays, Mother's Day and Father's Day</td></tr>
-<tr><td>Changeovers</td><td>Where, what time and who does the driving</td></tr>
-<tr><td>Calls and messages</td><td>Which days, what time and how</td></tr>
-<tr><td>Travel</td><td>Notice needed, who holds the passports, interstate and overseas trips</td></tr>
-</tbody>
-</table>
-</div>
-<p>This outline is a way to record what you both want. It isn't legal advice, it isn't court-ready wording, and it isn't binding. Before either of you signs, get independent legal advice. If you feel unsafe or pressured to agree, don't fill this in together. Call <a href="tel:1800737732">1800RESPECT (1800 737 732)</a>, or 000 in an emergency.</p>
-<div class="post-cta reveal">
-  <div class="post-cta-inner">
-    <p><strong>Only need to agree on the children?</strong> A parenting plan may be enough. It isn't enforceable like court orders, but it's quicker and costs nothing to make. Build yours free, then have a mediator check it from $295.</p>
-    <a href="/parenting-plan-template/" class="btn btn-primary">Build a free parenting plan <span class="arr">→</span></a>
-    <p style="margin:12px 0 0"><a href="/parenting-plan-check/">See the parenting plan check</a></p>
+    <p><strong>Want a template to fill in?</strong> Our free builder asks you about property, children or both, then gives you a finished draft to download.</p>
+    <a href="/consent-orders-template/" class="btn btn-primary">Build my free template <span class="arr">→</span></a>
   </div>
 </div>
 <h2 id="draft-steps">How to draft consent orders, step by step</h2>
 <ol>
 <li><strong>Share your financial information.</strong> You both need the full picture of what you own and owe before you agree on property.</li>
-<li><strong>Fill in the outline above.</strong> Mark anything you haven't settled.</li>
+<li><strong>Fill in a <a href="/consent-orders-template/">consent orders template</a>.</strong> Mark anything you haven't settled.</li>
 <li><strong>Settle the gaps.</strong> <a href="/how-mediation-works/">Mediation</a> can help if you're stuck on a few points.</li>
 <li><strong>Turn each point into its own numbered order.</strong> Say who does what, and by when. The Court wants a separate, numbered paragraph for each one, with every page signed and dated by both of you ({cite('fcfcoa_apply_consent')}).</li>
 <li><strong>Add a fallback.</strong> For example, if the home can't be refinanced by the date, it's sold.</li>
@@ -285,7 +234,7 @@ post(
 {REVIEW_NOTE}
 """,
     [("Is there a free consent orders template in Australia?",
-      "Yes. The Federal Circuit and Family Court of Australia publishes a free proposed orders template in Word, and a do-it-yourself Application for Consent Orders kit. Our outline on this page helps you work out what you agree on before you fill those in. Western Australia has its own forms."),
+      "Yes. The Federal Circuit and Family Court of Australia publishes a free proposed orders template in Word, and a do-it-yourself Application for Consent Orders kit. Our free template builder helps you work out what you agree on before you fill those in. Western Australia has its own forms."),
      ("Can I write consent orders myself?",
       "Yes. The Court has a do-it-yourself kit for people without a lawyer. It is still wise for each of you to get independent legal advice before signing, because property orders are generally final and hard to undo."),
      ("Can I copy an example consent order?",

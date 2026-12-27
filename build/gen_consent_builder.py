@@ -18,8 +18,8 @@ SLUG = "consent-orders-template"
 PRICES = {"property": 2750, "parenting": 2750, "both": 3950}
 SUPER, COURT_FEE = 495, 215
 
-TITLE = "Free Consent Orders Template Builder | Australia"
-DESC = "Build your consent orders template online, free. Answer guided questions on property and parenting, then download a clear draft for a lawyer to finalise."
+TITLE = "Free Consent Orders Template Australia | Online Builder"
+DESC = "Free consent orders template for property and parenting in Australia. Build it online, download a clear draft, then have a lawyer prepare the court orders."
 assert len(TITLE) <= 60 and len(DESC) <= 160, (len(TITLE), len(DESC))
 
 QA = [
@@ -79,6 +79,7 @@ CSS = """<style>
 .cb-form{background:#fff;color:var(--ink);border-radius:14px;padding:22px}.cb-form p{color:var(--ink)}.cb-form a{color:var(--sage-deep)}
 .cb-form .cb-b{width:100%}
 .cb-more{padding:clamp(40px,6vw,70px) 0 0}.cb-more h2{color:var(--sage);font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.2;margin:0 0 14px}
+.cb-more h3{font-size:1.2rem;margin:26px 0 12px;color:var(--ink)}.cb-more p{line-height:1.7;margin:0 0 16px}.cb-more table{width:100%;border-collapse:collapse;margin:0 0 18px}.cb-more th{background:var(--sage-deep);color:#fff;text-align:left}.cb-more :is(td,th){padding:12px 14px;border-bottom:1px solid var(--line);line-height:1.5;vertical-align:top}.cb-more tbody tr:nth-child(even){background:#f3f7ff}
 .cb-more ol,.cb-more ul{padding-left:22px}.cb-more li{margin-bottom:10px;line-height:1.65}
 @media(max-width:620px){.cb-2{grid-template-columns:1fr}}
 </style>"""
@@ -349,19 +350,42 @@ app = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Con
 schemas = [org_schema(), breadcrumb_schema([("Home", ""), ("Consent orders template", SLUG)]), faq_schema(QA)]
 schemas.append(json.dumps(app) if isinstance(schemas[0], str) and not schemas[0].lstrip().startswith("<") else f'<script type="application/ld+json">{json.dumps(app)}</script>' if isinstance(schemas[0], str) else app)
 
+OUTLINE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "_orders_outline.html")).read()
 d = head(TITLE, DESC, SLUG, extra_schema=schemas) + nav()
 d += f"""{CSS}<main id="main">
 {crumb_html([("Home",""),("Consent orders template",None)])}
 <section class="phero"><div class="phero-blob"></div><div class="wrap">
-<h1>Free consent orders template <em>builder</em></h1>
+<h1>Free consent orders template <em>for Australia</em></h1>
 <p class="lede">Agreed on property, parenting or both? Answer a few questions and download a clear draft of what you&rsquo;ve agreed. Then have a family lawyer turn it into orders the court can make binding.</p>
 <div class="phero-cta"><a href="#builder" class="btn btn-primary">Start my free template <span class="arr">&darr;</span></a><a href="{BOOK_URL}" class="btn btn-ghost">Haven&rsquo;t agreed yet? Book a free call</a></div></div></section>
+<div class="wrap-narrow" style="padding-top:28px;padding-bottom:28px"><div class="answer"><p><strong>In short:</strong> A consent orders template helps you record what you&rsquo;ve agreed about property, parenting or both. Ours is free to build and download. It isn&rsquo;t legally binding until the Federal Circuit and Family Court makes the orders, so have a lawyer check it before you sign or file anything.</p></div></div>
 
 <section style="background:var(--sand);padding:clamp(28px,5vw,60px) 0" aria-label="Consent orders template builder"><div class="wrap"><div class="cb" id="builder">
 <div class="cb-bar" aria-hidden="true"><i id="cb-fill" style="width:8%"></i></div><p class="cb-step" id="cb-count" aria-live="polite"></p>
-<div id="cb-body"><p>The builder needs JavaScript. You can use the <a href="/consent-orders-example/#outline">fill-in outline</a> instead.</p></div>
+<div id="cb-body"><p>The builder needs JavaScript. You can use the <a href="#outline">fill-in outline</a> instead.</p></div>
 <p class="cb-foot">Free, with no account. Your answers stay in this browser until you close the tab, and aren&rsquo;t sent to us. If you share this device, clear your answers when you finish.</p>
 </div></div></section>
+
+<section class="cb-more"><div class="wrap-narrow"><h2>What&rsquo;s in the consent orders template</h2>
+<p>The builder covers everything below, and skips what you don&rsquo;t need. If you&rsquo;d rather use paper or Word, copy these tables and fill in the right-hand column. Write &ldquo;not applicable&rdquo; where something doesn&rsquo;t apply.</p>
+<h3 id="outline">Property and parenting consent orders: what to write down</h3>
+{OUTLINE}
+<p>A vague line is hard to enforce. &ldquo;We&rsquo;ll share the holidays&rdquo; leaves room for an argument. &ldquo;The first half of each school holiday with Sam in even years&rdquo; doesn&rsquo;t. For more, see our <a href="/consent-orders-example/">consent orders examples</a>.</p></div></section>
+
+<section class="cb-more"><div class="wrap-narrow"><h2>Is there an official consent orders template in Word?</h2>
+<p>Yes. The Federal Circuit and Family Court of Australia has a free <a href="https://www.fcfcoa.gov.au/fl/forms/app-consent-orders-template" target="_blank" rel="noopener">proposed orders template in Word</a>. It&rsquo;s the document you type your orders into and file, along with the <a href="https://www.fcfcoa.gov.au/fl/forms" target="_blank" rel="noopener">Application for Consent Orders kit</a>.</p>
+<p>The court&rsquo;s template sets the format. It doesn&rsquo;t ask you what you&rsquo;ve agreed or tell you what you&rsquo;ve missed. That&rsquo;s what our builder is for, so do ours first and the court&rsquo;s second.</p>
+<h3>Which one do you need?</h3>
+<table><thead><tr><th></th><th>Our template</th><th>The court&rsquo;s template</th></tr></thead><tbody>
+<tr><td>What it&rsquo;s for</td><td>Working out and recording what you agree</td><td>Setting out the orders you want made</td></tr>
+<tr><td>Language</td><td>Plain English</td><td>Precise wording that can be enforced</td></tr>
+<tr><td>Can you file it?</td><td>No</td><td>Yes, with the application</td></tr>
+<tr><td>Cost</td><td>Free</td><td>Free, plus the ${COURT_FEE} filing fee</td></tr></tbody></table></div></section>
+
+<section class="cb-more"><div class="wrap-narrow"><h2>Can you do consent orders yourself?</h2>
+<p>Yes. The court has a do-it-yourself kit, and you don&rsquo;t have to use a lawyer. It can suit couples with simple finances who have shared all their information and agree on everything.</p>
+<p>Think carefully about doing it alone if you own a business or trust, you&rsquo;re splitting super, there&rsquo;s a big difference in what you each earn or own, or you&rsquo;re past the time limit. In any case, <a href="https://www.fcfcoa.gov.au/hdi/apply-consent-orders" target="_blank" rel="noopener">the court recommends independent legal advice</a> on what the orders will mean for you.</p>
+<p>Only need to agree about the children? A <a href="/parenting-plan-template/">free parenting plan template</a> may be enough, though a court can&rsquo;t enforce it the way it can enforce orders.</p></div></section>
 
 <section class="cb-more"><div class="wrap-narrow"><h2>How it becomes legally binding</h2>
 <ol><li><strong>Build your draft.</strong> It records what you&rsquo;ve agreed and lists anything still to settle.</li>
