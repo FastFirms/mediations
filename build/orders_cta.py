@@ -57,14 +57,19 @@ def apply():
     n, bad = 0, []
     for slug, (h, p) in PAGES.items():
         f = os.path.join(OUT, slug, "index.html"); raw = open(f).read()
-        d = re.sub(re.escape(A) + ".*?" + re.escape(Z), "", raw, flags=re.S)
+        d = re.sub(re.escape(A) + ".*?" + re.escape(Z), lambda m: (re.search(r"<template>(.*?)</template>", m[0], re.S) or [0, ""])[1], raw, flags=re.S)
         lo, hi = d.index("<main"), d.index("</main>"); spots = []
         for m in re.finditer(r"<h2[^>]*>.*?</h2>", d[lo:hi], re.S):
+            if re.search(r"question|FAQ|related|ready to", re.sub("<[^>]*>", "", m[0]), re.I): continue
             i = lo + m.start(); before = d[max(lo, i - 700):i]
             if re.search(r"<(nav|div|aside|section|article|header|figure|details)[^>]*>\s*$", before) or re.search(r"post-cta|btn btn-primary|</h[1-4]>\s*$", before): continue
             spots.append(i)
-        if not spots: bad.append(slug); continue
-        i = spots[min(1, len(spots) - 1)]; d = d[:i] + panel(h, p) + d[i:]
+        boxes = [(lo + m.start(), lo + m.end()) for m in P.BOX.finditer(d[lo:hi])]
+        if len(spots) < 2 and len(boxes) > 2:  # button after every section: take the place of the second one
+            y, z = boxes[1]; d = d[:y] + panel(h, p)[:-len(Z)] + f"<template>{d[y:z]}</template>" + Z + d[z:]
+        elif spots:
+            i = spots[min(1, len(spots) - 1)]; d = d[:i] + panel(h, p) + d[i:]
+        else: bad.append(slug); continue
         if d != raw: open(f, "w").write(d)
         n += 1
     print(f"consent orders template CTAs on {n} pages" + (f"; PROBLEMS {bad}" if bad else "")); assert not bad, bad

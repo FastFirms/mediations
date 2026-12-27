@@ -546,7 +546,7 @@ build("our-fee-structure",
   <div style="background:var(--sage-deep,#294b8e);color:#fff;border-radius:16px;padding:26px 28px;margin:22px 0" id="consent-orders-fees">
     <h3 style="color:#fff;font-size:1.3rem;margin:0 0 8px">Already agreed? Have a lawyer prepare your consent orders</h3>
     <p style="color:#e4eaf6;margin:0 0 14px;line-height:1.6">Start with our free template. A family lawyer can then turn it into court documents for a fixed price, including GST:</p>
-    <ul style="margin:0 0 16px;padding-left:20px;line-height:1.8;color:#fff"><li><strong>Property:</strong> $2,900</li><li><strong>Parenting:</strong> $3,200</li><li><strong>Both:</strong> $4,600</li><li><strong>Each super split:</strong> $495</li></ul>
+    <ul style="margin:0 0 16px;padding-left:20px;line-height:1.8;color:#fff"><li style="color:#fff!important"><strong style="color:#fff">Property:</strong> $2,900</li><li style="color:#fff!important"><strong style="color:#fff">Parenting:</strong> $3,200</li><li style="color:#fff!important"><strong style="color:#fff">Both:</strong> $4,600</li><li style="color:#fff!important"><strong style="color:#fff">Each super split:</strong> $495</li></ul>
     <a class="btn btn-primary" href="/consent-orders-template/">Build my free template <span class="arr">&rarr;</span></a>
     <p style="color:#cfd9ee;font-size:.9rem;margin:14px 0 0;line-height:1.55">The $215 court fee is extra. Not available in WA. Orders aren&rsquo;t binding until the court makes them. If you feel unsafe or pressured, call <a style="color:#fff;text-decoration:underline" href="tel:1800737732">1800RESPECT (1800 737 732)</a>.</p>
   </div>
