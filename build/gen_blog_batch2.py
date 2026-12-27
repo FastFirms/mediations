@@ -143,7 +143,7 @@ post("consent-orders-explained",
 <thead><tr><th>Item</th><th>Cost</th></tr></thead>
 <tbody>
 <tr><td>Court filing fee</td><td>$215, for parenting, property or both</td></tr>
-<tr><td>Professional drafting</td><td>Often $1,500 to $3,500, depending on complexity</td></tr>
+<tr><td>Professional drafting</td><td>$2,900 for property, $3,200 for parenting or $4,600 for both, at our fixed price</td></tr>
 <tr><td>Extra costs in some matters</td><td>Valuations, super information, conveyancing and lender fees</td></tr>
 </tbody></table></figure>
 <p>The filing fee is set by the {cite("fcfcoa_fees")} and usually rises each July. You may be able to get an exemption if you hold an eligible government concession card or can show financial hardship.</p>
@@ -213,7 +213,7 @@ post("consent-orders-explained",
   ("How long do consent orders take to be approved?",
    "Many applications are finished about 6 to 8 weeks after filing. Simple applications can be quicker, while complex ones or those with errors can take around 12 weeks or longer."),
   ("How much do consent orders cost in 2026?",
-   "The court filing fee is $215 from 1 July 2026, whether you apply for parenting orders, property orders or both. Professional drafting often costs between $1,500 and $3,500, depending on complexity. Fee exemptions may be available for concession card holders or people in financial hardship."),
+   "The court filing fee is $215 from 1 July 2026, whether you apply for parenting orders, property orders or both. Our fixed price for a lawyer to draft them is $2,900 for property, $3,200 for parenting or $4,600 for both. Fee exemptions may be available for concession card holders or people in financial hardship."),
   ("Do both parties need to sign consent orders?",
    "Yes. Both people must sign and date every page of the proposed orders and sign a Statement of Truth in the application. The application must be filed within 90 days of the first Statement of Truth being signed."),
   ("Why would a court reject consent orders?",

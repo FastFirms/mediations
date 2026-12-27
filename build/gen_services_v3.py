@@ -218,7 +218,7 @@ service_page(
 <p>Consent orders are dramatically cheaper than a contested matter, and reasonably predictable in cost:</p>
 <ul>
   <li><strong>Court filing fee</strong>: a few hundred dollars, payable when the application is lodged. Fee reductions may apply for eligible applicants.</li>
-  <li><strong>Drafting and supporting documents</strong>: typically $1,500\u2013$3,500 depending on complexity. Property matters with businesses or trusts are at the higher end.</li>
+  <li><strong>Drafting and supporting documents</strong>: typically $1,500\u2013$3,500 depending on complexity. If you have a business or trust, the lawyer confirms the price first.</li>
   <li><strong>Time to orders being made</strong>: typically 4\u20138 weeks from filing.</li>
 </ul>
 
@@ -266,7 +266,7 @@ service_page(
         ("How long do consent orders take?",
          "Typically 4\u20138 weeks from filing to orders being made, depending on the court's workload. The mediation step before that is usually a few weeks. So the full path from starting to mediate to having sealed orders is often 6\u201310 weeks."),
         ("How much do consent orders cost?",
-         "A court filing fee (a few hundred dollars) plus drafting fees (typically $1,500\u2013$3,500 depending on complexity). That's the whole picture \u2014 dramatically cheaper than contested litigation."),
+         "A court filing fee of $215 plus drafting fees (typically $1,500\u2013$3,500 depending on complexity). That's the whole picture \u2014 dramatically cheaper than contested litigation."),
         ("Do we both need lawyers?",
          "It's recommended but not legally required for consent orders (unlike BFAs, which do require independent legal advice for each party). For complex matters, getting advice protects both parties."),
         ("Can consent orders cover both parenting and property?",

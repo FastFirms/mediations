@@ -922,7 +922,7 @@ EXPANDED = {
 <p>At Mediations Australia, our mediators have deep legal and professional backgrounds. However, in their role as mediator, they act as neutral facilitators — not as advisers to either party. Their legal knowledge informs the process and improves outcomes, but it does not substitute for independent legal advice for each party.</p>
 
 <h2 id="costs">The cost of legal advice alongside mediation</h2>
-<p>Getting independent legal advice before and after mediation adds cost — but far less than the cost of litigation, and far less than the cost of agreeing to something without understanding its legal implications. A brief pre-mediation consultation might cost $300–$600. A post-mediation review of the agreed terms and assistance with Consent Orders might cost $1,500–$3,000 in total. Together, this is a fraction of what a contested court matter would cost — and it ensures your mediated outcome is properly protected.</p>
+<p>Getting independent legal advice before and after mediation adds cost — but far less than the cost of litigation, and far less than the cost of agreeing to something without understanding its legal implications. A brief pre-mediation consultation might cost $300–$600. A post-mediation review of the agreed terms and assistance with Consent Orders might cost $2,900–$4,600 in total. Together, this is a fraction of what a contested court matter would cost — and it ensures your mediated outcome is properly protected.</p>
 
 <h2 id="faq">Frequently asked questions</h2>
 <h3>Can I attend mediation without a lawyer at all?</h3>
@@ -1019,10 +1019,10 @@ EXPANDED = {
 <tr><td>Initial legal consultation (1 hour)</td><td>$350–$600</td><td>Understanding of your legal rights and entitlements</td></tr>
 <tr><td>Ongoing legal representation (moderate matter)</td><td>$15,000–$60,000+</td><td>Advice, negotiation, and representation through to resolution</td></tr>
 <tr><td>Mediation (Mediations Australia, fixed fee)</td><td>$2,500–$5,000 total (shared)</td><td>Facilitated negotiation, written agreement summary</td></tr>
-<tr><td>Consent Orders preparation</td><td>$1,500–$3,500</td><td>Legally binding court orders based on mediated agreement</td></tr>
+<tr><td>Consent Orders preparation</td><td>$2,900–$4,600</td><td>Legally binding court orders based on mediated agreement</td></tr>
 <tr><td>Contested court matter (per party)</td><td>$50,000–$175,000+</td><td>Full adversarial proceedings to a final hearing</td></tr>
 </tbody></table>
-<p>The most cost-effective pathway for most separating couples: one legal consultation to understand their rights, mediation to reach agreement, and a lawyer to formalise the agreement as Consent Orders. Total cost: typically $4,000–$10,000 — compared to $50,000+ per party for contested proceedings.</p>
+<p>The most cost-effective pathway for most separating couples: one legal consultation to understand their rights, mediation to reach agreement, and a lawyer to formalise the agreement as Consent Orders. Total cost: typically $6,000–$10,000 — compared to $50,000+ per party for contested proceedings.</p>
 
 <div class="post-cta reveal"><div class="post-cta-inner"><p>The smart pathway combines legal advice and mediation. Talk to us about how to structure your separation process for the best outcome.</p><a href="/book-a-consultation/" class="btn btn-primary">Get clarity on your options — free consult <span class="arr">→</span></a></div></div>
 
@@ -1533,7 +1533,7 @@ EXPANDED = {
 <p>To put it in perspective:</p>
 <table><thead><tr><th>Process</th><th>Typical total cost (per party)</th><th>Typical timeline</th></tr></thead><tbody>
 <tr><td>Mediation (Mediations Australia)</td><td>$1,250–$4,000 (shared total)</td><td>4–8 weeks</td></tr>
-<tr><td>Consent Orders preparation (after mediation)</td><td>$1,500–$3,500</td><td>6–10 weeks (after mediation)</td></tr>
+<tr><td>Consent Orders preparation (after mediation)</td><td>$2,900–$4,600</td><td>6–10 weeks (after mediation)</td></tr>
 <tr><td>Contested property hearing (per party)</td><td>$50,000–$175,000+</td><td>2–4+ years</td></tr>
 </tbody></table>
 <p>Government-funded mediation is available through <a href="https://www.familyrelationships.gov.au/" target="_blank" rel="noopener">Family Relationships Online</a> and Family Relationship Centres (free or income-assessed), though waiting lists can be long. Private practitioners like Mediations Australia are typically available within 1–2 weeks.</p>
@@ -2055,7 +2055,7 @@ EXPANDED = {
 <tr><td>Final hearing (2–5 day contested hearing)</td><td>$30,000–$100,000+</td></tr>
 <tr><td><strong>Total (contested matter)</strong></td><td><strong>$50,000–$175,000+ per party</strong></td></tr>
 </tbody></table>
-<p>By contrast, <a href="/family-mediation/">family mediation</a> at Mediations Australia involves a fixed total fee shared between both parties — a fraction of even the early stages of court proceedings. If mediation produces an agreement, Consent Orders can be prepared for $1,500–$3,500 in additional legal fees. Total cost for a mediated and formalised outcome: typically $3,000–$8,000 combined.</p>
+<p>By contrast, <a href="/family-mediation/">family mediation</a> at Mediations Australia involves a fixed total fee shared between both parties — a fraction of even the early stages of court proceedings. If mediation produces an agreement, Consent Orders can be prepared for $2,900–$4,600 in additional legal fees. Total cost for a mediated and formalised outcome: typically $6,000–$10,000 combined.</p>
 <p>Even if mediation doesn't produce full agreement, it typically narrows the issues — meaning any subsequent litigation is shorter and cheaper.</p>
 
 <h2 id="time">How long each takes</h2>
@@ -2514,7 +2514,7 @@ EXPANDED = {
 <h2 id="formalising">Formalising the agreement</h2>
 <p>A verbal or informal agreement about property division is not legally enforceable. To make your agreement binding, you must formalise it through one of two mechanisms:</p>
 <ul>
-<li><strong>Consent orders:</strong> You apply to the FCFCOA for orders by consent — the court approves the agreed terms and they become court orders with full legal enforceability. Consent orders are the most common way to formalise property agreements. Cost: typically $1,500–$3,500 in legal fees, plus a $170 court filing fee.</li>
+<li><strong>Consent orders:</strong> You apply to the FCFCOA for orders by consent — the court approves the agreed terms and they become court orders with full legal enforceability. Consent orders are the most common way to formalise property agreements. Cost: typically $2,900–$4,600 in legal fees, plus a $215 court filing fee.</li>
 <li><strong>Binding Financial Agreement (BFA):</strong> A BFA is a contract between the parties that, if properly prepared and signed, is enforceable without court approval. Both parties must have independent legal advice. BFAs are typically used for complex arrangements, pre-nuptial agreements, or where the parties don't want court involvement in approving the terms.</li>
 </ul>
 
@@ -3052,8 +3052,8 @@ EXPANDED = {
 <ul>
 <li>Mediation: typically $3,000–$8,000 total (shared between both parties)</li>
 <li>Legal advice around mediation: $1,500–$3,000</li>
-<li>Consent orders to formalise the agreement: $1,500–$3,500</li>
-<li>Total for a fully mediated and formalised parenting arrangement: $6,000–$15,000 combined</li>
+<li>Lawyer-prepared consent orders for parenting: $3,200</li>
+<li>Total for a fully mediated and formalised parenting arrangement: about $8,000–$14,000 combined</li>
 </ul>
 <p>Money spent on litigation is money that cannot be spent on the children. For many families, the cost of litigation leaves both parties in significantly worse financial positions — which affects the children too.</p>
 
@@ -3631,7 +3631,7 @@ EXPANDED = {
 <h2 id="after">After mediation — making it binding</h2>
 <p>A mediated agreement is not automatically legally binding. The two mechanisms to make it enforceable are:</p>
 <ul>
-<li><strong>Consent orders:</strong> You apply to the FCFCOA for the agreed terms to be made into court orders. The court reviews the application (without a hearing for most matters) and issues orders. Cost: filing fee of $170 plus approximately $1,500–$3,500 in legal fees for preparation. Consent orders are fully enforceable as court orders.</li>
+<li><strong>Consent orders:</strong> You apply to the FCFCOA for the agreed terms to be made into court orders. The court reviews the application (without a hearing for most matters) and issues orders. Cost: filing fee of $215 plus approximately $2,900–$4,600 in legal fees for preparation. Consent orders are fully enforceable as court orders.</li>
 <li><strong>Binding Financial Agreement (BFA):</strong> A contract signed by both parties with independent legal advice, enforceable without court approval. BFAs require both parties to have received independent legal advice from separate lawyers. They are sometimes used where the parties want more privacy or flexibility in drafting terms.</li>
 </ul>
 <p>Skipping formalisation is a common and costly mistake. An informal agreement — even documented in writing — can be difficult to enforce if the other party later changes their mind. Consent orders provide full legal certainty.</p>

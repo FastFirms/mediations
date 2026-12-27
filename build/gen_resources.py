@@ -523,9 +523,9 @@ PARENTING_BUILDER = """
         <h4>Need something different?</h4>
         <p class="ppb-offers-lede">Your plan is yours to keep and use for free. If a check isn&rsquo;t the right fit, we can help in other ways.</p>
         <div class="ppb-offer">
-          <div class="ppb-offer-top"><strong>Make it legally binding</strong><span class="ppb-offer-price">Typically $1,500&ndash;$3,500</span></div>
-          <p>A parenting plan can&rsquo;t be enforced by a court. Consent orders can. The price covers drafting and supporting documents, and the court filing fee is extra. We confirm the cost before you commit.</p>
-          <a class="ppb-offer-link" data-offer="consent_orders" href="/consent-orders/">See how consent orders work &rarr;</a>
+          <div class="ppb-offer-top"><strong>Make it legally binding</strong><span class="ppb-offer-price">From $3,200</span></div>
+          <p>A parenting plan can&rsquo;t be enforced by a court. Consent orders can. A family lawyer drafts the orders and prepares the application for a fixed price. The court filing fee is extra.</p>
+          <a class="ppb-offer-link" data-offer="consent_orders" href="/consent-orders-template/">Start with a free consent orders template &rarr;</a>
         </div>
         <div class="ppb-offer">
           <div class="ppb-offer-top"><strong>Settle the parts you can&rsquo;t agree on</strong><span class="ppb-offer-price">From $1,500 + GST each</span></div>
@@ -1075,7 +1075,7 @@ build("family-law-cost-estimator",
  <figure class="tbl"><table>
  <thead><tr><th>Formalisation step</th><th>Approximate cost</th></tr></thead>
  <tbody>
- <tr><td>Consent orders (property + parenting)</td><td>$1,500–$3,000 combined legal drafting + $175 court fee</td></tr>
+ <tr><td>Consent orders (property + parenting)</td><td>$2,900–$4,600 fixed-price legal drafting + $215 court fee</td></tr>
  <tr><td>Binding financial agreement (BFA)</td><td>$3,000–$8,000 combined (each party needs own lawyer)</td></tr>
  <tr><td>Section 60I certificate (parenting)</td><td>Included in mediation fee</td></tr>
  </tbody></table></figure>
@@ -1116,7 +1116,7 @@ build("family-law-cost-estimator",
  <p>Costs in family law compound with time. The earlier you resolve — ideally through mediation before lawyers are deeply involved — the more of the asset pool stays with your family. <a href="/family-law-mediation/">See what mediation involves →</a></p></div>
  """,
  [("How much does family law mediation cost in Australia?",
-   "Mediation typically costs $3,000–$8,000 total, shared between the parties. This covers the mediator's preparation, the session (usually a full day), and a written record of outcomes. Formalising the agreement as consent orders adds approximately $1,500–$3,000 in legal fees."),
+   "Mediation typically costs $3,000–$8,000 total, shared between the parties. This covers the mediator's preparation, the session (usually a full day), and a written record of outcomes. Formalising the agreement as consent orders adds approximately $2,900–$4,600 in legal fees."),
   ("How much does a contested family law case cost?",
    "A contested family law matter typically costs each party $30,000–$150,000 in legal fees, depending on complexity and how far it runs. In most cases each side bears their own costs regardless of outcome."),
   ("Why is mediation so much cheaper than court?",

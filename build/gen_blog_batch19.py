@@ -148,8 +148,8 @@ supporting material</li>
 <thead><tr><th>Item</th><th>Approximate cost</th></tr></thead>
 <tbody>
 <tr><td>FCFCOA filing fee (financial/property)</td><td>See current {cite("fcfcoa_fees")}</td></tr>
-<tr><td>FCFCOA filing fee (parenting only)</td><td>Nil</td></tr>
-<tr><td>Lawyer to draft Minute of Consent Orders</td><td>$800–$2,500 per party (property)</td></tr>
+<tr><td>FCFCOA filing fee (parenting only)</td><td>$215</td></tr>
+<tr><td>Lawyer to draft Minute of Consent Orders</td><td>From $2,900 (property)</td></tr>
 <tr><td>Mediation session (full day, per person)</td><td>$2,250 + GST</td></tr>
 <tr><td>Superannuation flag + service</td><td>$200–$500 per fund</td></tr>
 </tbody>

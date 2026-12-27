@@ -33,7 +33,7 @@ STD_CTA = ("Want help discussing parenting or property arrangements? Ask Mediati
 
 REVIEW_NOTE = ("<p class=\"small\" style=\"color:var(--muted)\">This guide is general information about "
                "federal family law in Australia (Western Australia has its own Family Court and forms). It is not "
-               "legal advice. Mediations Australia does not prepare or file court documents. Get independent legal "
+               "legal advice. Our mediators do not prepare or file court documents. A family lawyer does that work. Get independent legal "
                "advice about your own circumstances.</p>")
 
 RESPECT = '<a href="https://www.1800respect.org.au/" target="_blank" rel="noopener">1800RESPECT</a>'
