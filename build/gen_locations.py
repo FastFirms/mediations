@@ -164,15 +164,21 @@ def build(slug, city, state, own_reg, reg_desc, circuit, regions, has_office,
           office_addr, context, state_note, court_ref):
     nearest = NEAREST[state]
     h1 = H1S.get(state, "{c} <em>Mediation</em>").format(c=esc(city))
-    title = f"{city} Mediation | Accredited Family Mediators"
-    desc = (f"Nationally accredited {city} mediators resolve family, property and workplace "
-            f"disputes without court — faster and cheaper. Call {PHONE}.")
+    title = f"{city} Mediation | Free 15-Min Call, Fixed Fees"
+    where = f"on the {city}" if city.endswith("Coast") else f"in {city}"
+    desc = (f"Family mediation {where}, online or in person by arrangement. $1,500 + GST each "
+            f"for a 3.5-hour session. Free 15-min call with a mediator first.")
+    # Already earning clicks on the old wording: kept as the comparison for the Dec 2026 title test
+    if slug in ("rockhampton-mediation", "bendigo-mediation"):
+        title = f"{city} Mediation | Accredited Family Mediators"
+        desc = (f"Nationally accredited {city} mediators resolve family, property and workplace "
+                f"disputes without court — faster and cheaper. Call {PHONE}.")
     SYD = slug == "sydney-mediation"
     if SYD:
         h1 = "Mediation in <em>Sydney</em>"
         title = "Mediation Sydney | Family, Workplace & Commercial Mediators"
         desc = ("Accredited Sydney mediators for separation, parenting, property, workplace and "
-                "business disputes. Fixed fees, free first consult. Kent St, Sydney CBD.")
+                "business disputes. Fixed fees, free 15-min call. Kent St, Sydney CBD.")
     if has_office:
         office_line = f"Our {city} office is located at {office_addr}, and we also offer secure online mediation across {state}."
     else:
@@ -328,7 +334,7 @@ def build(slug, city, state, own_reg, reg_desc, circuit, regions, has_office,
 <figure class="tbl"><table>
 <thead><tr><th>Approach</th><th>Typical cost (per party)</th><th>Timeframe</th><th>Who decides</th></tr></thead>
 <tbody>
-<tr><td><strong>Mediation (Mediations Australia)</strong></td><td>$1,500–$4,500 total shared</td><td>1–2 sessions, often same day</td><td>You and the other party</td></tr>
+<tr><td><strong>Mediation (Mediations Australia)</strong></td><td>$1,500–$2,250 + GST</td><td>1–2 sessions, often same day</td><td>You and the other party</td></tr>
 <tr><td>Mediation with solicitor support</td><td>$3,000–$8,000 total</td><td>2–4 weeks</td><td>You and the other party</td></tr>
 <tr><td>Solicitor-negotiated settlement</td><td>$8,000–$25,000 each</td><td>3–9 months</td><td>Lawyers negotiate</td></tr>
 <tr><td>Contested court hearing ({esc(court_ref)})</td><td>{lit_cost} each</td><td>{lit_time}</td><td>Judge</td></tr>
