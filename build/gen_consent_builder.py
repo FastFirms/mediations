@@ -15,7 +15,7 @@ from templates import (head, nav, page_end, crumb_html, faq_html, org_schema, fa
                        breadcrumb_schema, BOOK_URL, PHONE, PHONE_HREF)
 OUT = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG = "consent-orders-template"
-PRICES = {"property": 2750, "parenting": 2750, "both": 3950}
+PRICES = {"property": 2900, "parenting": 3200, "both": 4600}
 SUPER, COURT_FEE = 495, 215
 
 TITLE = "Free Consent Orders Template Australia | Online Builder"
@@ -27,7 +27,7 @@ QA = [
  ("Is it legally binding once we've filled it in?", "No. It's a draft that records what you've agreed. Your agreement becomes binding when the court makes the orders."),
  ("Do we need a lawyer for consent orders?", "The court doesn't require one, but it recommends that each of you gets independent legal advice. Property orders are usually final, so mistakes can be expensive and hard to undo. A lawyer also makes sure the wording can be enforced."),
  ("Can we sign this and file it?", "No. The court has its own forms, and orders need more precise wording than this draft. Please don't sign it. Use it as the starting point for the court's proposed orders template, or give it to a lawyer."),
- ("How much does it cost to have a lawyer do it?", f"Our fixed price is ${PRICES['property']:,} for property or parenting, or ${PRICES['both']:,} for both, including GST. Splitting super is ${SUPER} for each fund. The court's filing fee of ${COURT_FEE} is extra."),
+ ("How much does it cost to have a lawyer do it?", f"Our fixed price is ${PRICES['property']:,} for property, ${PRICES['parenting']:,} for parenting, or ${PRICES['both']:,} for both, including GST. Splitting super is ${SUPER} for each fund. The court's filing fee of ${COURT_FEE} is extra."),
  ("Can one lawyer act for both of us?", "One lawyer can't advise you both. The lawyer acts for one of you and prepares the documents. We recommend the other person gets their own advice before signing."),
  ("What if we haven't agreed on everything?", f'Leave those parts blank or choose "Not decided yet". Your draft will list what\'s still to settle. A <a href="{BOOK_URL}">free 15-minute call with a mediator</a> is a good next step.'),
  ("Do you keep what we type?", "No. Your answers stay in your browser until you close the tab, and the file is made on your own device. If you ask us to contact you, we only receive your contact details and a short note about the type of help you need."),
@@ -395,7 +395,7 @@ d += f"""{CSS}<main id="main">
 <p>For the official steps, see the Federal Circuit and Family Court&rsquo;s guide on <a href="https://www.fcfcoa.gov.au/hdi/apply-consent-orders" target="_blank" rel="noopener">how to apply for consent orders</a> and its free <a href="https://www.fcfcoa.gov.au/fl/forms/app-consent-orders-template" target="_blank" rel="noopener">proposed orders template</a>. You can also read our <a href="/consent-orders-example/">consent orders examples</a>.</p></div></section>
 
 <section class="cb-more"><div class="wrap-narrow"><h2>What the lawyer service costs</h2>
-<ul><li><strong>Property or parenting:</strong> ${PRICES['property']:,} including GST</li><li><strong>Both together:</strong> ${PRICES['both']:,} including GST</li><li><strong>Splitting super:</strong> ${SUPER} for each fund</li><li><strong>Court filing fee:</strong> ${COURT_FEE} extra</li></ul>
+<ul><li><strong>Property:</strong> ${PRICES['property']:,} including GST</li><li><strong>Parenting:</strong> ${PRICES['parenting']:,} including GST</li><li><strong>Both together:</strong> ${PRICES['both']:,} including GST</li><li><strong>Splitting super:</strong> ${SUPER} for each fund</li><li><strong>Court filing fee:</strong> ${COURT_FEE} extra</li></ul>
 <p>It suits couples who agree and live in Australia, outside Western Australia. The lawyer checks your situation and gives you their terms before you pay anything.</p>
 <div class="cb-n"><strong>If you feel unsafe or pressured to agree, please don&rsquo;t use this together.</strong> For free, confidential support, call <a href="tel:1800737732">1800RESPECT (1800 737 732)</a>. In an emergency, call <a href="tel:000">000</a>.</div>
 <p style="color:var(--ink-soft)">This page is general information, not legal advice. Questions? Call <a href="{PHONE_HREF}">{PHONE}</a>.</p></div></section>
