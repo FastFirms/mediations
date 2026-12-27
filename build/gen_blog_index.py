@@ -64,6 +64,8 @@ SEPARATION = [
 ]
 
 PARENTING = [
+    ("adult-child-maintenance-australia", "Adult Child Maintenance in Australia", "When support for a child over 18 is payable: university, disability, the school-year extension and agreeing it without court."),
+    ("medical-decisions-for-children-after-separation", "Medical Decisions for Children After Separation", "Who decides a child's medical treatment, when parents must consult, vaccination and counselling disputes."),
     ("child-support-care-percentage-australia", "Child Support Care Percentage Explained", "How nights of care convert to a cost percentage, the key thresholds and worked examples."),
     ("emergency-parenting-orders-australia", "Emergency Parenting Orders in Australia", "When a child is at risk or withheld — urgent court applications, evidence needed and what happens next."),
     ("parenting-arrangements-for-teenagers-australia", "Parenting Arrangements for Teenagers", "How much say teens have, schedules for 13 to 17 year olds, refusal and child-inclusive mediation."),
@@ -380,8 +382,10 @@ for _,_,_,posts in TOPICS:
 
 # ── FEATURED / RECENT ─────────────────────────────────────────────────────────
 # Update FEATURED_SLUG to the newest article each batch.
-FEATURED_SLUG = "fair-work-dismissal-changes-2026"
+FEATURED_SLUG = "medical-decisions-for-children-after-separation"
 RECENT_SLUGS = [
+    "adult-child-maintenance-australia",
+    "fair-work-dismissal-changes-2026",
     "long-distance-parenting-plan-australia",
     "property-valuation-family-law-australia",
     "child-support-care-percentage-australia",
