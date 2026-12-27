@@ -359,7 +359,7 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('[access-apply] database error:', err);
     return res.status(500).json({
-      error: 'Unable to save application. Please try again or call (02) 7227 7373.',
+      error: 'Unable to save application. Please try again or email contact@mediationsaustralia.com.au.',
     });
   }
 

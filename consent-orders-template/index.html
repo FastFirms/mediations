@@ -370,7 +370,7 @@
 <ul><li><strong>Property:</strong> $2,900 including GST</li><li><strong>Parenting:</strong> $3,200 including GST</li><li><strong>Both together:</strong> $4,600 including GST</li><li><strong>Splitting super:</strong> $495 for each fund</li><li><strong>Court filing fee:</strong> $215 extra</li></ul>
 <p>It suits couples who agree and live in Australia, outside Western Australia. The lawyer checks your situation and gives you their terms before you pay anything.</p>
 <div class="cb-n"><strong>If you feel unsafe or pressured to agree, please don&rsquo;t use this together.</strong> For free, confidential support, call <a href="tel:1800737732">1800RESPECT (1800 737 732)</a>. In an emergency, call <a href="tel:000">000</a>.</div>
-<p style="color:var(--ink-soft)">This page is general information, not legal advice. Questions? Call <a href="tel:0272277373">(02) 7227 7373</a>.</p></div></section>
+<p style="color:var(--ink-soft)">This page is general information, not legal advice. Questions? <a href="/contact-us/">Contact us</a>.</p></div></section>
 <section class="sec" id="faq" aria-labelledby="faqh" style="padding-top:0">
   <div class="wrap">
     <div class="reveal" style="text-align:center;max-width:60ch;margin:0 auto">
@@ -386,7 +386,7 @@
       <div>
         <div class="logo"><span class="dot"></span>Mediations Australia</div>
         <p style="font-size:.95rem;max-width:34ch;margin-bottom:18px">Nationally accredited mediators resolving disputes faster, fairer and without court — right across Australia.</p>
-        <a class="btn btn-primary" href="tel:0272277373" style="font-size:.95rem">Call (02) 7227 7373</a>
+        <a class="btn btn-primary" href="/contact-us/" style="font-size:.95rem">Contact us</a>
       </div>
       <div>
         <h4>Family Law</h4>
@@ -706,7 +706,7 @@ function pdf(){var D=new window.jspdf.jsPDF(),M=20,W=170,y=24,d=draft(),m=sums()
  if(d.gap.length){head('Still to settle');d.gap.forEach(function(g){item('-',g);});}
  head('What to do next');check().forEach(function(c,i){item((i+1)+'.',c);});
  if(v('free')==='no'){head('Support');put('For free, confidential support, call 1800RESPECT (1800 737 732). If you are in danger, call 000.',10.5);}
- else{head('Have a family lawyer make it official');put(v('state')==='WA'||v('state')==='OS'?'Take this draft to a family lawyer before either of you signs anything.':'Fixed prices from $'+CFG.prices.property.toLocaleString('en-AU')+' including GST, plus the court fee. Call Mediations Australia on (02) 7227 7373 or visit www.mediationsaustralia.com.au/consent-orders-template/. If you still have things to settle, a free 15-minute call with a mediator can help.',10.5);}
+ else{head('Have a family lawyer make it official');put(v('state')==='WA'||v('state')==='OS'?'Take this draft to a family lawyer before either of you signs anything.':'Fixed prices from $'+CFG.prices.property.toLocaleString('en-AU')+' including GST, plus the court fee. Visit www.mediationsaustralia.com.au/consent-orders-template/. If you still have things to settle, a free 15-minute call with a mediator can help.',10.5);}
  var c=D.getNumberOfPages();for(var i=1;i<=c;i++){D.setPage(i);D.setFont('helvetica','normal');D.setFontSize(8);D.setTextColor(110,110,125);D.text('Draft only. Not a court order, not legally binding, not legal advice.',M,288);D.text('Page '+i+' of '+c,190,288,{align:'right'});}
  return D;}
 
@@ -733,7 +733,7 @@ function send(b){var g=function(i){return document.getElementById(i);},name=g('c
   message:'CONSENT ORDERS LAWYER REQUEST from the online builder. Type: '+need+'. Quoted '+money(CFG.prices[need]+n*CFG.sup)+' inc GST'+(n?' ('+n+' super split)':'')+' plus court fee. Agreed: '+v('agreed')+'. Points still to settle: '+d.gap.length+'.'+(f.length?' Check first: '+f.join(', ')+'.':'')+' They have the draft; it was not sent.'})})
  .then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok)throw new Error(r.status===429||r.status===503?j.error:'');return j;});})
  .then(function(j){g('cb-form').innerHTML='<p style="font-weight:700;margin:0 0 8px" tabindex="-1" id="cb-sent">Thanks. We\u2019ve got your request.</p><p style="margin:0">'+(j.reference?'Your reference is '+esc(j.reference)+'. ':'')+'We\u2019ll be in touch to check it\u2019s right for you and connect you with the lawyer. Download your draft before you close this page.</p>';g('cb-sent').focus();try{sessionStorage.setItem('ma_thanks',JSON.stringify({ref:j.reference,kind:'orders',gaps:d.gap.length>0,sup:n>0,need:need}));}catch(x){}setTimeout(function(){window.location.href='/thank-you/';},500);if(!j.duplicate){track('consent_builder_lead',{need:need});track('generate_lead',{form_id:'consent_orders_builder'});}})
- .catch(function(e){b.disabled=false;o.textContent=(e&&e.message&&e.name==='Error'&&e.message)||'That didn\u2019t send. Please try again, or call us on (02) 7227 7373.';});}
+ .catch(function(e){b.disabled=false;o.textContent=(e&&e.message&&e.name==='Error'&&e.message)||'That didn\u2019t send. Please try again, or email contact@mediationsaustralia.com.au.';});}
 // Back from the thank-you page: open the finished draft, not step 1
 if(location.hash==='#draft'&&v('need')){cur=Q().length-1;render(true);}else render();
 })();

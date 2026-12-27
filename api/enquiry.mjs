@@ -398,7 +398,7 @@ export default async function handler(req, res) {
   const rateLimited = typeof rl === 'object' ? rl.limited : rl;
   const rateLimitFallback = typeof rl === 'object' ? rl.fallback : false;
   if (rateLimited) {
-    return res.status(429).json({ error: 'Too many submissions. Please try again later or call (02) 7227 7373.' });
+    return res.status(429).json({ error: 'Too many submissions. Please try again later or email contact@mediationsaustralia.com.au.' });
   }
   if (rateLimitFallback) {
     res.setHeader('X-Rate-Limit-Mode', 'memory-fallback');
@@ -431,7 +431,7 @@ export default async function handler(req, res) {
     // Neon unavailable — return truthful error with alternative contact route.
     // Do NOT tell the visitor their enquiry was received.
     return res.status(503).json({
-      error: 'We could not save your enquiry right now. Please call us on (02) 7227 7373 or email contact@mediationsaustralia.com.au and we will help you directly.',
+      error: 'We could not save your enquiry right now. Please email contact@mediationsaustralia.com.au and we will help you directly.',
       fallback: true,
     });
   }

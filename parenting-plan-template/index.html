@@ -1028,7 +1028,7 @@
     fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({form_variant:'quick',submission_id:fId,name:name,email:email,safe_email:true,privacy_consent:true,matter_category:'family_parenting',message:'Finished the online parenting plan builder and asked to be emailed about the next step.',attribution_landing:location.pathname,_hp:document.getElementById('ppbFollowHp').value})})
     .then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok)throw new Error(r.status===429||r.status===503?d.error:'');return d;});})
     .then(function(d){fStatus.textContent='Thank you. We have your details and will email you.';fBtn.style.display='none';if(!d.duplicate){track('plan_followup_submitted');track('generate_lead',{form_id:'parenting_plan_builder'});}})
-    .catch(function(err){fBtn.disabled=false;fStatus.textContent=(err&&err.message&&err.name==='Error'&&err.message)||'That didn’t send. Please try again, or call us on (02) 7227 7373.';});
+    .catch(function(err){fBtn.disabled=false;fStatus.textContent=(err&&err.message&&err.name==='Error'&&err.message)||'That didn’t send. Please try again, or email contact@mediationsaustralia.com.au.';});
   });
 
   document.getElementById('ppbRestartBtn').addEventListener('click',function(){
@@ -1648,7 +1648,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <div>
         <div class="logo"><span class="dot"></span>Mediations Australia</div>
         <p style="font-size:.95rem;max-width:34ch;margin-bottom:18px">Nationally accredited mediators resolving disputes faster, fairer and without court — right across Australia.</p>
-        <a class="btn btn-primary" href="tel:0272277373" style="font-size:.95rem">Call (02) 7227 7373</a>
+        <a class="btn btn-primary" href="/contact-us/" style="font-size:.95rem">Contact us</a>
       </div>
       <div>
         <h4>Family Law</h4>

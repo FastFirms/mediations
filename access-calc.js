@@ -336,8 +336,8 @@
       var b = el('div', { id: 'acc-result' });
       b.appendChild(el('p', { html: '<strong>Your matter may require a Family Dispute Resolution (FDR) process</strong> to obtain a Section 60I certificate.' }));
       b.appendChild(el('p', { class: 'acc-res-disclaimer',
-        text: 'Please call us to discuss whether your matter is eligible for FDR, the process involved, and your contribution options. We cannot issue a certificate in advance or guarantee one will be issued.' }));
-      b.appendChild(el('a', { href: 'tel:0272277373', class: 'acc-apply-btn', html: 'Call (02) 7227 7373' }));
+        text: 'Please contact us to discuss whether your matter is eligible for FDR, the process involved, and your contribution options. We cannot issue a certificate in advance or guarantee one will be issued.' }));
+      b.appendChild(el('a', { href: '/contact-us/', class: 'acc-apply-btn', html: 'Contact us' }));
       wrap.appendChild(b);
       return;
     }
@@ -505,7 +505,7 @@
         submitBtn.disabled = false;
         submitBtn.textContent = 'Submit Application';
         errDiv.className = 'acc-error';
-        errDiv.textContent = err.message || 'An unexpected error occurred. Please call (02) 7227 7373.';
+        errDiv.textContent = err.message || 'An unexpected error occurred. Please email contact@mediationsaustralia.com.au.';
         errDiv.style.display = 'block';
       });
     });
@@ -529,7 +529,7 @@
         ? 'Access capacity is currently full. You have been added to the waitlist and we will contact you as soon as a place becomes available.'
         : 'Our team will review your application and be in touch within 1–2 business days to confirm your contribution and arrange scheduling.',
     }));
-    conf.appendChild(el('p', { text: 'If you have any questions in the meantime, please call (02) 7227 7373.' }));
+    conf.appendChild(el('p', { text: 'If you have any questions in the meantime, please email contact@mediationsaustralia.com.au.' }));
 
     var restart = el('span', { class: 'acc-restart', text: 'Start a new enquiry' });
     restart.addEventListener('click', function () {
@@ -552,8 +552,8 @@
     .then(function (r) { return r.json(); })
     .then(function (d) { calcResult = d; render(); })
     .catch(function () {
-      root.innerHTML = '<div class="acc-error">Unable to check your contribution right now. Please call '
-        + '<a href="tel:0272277373" style="color:#b71c1c">(02) 7227 7373</a> or try again shortly.</div>';
+      root.innerHTML = '<div class="acc-error">Unable to check your contribution right now. Please use '
+        + '<a href="/contact-us/" style="color:#b71c1c">our contact page</a> or try again shortly.</div>';
     });
   }
 
