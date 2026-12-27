@@ -59,7 +59,20 @@ doc = head(
                faq_schema(qa_home)])
 doc += nav()
 doc += f"""<main id="main">
-<section class="phero" style="padding-bottom:clamp(48px,6vw,80px);background-image:linear-gradient(to right,rgba(245,249,255,1) 0%,rgba(245,249,255,.95) 38%,rgba(245,249,255,.7) 55%,rgba(245,249,255,.2) 75%,rgba(245,249,255,0) 82%),url('/assets/images/hero-mediation-session.jpg');background-size:cover;background-position:center 55%;position:relative">
+<style>
+.home-cta,#check-m{{display:none}}
+@media(max-width:900px){{
+.home-cta{{display:block;max-width:540px;margin-bottom:26px}}
+.home-cta .btn{{width:100%;justify-content:center;font-size:1.05rem;padding:17px 20px}}
+.home-cta p{{margin:14px 0 0;font-size:.92rem;line-height:1.55;color:var(--ink-soft)}}
+.home-cta p a{{font-weight:600;text-decoration:underline}}
+.home-hero .lede{{margin-bottom:26px!important}}
+.hero-consult-grid>.home-check{{display:none}}
+#check-m{{display:block;padding-top:0;scroll-margin-top:90px}}
+#check-m #hero-check{{max-width:540px;margin:0 auto}}
+}}
+</style>
+<section class="phero home-hero" style="padding-bottom:clamp(48px,6vw,80px);background-image:linear-gradient(to right,rgba(245,249,255,1) 0%,rgba(245,249,255,.95) 38%,rgba(245,249,255,.7) 55%,rgba(245,249,255,.2) 75%,rgba(245,249,255,0) 82%),url('/assets/images/hero-mediation-session.jpg');background-size:cover;background-position:center 55%;position:relative">
   <div class="phero-blob" style="opacity:.2"></div>
   <div class="wrap">
     <span class="eyebrow d1"><span class="pulse"></span>Nationally accredited mediators · 90% success rate</span>
@@ -68,8 +81,13 @@ doc += f"""<main id="main">
     <div>
       <h1 class="d2" style="font-size:clamp(2.2rem,4.8vw,4.2rem);max-width:18ch;margin-bottom:24px">Mediation for Family, Workplace <em>&amp; Estate Disputes.</em></h1>
       <p class="lede d3" style="font-size:clamp(1rem,1.5vw,1.2rem);color:var(--ink-soft);max-width:52ch;margin-bottom:36px">Most disputes don't need a courtroom. Our nationally accredited mediators help separating couples, families, businesses and colleagues reach lasting agreements — faster, more affordably, and on terms they choose together.</p>
+      <div class="home-cta">
+        <a href="/book-a-consultation/" class="btn btn-primary">Book a Free 15 Min with a Mediator <span class="arr">→</span></a>
+        <p>Not sure yet? <a href="#check-m">See if mediation suits you</a></p>
+        <p>Not safe right now? Call <a href="tel:000">000</a> or <a href="tel:1800737732">1800RESPECT</a>.</p>
+      </div>
     </div>
-    <div class="d3">
+    <div class="d3 home-check">
 {quiz_card()}
     </div>
   </div>
@@ -92,6 +110,19 @@ doc += f"""<main id="main">
     <div class="reveal" style="margin-top:30px"><a href="/how-mediation-works/" class="btn btn-ghost">Read the full process <span class="arr">→</span></a></div>
   </div>
 </section>
+
+<section class="sec" id="check-m" aria-label="Will mediation work for me?"><div class="wrap" id="check-slot"></div></section>
+<script>
+/* Phones: the assessment sits here so the booking button can lead the page. Wider screens keep it beside the heading. */
+(function(){{
+  var card=document.getElementById('hero-check'),home=card&&card.parentNode,slot=document.getElementById('check-slot'),q=window.matchMedia('(max-width:900px)');
+  if(!card||!slot)return;
+  var next=card.nextSibling;
+  function place(){{ if(q.matches)slot.appendChild(card); else home.insertBefore(card,next); }}
+  place();
+  if(q.addEventListener)q.addEventListener('change',place);
+}})();
+</script>
 
 <section class="sec" id="disputes" style="padding-top:0">
   <div class="wrap">
