@@ -4,6 +4,19 @@ import re, glob, os
 SITE = os.environ.get("MED_SITE_OUT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTH_DOMAINS=['gov.au','abs.','austlii','.edu','aifs.gov','1800respect','psychiatry.org','msb.org','fwc.gov','ato.gov']
 
+# ─────────────────────────────────────────────────────────────────────────────
+# READ THIS BEFORE CHOOSING A TOPIC (Dan's rule, 28 Dec 2026)
+# This list is NOT every page: the site has about 200 more that are not in it.
+# A new post must never compete with an existing page. Before writing, run:
+#     python3 build/check_overlap.py --topic "the Google search you are targeting"
+# and again with two other ways people would phrase it.
+#   CLASH       -> drop the idea. Don't reword the slug or title to get past it.
+#   CHECK THESE -> open each page listed; drop the idea if one already answers it.
+#   CLEAR       -> still scan existing page titles for the same meaning.
+# If fewer topics pass than were asked for, publish fewer, or none.
+# This script re-checks new posts at the end and fails on a clash: if it does,
+# remove the post fully. Never edit check_overlap.py or its thresholds.
+# ─────────────────────────────────────────────────────────────────────────────
 # blog posts only (not service/location pages)
 BLOG=['notional-estate-nsw','superannuation-death-benefit-disputes','flexible-work-request-refused','cost-of-divorce-in-australia','mediation-with-a-narcissist','consent-orders-explained','property-settlement-after-separation','how-to-get-a-divorce-in-australia-a-step-by-step-guide','binding-financial-agreements-guide','parenting-plans-guide','what-is-mediation-in-family-law','mediate-or-litigate','child-custody-mediation','domestic-violence-and-family-law','separation-guide','de-facto-relationships-guide','spousal-maintenance-guide','child-support-guide','is-family-law-mediation-compulsory','fathers-rights-after-separation','superannuation-and-divorce','high-conflict-mediation','mothers-rights','grandparents-rights','shuttle-mediation-guide','conciliation-vs-mediation','workplace-mediation-guide','property-settlement-mediation-guide','business-in-divorce','family-court-process','divorce-without-a-lawyer','how-long-does-a-divorce-take','how-much-does-mediation-cost','arbitration-in-family-law','pets-and-family-law','same-sex-family-law','changes-to-family-law-act-2025','stepparent-rights','surrogacy-laws','can-you-record-your-ex','what-am-i-entitled-to-in-a-separation-in-australia','how-long-does-mediation-take','parental-alienation-australia','who-pays-for-mediation','private-vs-free-mediation','divorce-mediator-vs-divorce-lawyer','mediation-before-divorce','what-happens-if-mediation-fails','what-is-in-the-property-pool','delaying-property-settlement','co-parenting-mediation','online-mediation-australia','victorian-right-to-work-from-home','estate-inheritance-dispute-mediation',
       'best-apps-for-separated-parents','my-ex-wont-sign-divorce-papers',

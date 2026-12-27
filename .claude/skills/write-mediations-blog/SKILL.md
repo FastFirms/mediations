@@ -100,6 +100,10 @@ Never write on `main` (Vercel auto-deploys `main` to production). From the repo 
   that is **not already covered** by an existing cornerstone, and tell the user what you
   picked and why before writing.
 
+**Then prove it doesn't compete with an existing page.** The `BLOG` list is not complete. Run
+`python3 build/check_overlap.py --topic "<target search>"` with three phrasings and follow the
+"New content must never compete" section in `.claude/CLAUDE.md`. On a CLASH, choose another topic.
+
 ### 3. Research for accuracy
 Family-law facts must be correct and current (Australian jurisdiction; note WA differs).
 Verify figures (fees, time limits, thresholds) against the authority sources. Where the
