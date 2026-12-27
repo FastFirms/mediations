@@ -176,7 +176,8 @@ function makeReference(sid) {
 
 function checkRestricted(row) {
   return row.operational_queue === 'HUMAN_REVIEW'
-    || (row.safety_flag != null && row.safety_flag !== '')
+    // 'no' is an ordinary enquiry; 'yes' or any unexpected value stays restricted
+    || (row.safety_flag != null && row.safety_flag !== '' && row.safety_flag !== 'no')
     || row.professional_review_required === true;
 }
 
