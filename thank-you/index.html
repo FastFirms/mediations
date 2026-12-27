@@ -176,6 +176,12 @@
             <span id="ty-b2">We'll be in touch to talk through your options</span>
           </div>
         </div>
+        <div id="ty-draft" hidden style="background:#fff;border:2px solid var(--sage-deep);border-radius:14px;padding:22px;margin-bottom:28px">
+          <h2 style="font-size:1.25rem;margin:0 0 6px">Have these ready for our call</h2>
+          <ul id="ty-ready" style="margin:0 0 16px;padding-left:20px;line-height:1.75"></ul>
+          <a href="/consent-orders-template/#draft" class="btn btn-primary">Go back to my draft</a>
+          <p style="font-size:.9rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Download it before you close this tab. We don&rsquo;t have a copy. Please don&rsquo;t sign it.</p>
+        </div>
         <div id="ty-more" hidden style="margin-bottom:32px">
           <h2 style="font-size:1.45rem;margin:0 0 6px">Ready to get started now?</h2>
           <p style="font-size:1rem;color:var(--ink-soft);margin:0 0 16px">You don&rsquo;t have to wait for our call.</p>
@@ -227,6 +233,23 @@
     t('ty-b2', 'We contact you to talk through the matter and next steps');
     return;
   }
+  if (d.kind === 'orders') {
+    t('ty-h', 'Thanks. Your lawyer request is in.');
+    t('ty-p', 'We\u2019ll call you to check the fixed price suits you, then connect you with the family lawyer.');
+    t('ty-b1', 'The lawyer sends you their terms, and you decide before you pay anything');
+    t('ty-b2', 'They turn your draft into documents ready for the court');
+    document.getElementById('ty-draft').hidden = false;
+    var ready = ['Your draft, downloaded or open on your phone'];
+    if (d.need !== 'parenting') ready.push('Recent statements for your home loan, savings and debts');
+    if (d.sup) ready.push('The latest statement for each super fund you\u2019re splitting');
+    if (d.need !== 'property') ready.push('Your children\u2019s full names and dates of birth');
+    ready.push('Any court dates or orders you already have');
+    var rl = document.getElementById('ty-ready');
+    ready.forEach(function(x) { var li = document.createElement('li'); li.textContent = x; rl.appendChild(li); });
+    if (!d.gaps) return;
+    document.querySelector('#ty-more h2').textContent = 'Still have things to settle?';
+    document.querySelector('#ty-more p').textContent = 'The lawyer can start once you\u2019ve both agreed. A mediator can help you get there.';
+  }
   if (d.kind === 'booking') {
     t('ty-h', 'Thanks. Your free call is requested.');
     t('ty-p', d.care ? 'We will contact you carefully, using only the ways you told us are safe.' : 'We\u2019ll be in touch to arrange your free 15 minutes with a mediator.');
@@ -246,8 +269,10 @@
     estate: ['For families', 'Estate and inheritance mediation', '', 'Settle a dispute over a will or estate privately, without a court hearing.', 'See estate mediation', '/estate-inheritance-dispute-mediation/']
   };
   var c = d.cat, show;
+  P.call = ['Free 15-minute call', 'Talk it through with a mediator', '', 'Find out how to settle what\u2019s left, and what it would cost.', 'Book a Free 15 Min with a Mediator', '/book-a-consultation/'];
   var willing = d.other === 'agreed' || d.other === 'open_to_discussion' || d.other === 'not_applicable';
-  if (d.formal && /^family_/.test(c || '')) show = c === 'family_property' ? ['orders','med'] : ['orders','plan'];
+  if (d.kind === 'orders') show = ['call'];
+  else if (d.formal && /^family_/.test(c || '')) show = c === 'family_property' ? ['orders','med'] : ['orders','plan'];
   else if (c === 'family_parenting' || c === 'family_combined') show = willing ? ['plan','med','draft'] : ['invite','plan','med'];
   else if (c === 'family_property')      show = willing ? ['med'] : ['invite','med'];
   else if (c === 'workplace_employment') show = ['work','med'];
