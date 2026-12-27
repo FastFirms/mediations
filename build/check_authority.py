@@ -57,3 +57,12 @@ for slug in BLOG:
     print(f"  [{status}] {slug}: {len(auth)} authority links")
 print()
 print("ALL POSTS MEET STANDARD" if allpass else "SOME POSTS BELOW STANDARD — add citations")
+
+# New posts must not compete with a page we already have.
+print("\n=== OVERLAP CHECK (new posts against every existing page) ===")
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_overlap
+if check_overlap.main(["--new"]):
+    print("DO NOT PUBLISH: remove the clashing post and choose another topic.")
+    sys.exit(1)
