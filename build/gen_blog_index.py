@@ -66,6 +66,7 @@ SEPARATION = [
 PARENTING = [
     ("adult-child-maintenance-australia", "Adult Child Maintenance in Australia", "When support for a child over 18 is payable: university, disability, the school-year extension and agreeing it without court."),
     ("medical-decisions-for-children-after-separation", "Medical Decisions for Children After Separation", "Who decides a child's medical treatment, when parents must consult, vaccination and counselling disputes."),
+    ("special-needs-child-separation-australia", "Special Needs Child and Separation in Australia", "How separation works when your child has a disability or special needs: NDIS, therapy, costs and care across two homes."),
     ("child-support-care-percentage-australia", "Child Support Care Percentage Explained", "How nights of care convert to a cost percentage, the key thresholds and worked examples."),
     ("emergency-parenting-orders-australia", "Emergency Parenting Orders in Australia", "When a child is at risk or withheld — urgent court applications, evidence needed and what happens next."),
     ("parenting-arrangements-for-teenagers-australia", "Parenting Arrangements for Teenagers", "How much say teens have, schedules for 13 to 17 year olds, refusal and child-inclusive mediation."),

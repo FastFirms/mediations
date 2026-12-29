@@ -51,7 +51,8 @@ BLOG=['notional-estate-nsw','superannuation-death-benefit-disputes','flexible-wo
       'child-support-care-percentage-australia','family-law-time-limits-australia',
       'long-distance-parenting-plan-australia','property-valuation-family-law-australia',
       'fair-work-dismissal-changes-2026',
-      'adult-child-maintenance-australia','medical-decisions-for-children-after-separation']
+      'adult-child-maintenance-australia','medical-decisions-for-children-after-separation',
+      'special-needs-child-separation-australia']
 
 def content_only(s):
     s=re.sub(r'<header.*?</header>','',s,flags=re.S)
